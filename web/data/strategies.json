@@ -1,6 +1,6 @@
 {
   "data_version": 25,
-  "generated_at": "2026-11-20 17:04",
+  "generated_at": "2026-11-27 17:07",
   "strategy_order": [
     "composite",
     "etf",
@@ -13,7 +13,7 @@
       "id": "composite",
       "featured_variant": "low_turnover_AH50_DivChi30_Inc2pct",
       "latest_rebalance": "2026-09-30",
-      "holdings_as_of": "2026-11-17",
+      "holdings_as_of": "2026-11-23",
       "holdings": [
         {
           "sleeve": "industry",
@@ -32,24 +32,11 @@
           "symbol": "000333",
           "name": "美的集团",
           "name_en": "美的集团",
-          "weight": 0.0430937429350725,
-          "sleeve_weight": 0.086187485870145,
+          "weight": 0.04369293095123075,
+          "sleeve_weight": 0.0873858619024615,
           "pair": "美的集团(000333/00300)",
           "pair_en": "Midea Group (000333/00300)",
-          "ah_premium": 0.0669445643303789
-        },
-        {
-          "sleeve": "ah",
-          "sleeve_zh": "AH折价",
-          "sleeve_en": "AH discount",
-          "symbol": "600660",
-          "name": "600660",
-          "name_en": "600660",
-          "weight": 0.04219979419441695,
-          "sleeve_weight": 0.0843995883888339,
-          "pair": "福耀玻璃(600660/03606)",
-          "pair_en": "Fuyao Glass (600660/03606)",
-          "ah_premium": 0.2521894871757124
+          "ah_premium": 0.0828134855461677
         },
         {
           "sleeve": "ah",
@@ -58,11 +45,24 @@
           "symbol": "601328",
           "name": "601328",
           "name_en": "601328",
-          "weight": 0.04208055199114495,
-          "sleeve_weight": 0.0841611039822899,
+          "weight": 0.04327216996557475,
+          "sleeve_weight": 0.0865443399311495,
           "pair": "交通银行(601328/03328)",
           "pair_en": "Bank of Communications (601328/03328)",
-          "ah_premium": 0.1486302180048586
+          "ah_premium": 0.1970596412320142
+        },
+        {
+          "sleeve": "ah",
+          "sleeve_zh": "AH折价",
+          "sleeve_en": "AH discount",
+          "symbol": "600660",
+          "name": "600660",
+          "name_en": "600660",
+          "weight": 0.0419307356878895,
+          "sleeve_weight": 0.083861471375779,
+          "pair": "福耀玻璃(600660/03606)",
+          "pair_en": "Fuyao Glass (600660/03606)",
+          "ah_premium": 0.2581088110962668
         },
         {
           "sleeve": "ah",
@@ -71,11 +71,11 @@
           "symbol": "601658",
           "name": "601658",
           "name_en": "601658",
-          "weight": 0.03966729391677765,
-          "sleeve_weight": 0.0793345878335553,
+          "weight": 0.04056815433124105,
+          "sleeve_weight": 0.0811363086624821,
           "pair": "邮储银行(601658/01658)",
           "pair_en": "PSBC (601658/01658)",
-          "ah_premium": 0.1934036938638581
+          "ah_premium": 0.26325416943149
         },
         {
           "sleeve": "ah",
@@ -84,11 +84,11 @@
           "symbol": "600036",
           "name": "招商银行",
           "name_en": "招商银行",
-          "weight": 0.03931676736387285,
-          "sleeve_weight": 0.0786335347277457,
+          "weight": 0.03935180479513535,
+          "sleeve_weight": 0.0787036095902707,
           "pair": "招商银行(600036/03968)",
           "pair_en": "China Merchants Bank (600036/03968)",
-          "ah_premium": -0.0654268115345528
+          "ah_premium": -0.0401914039203737
         },
         {
           "sleeve": "ah",
@@ -97,11 +97,11 @@
           "symbol": "600276",
           "name": "恒瑞医药",
           "name_en": "恒瑞医药",
-          "weight": 0.0382642607109691,
-          "sleeve_weight": 0.0765285214219382,
+          "weight": 0.03850695664459665,
+          "sleeve_weight": 0.0770139132891933,
           "pair": "恒瑞医药(600276/01276)",
           "pair_en": "Hengrui Medicine (600276/01276)",
-          "ah_premium": 0.158119034774234
+          "ah_premium": 0.2756578508233969
         },
         {
           "sleeve": "ah",
@@ -110,11 +110,11 @@
           "symbol": "002475",
           "name": "立讯精密",
           "name_en": "立讯精密",
-          "weight": 0.03784452488181995,
-          "sleeve_weight": 0.0756890497636399,
+          "weight": 0.0363249826806027,
+          "sleeve_weight": 0.0726499653612054,
           "pair": "立讯精密(002475/02475)",
           "pair_en": "立讯精密(002475/02475)",
-          "ah_premium": 0.235271371114434
+          "ah_premium": 0.1286676559651745
         },
         {
           "sleeve": "ah",
@@ -123,11 +123,11 @@
           "symbol": "603259",
           "name": "药明康德",
           "name_en": "药明康德",
-          "weight": 0.0340310662132214,
-          "sleeve_weight": 0.0680621324264428,
+          "weight": 0.0343234356687367,
+          "sleeve_weight": 0.0686468713374734,
           "pair": "药明康德(603259/02359)",
           "pair_en": "WuXi AppTec (603259/02359)",
-          "ah_premium": -0.1203265516738328
+          "ah_premium": -0.1071356486582062
         },
         {
           "sleeve": "ah",
@@ -136,11 +136,11 @@
           "symbol": "601899",
           "name": "紫金矿业",
           "name_en": "紫金矿业",
-          "weight": 0.0333988286454782,
-          "sleeve_weight": 0.0667976572909564,
+          "weight": 0.0313405405637526,
+          "sleeve_weight": 0.0626810811275052,
           "pair": "紫金矿业(601899/02899)",
           "pair_en": "紫金矿业(601899/02899)",
-          "ah_premium": 0.1176314722713558
+          "ah_premium": 0.1347952205061409
         },
         {
           "sleeve": "ah",
@@ -149,11 +149,11 @@
           "symbol": "300750",
           "name": "宁德时代",
           "name_en": "CATL",
-          "weight": 0.0313917187754446,
-          "sleeve_weight": 0.0627834375508892,
+          "weight": 0.03008766520388695,
+          "sleeve_weight": 0.0601753304077739,
           "pair": "宁德时代(300750/03750)",
           "pair_en": "CATL (300750/03750)",
-          "ah_premium": -0.2267140299384691
+          "ah_premium": -0.2071766369104766
         },
         {
           "sleeve": "ah",
@@ -162,11 +162,11 @@
           "symbol": "000338",
           "name": "潍柴动力",
           "name_en": "潍柴动力",
-          "weight": 0.02880669443062165,
-          "sleeve_weight": 0.0576133888612433,
+          "weight": 0.02919368463379145,
+          "sleeve_weight": 0.0583873692675829,
           "pair": "潍柴动力(000338/02338)",
           "pair_en": "Weichai Power (000338/02338)",
-          "ah_premium": 0.0515796537374706
+          "ah_premium": 0.0596581061124881
         },
         {
           "sleeve": "ah",
@@ -175,11 +175,11 @@
           "symbol": "688008",
           "name": "澜起科技",
           "name_en": "澜起科技",
-          "weight": 0.02504839853231425,
-          "sleeve_weight": 0.0500967970646285,
+          "weight": 0.0254893382032211,
+          "sleeve_weight": 0.0509786764064422,
           "pair": "澜起科技(688008/06809)",
           "pair_en": "Montage Technology (688008/06809)",
-          "ah_premium": 0.066862640424963
+          "ah_premium": 0.1068266271083346
         },
         {
           "sleeve": "ah",
@@ -188,11 +188,11 @@
           "symbol": "603986",
           "name": "兆易创新",
           "name_en": "兆易创新",
-          "weight": 0.02421658300907715,
-          "sleeve_weight": 0.0484331660181543,
+          "weight": 0.024350309095223,
+          "sleeve_weight": 0.048700618190446,
           "pair": "兆易创新(603986/03986)",
           "pair_en": "GigaDevice (603986/03986)",
-          "ah_premium": 0.0189159669213616
+          "ah_premium": 0.0441824607176732
         },
         {
           "sleeve": "ah",
@@ -201,11 +201,11 @@
           "symbol": "300408",
           "name": "三环集团",
           "name_en": "三环集团",
-          "weight": 0.02089621678396965,
-          "sleeve_weight": 0.0417924335679393,
+          "weight": 0.0213199131184003,
+          "sleeve_weight": 0.0426398262368006,
           "pair": "三环集团(300408/06951)",
           "pair_en": "三环集团(300408/06951)",
-          "ah_premium": 0.2222530526090935
+          "ah_premium": 0.3117690105988009
         },
         {
           "sleeve": "ah",
@@ -214,11 +214,11 @@
           "symbol": "300308",
           "name": "中际旭创",
           "name_en": "Zhongji Innolight",
-          "weight": 0.0197435576157989,
-          "sleeve_weight": 0.0394871152315978,
+          "weight": 0.02024737845671695,
+          "sleeve_weight": 0.0404947569134339,
           "pair": "中际旭创(300308/03308)",
           "pair_en": "中际旭创(300308/03308)",
-          "ah_premium": -0.0506685095605599
+          "ah_premium": -0.01615852255075
         },
         {
           "sleeve": "incentive",
@@ -279,110 +279,110 @@
             {
               "pair": "美的集团(000333/00300)",
               "symbol": "000333",
-              "weight": 0.086187485870145,
-              "ah_premium": 0.0669445643303789,
+              "weight": 0.0873858619024615,
+              "ah_premium": 0.0828134855461677,
               "pair_en": "Midea Group (000333/00300)"
-            },
-            {
-              "pair": "福耀玻璃(600660/03606)",
-              "symbol": "600660",
-              "weight": 0.0843995883888339,
-              "ah_premium": 0.2521894871757124,
-              "pair_en": "Fuyao Glass (600660/03606)"
             },
             {
               "pair": "交通银行(601328/03328)",
               "symbol": "601328",
-              "weight": 0.0841611039822899,
-              "ah_premium": 0.1486302180048586,
+              "weight": 0.0865443399311495,
+              "ah_premium": 0.1970596412320142,
               "pair_en": "Bank of Communications (601328/03328)"
+            },
+            {
+              "pair": "福耀玻璃(600660/03606)",
+              "symbol": "600660",
+              "weight": 0.083861471375779,
+              "ah_premium": 0.2581088110962668,
+              "pair_en": "Fuyao Glass (600660/03606)"
             },
             {
               "pair": "邮储银行(601658/01658)",
               "symbol": "601658",
-              "weight": 0.0793345878335553,
-              "ah_premium": 0.1934036938638581,
+              "weight": 0.0811363086624821,
+              "ah_premium": 0.26325416943149,
               "pair_en": "PSBC (601658/01658)"
             },
             {
               "pair": "招商银行(600036/03968)",
               "symbol": "600036",
-              "weight": 0.0786335347277457,
-              "ah_premium": -0.0654268115345528,
+              "weight": 0.0787036095902707,
+              "ah_premium": -0.0401914039203737,
               "pair_en": "China Merchants Bank (600036/03968)"
             },
             {
               "pair": "恒瑞医药(600276/01276)",
               "symbol": "600276",
-              "weight": 0.0765285214219382,
-              "ah_premium": 0.158119034774234,
+              "weight": 0.0770139132891933,
+              "ah_premium": 0.2756578508233969,
               "pair_en": "Hengrui Medicine (600276/01276)"
             },
             {
               "pair": "立讯精密(002475/02475)",
               "symbol": "002475",
-              "weight": 0.0756890497636399,
-              "ah_premium": 0.235271371114434,
+              "weight": 0.0726499653612054,
+              "ah_premium": 0.1286676559651745,
               "pair_en": "立讯精密(002475/02475)"
             },
             {
               "pair": "药明康德(603259/02359)",
               "symbol": "603259",
-              "weight": 0.0680621324264428,
-              "ah_premium": -0.1203265516738328,
+              "weight": 0.0686468713374734,
+              "ah_premium": -0.1071356486582062,
               "pair_en": "WuXi AppTec (603259/02359)"
             },
             {
               "pair": "紫金矿业(601899/02899)",
               "symbol": "601899",
-              "weight": 0.0667976572909564,
-              "ah_premium": 0.1176314722713558,
+              "weight": 0.0626810811275052,
+              "ah_premium": 0.1347952205061409,
               "pair_en": "紫金矿业(601899/02899)"
             },
             {
               "pair": "宁德时代(300750/03750)",
               "symbol": "300750",
-              "weight": 0.0627834375508892,
-              "ah_premium": -0.2267140299384691,
+              "weight": 0.0601753304077739,
+              "ah_premium": -0.2071766369104766,
               "pair_en": "CATL (300750/03750)"
             },
             {
               "pair": "潍柴动力(000338/02338)",
               "symbol": "000338",
-              "weight": 0.0576133888612433,
-              "ah_premium": 0.0515796537374706,
+              "weight": 0.0583873692675829,
+              "ah_premium": 0.0596581061124881,
               "pair_en": "Weichai Power (000338/02338)"
             },
             {
               "pair": "澜起科技(688008/06809)",
               "symbol": "688008",
-              "weight": 0.0500967970646285,
-              "ah_premium": 0.066862640424963,
+              "weight": 0.0509786764064422,
+              "ah_premium": 0.1068266271083346,
               "pair_en": "Montage Technology (688008/06809)"
             },
             {
               "pair": "兆易创新(603986/03986)",
               "symbol": "603986",
-              "weight": 0.0484331660181543,
-              "ah_premium": 0.0189159669213616,
+              "weight": 0.048700618190446,
+              "ah_premium": 0.0441824607176732,
               "pair_en": "GigaDevice (603986/03986)"
             },
             {
               "pair": "三环集团(300408/06951)",
               "symbol": "300408",
-              "weight": 0.0417924335679393,
-              "ah_premium": 0.2222530526090935,
+              "weight": 0.0426398262368006,
+              "ah_premium": 0.3117690105988009,
               "pair_en": "三环集团(300408/06951)"
             },
             {
               "pair": "中际旭创(300308/03308)",
               "symbol": "300308",
-              "weight": 0.0394871152315978,
-              "ah_premium": -0.0506685095605599,
+              "weight": 0.0404947569134339,
+              "ah_premium": -0.01615852255075,
               "pair_en": "中际旭创(300308/03308)"
             }
           ],
-          "holdings_as_of": "2026-11-17",
+          "holdings_as_of": "2026-11-23",
           "latest_rebalance": "2026-09-30",
           "weight_note_zh": "层内权重随价格漂移（季内不调仓）",
           "weight_note_en": "Intra-sleeve weights drift with prices (no rebalance intra-quarter)"
@@ -578,116 +578,116 @@
         }
       },
       "projected_month_end": {
-        "signal_date": "2026-11-17",
+        "signal_date": "2026-11-23",
         "month": "2026-11",
         "unchanged": false,
         "ah": {
           "unchanged": true,
-          "signal_date": "2026-11-17",
+          "signal_date": "2026-11-23",
           "holdings": [
             {
               "pair": "美的集团(000333/00300)",
               "symbol": "000333",
-              "weight": 0.086187485870145,
-              "ah_premium": 0.0669445643303789,
+              "weight": 0.0873858619024615,
+              "ah_premium": 0.0828134855461677,
               "pair_en": "Midea Group (000333/00300)"
-            },
-            {
-              "pair": "福耀玻璃(600660/03606)",
-              "symbol": "600660",
-              "weight": 0.0843995883888339,
-              "ah_premium": 0.2521894871757124,
-              "pair_en": "Fuyao Glass (600660/03606)"
             },
             {
               "pair": "交通银行(601328/03328)",
               "symbol": "601328",
-              "weight": 0.0841611039822899,
-              "ah_premium": 0.1486302180048586,
+              "weight": 0.0865443399311495,
+              "ah_premium": 0.1970596412320142,
               "pair_en": "Bank of Communications (601328/03328)"
+            },
+            {
+              "pair": "福耀玻璃(600660/03606)",
+              "symbol": "600660",
+              "weight": 0.083861471375779,
+              "ah_premium": 0.2581088110962668,
+              "pair_en": "Fuyao Glass (600660/03606)"
             },
             {
               "pair": "邮储银行(601658/01658)",
               "symbol": "601658",
-              "weight": 0.0793345878335553,
-              "ah_premium": 0.1934036938638581,
+              "weight": 0.0811363086624821,
+              "ah_premium": 0.26325416943149,
               "pair_en": "PSBC (601658/01658)"
             },
             {
               "pair": "招商银行(600036/03968)",
               "symbol": "600036",
-              "weight": 0.0786335347277457,
-              "ah_premium": -0.0654268115345528,
+              "weight": 0.0787036095902707,
+              "ah_premium": -0.0401914039203737,
               "pair_en": "China Merchants Bank (600036/03968)"
             },
             {
               "pair": "恒瑞医药(600276/01276)",
               "symbol": "600276",
-              "weight": 0.0765285214219382,
-              "ah_premium": 0.158119034774234,
+              "weight": 0.0770139132891933,
+              "ah_premium": 0.2756578508233969,
               "pair_en": "Hengrui Medicine (600276/01276)"
             },
             {
               "pair": "立讯精密(002475/02475)",
               "symbol": "002475",
-              "weight": 0.0756890497636399,
-              "ah_premium": 0.235271371114434,
+              "weight": 0.0726499653612054,
+              "ah_premium": 0.1286676559651745,
               "pair_en": "立讯精密(002475/02475)"
             },
             {
               "pair": "药明康德(603259/02359)",
               "symbol": "603259",
-              "weight": 0.0680621324264428,
-              "ah_premium": -0.1203265516738328,
+              "weight": 0.0686468713374734,
+              "ah_premium": -0.1071356486582062,
               "pair_en": "WuXi AppTec (603259/02359)"
             },
             {
               "pair": "紫金矿业(601899/02899)",
               "symbol": "601899",
-              "weight": 0.0667976572909564,
-              "ah_premium": 0.1176314722713558,
+              "weight": 0.0626810811275052,
+              "ah_premium": 0.1347952205061409,
               "pair_en": "紫金矿业(601899/02899)"
             },
             {
               "pair": "宁德时代(300750/03750)",
               "symbol": "300750",
-              "weight": 0.0627834375508892,
-              "ah_premium": -0.2267140299384691,
+              "weight": 0.0601753304077739,
+              "ah_premium": -0.2071766369104766,
               "pair_en": "CATL (300750/03750)"
             },
             {
               "pair": "潍柴动力(000338/02338)",
               "symbol": "000338",
-              "weight": 0.0576133888612433,
-              "ah_premium": 0.0515796537374706,
+              "weight": 0.0583873692675829,
+              "ah_premium": 0.0596581061124881,
               "pair_en": "Weichai Power (000338/02338)"
             },
             {
               "pair": "澜起科技(688008/06809)",
               "symbol": "688008",
-              "weight": 0.0500967970646285,
-              "ah_premium": 0.066862640424963,
+              "weight": 0.0509786764064422,
+              "ah_premium": 0.1068266271083346,
               "pair_en": "Montage Technology (688008/06809)"
             },
             {
               "pair": "兆易创新(603986/03986)",
               "symbol": "603986",
-              "weight": 0.0484331660181543,
-              "ah_premium": 0.0189159669213616,
+              "weight": 0.048700618190446,
+              "ah_premium": 0.0441824607176732,
               "pair_en": "GigaDevice (603986/03986)"
             },
             {
               "pair": "三环集团(300408/06951)",
               "symbol": "300408",
-              "weight": 0.0417924335679393,
-              "ah_premium": 0.2222530526090935,
+              "weight": 0.0426398262368006,
+              "ah_premium": 0.3117690105988009,
               "pair_en": "三环集团(300408/06951)"
             },
             {
               "pair": "中际旭创(300308/03308)",
               "symbol": "300308",
-              "weight": 0.0394871152315978,
-              "ah_premium": -0.0506685095605599,
+              "weight": 0.0404947569134339,
+              "ah_premium": -0.01615852255075,
               "pair_en": "中际旭创(300308/03308)"
             }
           ],
@@ -697,7 +697,7 @@
           "note_en": "AH rebalances quarterly (Mar/Jun/Sep/Dec); hold buffer this month — no change."
         },
         "industry": {
-          "signal_date": "2026-11-20",
+          "signal_date": "2026-11-27",
           "month": "2026-11",
           "holdings": [
             {
@@ -713,7 +713,7 @@
         },
         "incentive": {
           "unchanged": false,
-          "signal_date": "2026-11-17",
+          "signal_date": "2026-11-23",
           "entries": [],
           "exits": [
             {
@@ -748,48 +748,48 @@
         "Top 20 = look-through weights (AH/industry sleeves include price drift); month-end panel shows per-sleeve entries/exits or hold-buffer notes."
       ],
       "metrics": {
-        "cagr": 0.15257188304960523,
-        "sharpe": 0.9597314649565634,
-        "max_drawdown": -0.1660028936545056,
-        "final_nav": 3.404144849138863,
-        "turnover_per_year": 1.9424105917036598
+        "cagr": 0.15166362643672926,
+        "sharpe": 0.9547259723743597,
+        "max_drawdown": -0.16600289365450394,
+        "final_nav": 3.388923903177539,
+        "turnover_per_year": 1.9386894986161056
       },
       "benchmark_metrics": {
-        "cagr": 0.002643571926734145,
-        "sharpe": 0.01367653595275832,
+        "cagr": 0.0021074420202644717,
+        "sharpe": 0.010912190775270152,
         "max_drawdown": -0.4560262048486471,
-        "final_nav": 1.0230372699569314
+        "final_nav": 1.0183628477558406
       },
       "nav_start": "2018-04-02",
       "backtest_start": "2018-04-02",
-      "backtest_end": "2026-11-17",
+      "backtest_end": "2026-11-23",
       "cost_bps": 20.0,
       "nav_src": "nav/composite.json",
-      "nav_points": 2090
+      "nav_points": 2094
     },
     "etf": {
       "id": "etf",
       "featured_variant": "6M skip 1M",
       "execution_note": "Month-end momentum ranking; trades execute on the next month's first trading day at 50/50 when the selected ETF set changes; weights drift naturally otherwise with no monthly rebalance.",
       "latest_rebalance": "2026-11-02",
-      "holdings_as_of": "2026-11-20",
+      "holdings_as_of": "2026-11-27",
       "holdings": [
         {
           "symbol": "512120",
           "name": "医药",
-          "weight": 0.5105842122759738,
+          "weight": 0.502969108250396,
           "name_en": "Healthcare ETF"
         },
         {
           "symbol": "512220",
           "name": "TMT",
-          "weight": 0.4894157877240262,
+          "weight": 0.49703089174960413,
           "name_en": "TMT ETF"
         }
       ],
       "cash_weight": 0.0,
       "projected_month_end": {
-        "signal_date": "2026-11-20",
+        "signal_date": "2026-11-27",
         "month": "2026-11",
         "holdings": [
           {
@@ -823,35 +823,35 @@
           {
             "symbol": "512120",
             "name": "医药",
-            "weight": 0.5105842122759738,
+            "weight": 0.502969108250396,
             "name_en": "Healthcare ETF"
           },
           {
             "symbol": "512220",
             "name": "TMT",
-            "weight": 0.4894157877240262,
+            "weight": 0.49703089174960413,
             "name_en": "TMT ETF"
           }
         ],
         "unchanged": false
       },
       "metrics": {
-        "cagr": 0.07780550026792143,
-        "sharpe": 0.34654430312393586,
-        "max_drawdown": -0.3460796536710232,
-        "final_nav": 1.9938903658614562,
-        "turnover_per_year": 5.97298798458347
+        "cagr": 0.08474848034694027,
+        "sharpe": 0.3753598572188514,
+        "max_drawdown": -0.34607965367102356,
+        "final_nav": 2.1186646879665543,
+        "turnover_per_year": 5.960584966233098
       },
       "benchmark_metrics": {
-        "cagr": 0.0030378663541674733,
-        "sharpe": 0.01592857040991221,
+        "cagr": 0.005977457628937977,
+        "sharpe": 0.031279673311716494,
         "max_drawdown": -0.456026204848647,
-        "final_nav": 1.0283306215443284
+        "final_nav": 1.0565443047451197
       },
       "nav_start": "2017-09-01",
       "cost_bps": 30.0,
       "backtest_start": "2017-09-01",
-      "backtest_end": "2026-11-20",
+      "backtest_end": "2026-11-27",
       "universe": {
         "513050": "中概互联",
         "159928": "消费",
@@ -863,195 +863,195 @@
         "HYDRO_EQ": "水电等权"
       },
       "nav_src": "nav/etf.json",
-      "nav_points": 2236
+      "nav_points": 2241
     },
     "ah": {
       "id": "ah",
       "latest_rebalance": "2026-11-02",
-      "holdings_as_of": "2026-11-17",
+      "holdings_as_of": "2026-11-23",
       "holdings": [
         {
-          "pair": "立讯精密(002475/02475)",
-          "weight": 0.07512866569768106,
-          "ah_premium": 0.23527137111443408,
-          "pair_en": "立讯精密(002475/02475)"
-        },
-        {
           "pair": "美的集团(000333/00300)",
-          "weight": 0.07473806837138067,
-          "ah_premium": 0.06694456433037899,
+          "weight": 0.07565086565118809,
+          "ah_premium": 0.08281348554616774,
           "pair_en": "Midea Group (000333/00300)"
         },
         {
           "pair": "药明康德(603259/02359)",
-          "weight": 0.07395441201749345,
-          "ah_premium": -0.12032655167383288,
+          "weight": 0.07446537077888919,
+          "ah_premium": -0.10713564865820624,
           "pair_en": "WuXi AppTec (603259/02359)"
         },
         {
           "pair": "交通银行(601328/03328)",
-          "weight": 0.0715080743536497,
-          "ah_premium": 0.14863021800485865,
+          "weight": 0.07341036783793177,
+          "ah_premium": 0.19705964123201425,
           "pair_en": "Bank of Communications (601328/03328)"
         },
         {
           "pair": "邮储银行(601658/01658)",
-          "weight": 0.07081133321863378,
-          "ah_premium": 0.19340369386385814,
+          "weight": 0.07229870489666307,
+          "ah_premium": 0.26325416943149005,
           "pair_en": "PSBC (601658/01658)"
         },
         {
+          "pair": "立讯精密(002475/02475)",
+          "weight": 0.07199181209946684,
+          "ah_premium": 0.1286676559651745,
+          "pair_en": "立讯精密(002475/02475)"
+        },
+        {
           "pair": "招商银行(600036/03968)",
-          "weight": 0.07063646614177728,
-          "ah_premium": -0.06542681153455288,
+          "weight": 0.07058150056239854,
+          "ah_premium": -0.04019140392037379,
           "pair_en": "China Merchants Bank (600036/03968)"
         },
         {
-          "pair": "宁德时代(300750/03750)",
-          "weight": 0.06970383716202896,
-          "ah_premium": -0.22671402993846912,
-          "pair_en": "CATL (300750/03750)"
-        },
-        {
-          "pair": "恒瑞医药(600276/01276)",
-          "weight": 0.06871270633089147,
-          "ah_premium": 0.15811903477423406,
-          "pair_en": "Hengrui Medicine (600276/01276)"
-        },
-        {
           "pair": "中远海控(601919/01919)",
-          "weight": 0.06801001535855809,
-          "ah_premium": 0.19455287552164569,
+          "weight": 0.06915732911665011,
+          "ah_premium": 0.19869604869794855,
           "pair_en": "中远海控(601919/01919)"
         },
         {
-          "pair": "紫金矿业(601899/02899)",
-          "weight": 0.06797443889631455,
-          "ah_premium": 0.11763147227135584,
-          "pair_en": "紫金矿业(601899/02899)"
+          "pair": "恒瑞医药(600276/01276)",
+          "weight": 0.06903319820515866,
+          "ah_premium": 0.2756578508233969,
+          "pair_en": "Hengrui Medicine (600276/01276)"
+        },
+        {
+          "pair": "宁德时代(300750/03750)",
+          "weight": 0.06669682341993147,
+          "ah_premium": -0.2071766369104766,
+          "pair_en": "CATL (300750/03750)"
         },
         {
           "pair": "潍柴动力(000338/02338)",
-          "weight": 0.06458038870124548,
-          "ah_premium": 0.05157965373747064,
+          "weight": 0.06533880871406232,
+          "ah_premium": 0.05965810611248812,
           "pair_en": "Weichai Power (000338/02338)"
         },
         {
+          "pair": "紫金矿业(601899/02899)",
+          "weight": 0.0636789581882089,
+          "ah_premium": 0.1347952205061409,
+          "pair_en": "紫金矿业(601899/02899)"
+        },
+        {
           "pair": "三环集团(300408/06951)",
-          "weight": 0.05964664568525792,
-          "ah_premium": 0.22225305260909356,
+          "weight": 0.06075455747000972,
+          "ah_premium": 0.3117690105988009,
           "pair_en": "三环集团(300408/06951)"
         },
         {
           "pair": "兆易创新(603986/03986)",
-          "weight": 0.05669292719341304,
-          "ah_premium": 0.01891596692136166,
+          "weight": 0.056910914840070194,
+          "ah_premium": 0.04418246071767329,
           "pair_en": "GigaDevice (603986/03986)"
         },
         {
           "pair": "澜起科技(688008/06809)",
-          "weight": 0.05570426416748305,
-          "ah_premium": 0.06686264042496304,
+          "weight": 0.056590314546627,
+          "ah_premium": 0.10682662710833468,
           "pair_en": "Montage Technology (688008/06809)"
         },
         {
           "pair": "中际旭创(300308/03308)",
-          "weight": 0.0521977567041915,
-          "ah_premium": -0.050668509560559905,
+          "weight": 0.05344047367274409,
+          "ah_premium": -0.01615852255075001,
           "pair_en": "中际旭创(300308/03308)"
         }
       ],
       "projected_month_end": {
-        "signal_date": "2026-11-17",
+        "signal_date": "2026-11-23",
         "holdings": [
           {
             "pair": "宁德时代(300750/03750)",
             "weight": 0.06666666666666667,
-            "ah_premium": -0.2267140299384691,
+            "ah_premium": -0.2071766369104766,
             "pair_en": "CATL (300750/03750)"
           },
           {
             "pair": "药明康德(603259/02359)",
             "weight": 0.06666666666666667,
-            "ah_premium": -0.1203265516738328,
+            "ah_premium": -0.1071356486582062,
             "pair_en": "WuXi AppTec (603259/02359)"
           },
           {
             "pair": "招商银行(600036/03968)",
             "weight": 0.06666666666666667,
-            "ah_premium": -0.0654268115345528,
+            "ah_premium": -0.0401914039203737,
             "pair_en": "China Merchants Bank (600036/03968)"
           },
           {
             "pair": "中际旭创(300308/03308)",
             "weight": 0.06666666666666667,
-            "ah_premium": -0.0506685095605599,
+            "ah_premium": -0.01615852255075,
             "pair_en": "中际旭创(300308/03308)"
           },
           {
             "pair": "兆易创新(603986/03986)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.0189159669213616,
+            "ah_premium": 0.0441824607176732,
             "pair_en": "GigaDevice (603986/03986)"
           },
           {
             "pair": "潍柴动力(000338/02338)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.0515796537374706,
+            "ah_premium": 0.0596581061124881,
             "pair_en": "Weichai Power (000338/02338)"
-          },
-          {
-            "pair": "澜起科技(688008/06809)",
-            "weight": 0.06666666666666667,
-            "ah_premium": 0.066862640424963,
-            "pair_en": "Montage Technology (688008/06809)"
-          },
-          {
-            "pair": "美的集团(000333/00300)",
-            "weight": 0.06666666666666667,
-            "ah_premium": 0.0669445643303789,
-            "pair_en": "Midea Group (000333/00300)"
           },
           {
             "pair": "东山精密(002384/02384)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.0964534190416959,
+            "ah_premium": 0.0672600784459802,
             "pair_en": "东山精密(002384/02384)"
+          },
+          {
+            "pair": "美的集团(000333/00300)",
+            "weight": 0.06666666666666667,
+            "ah_premium": 0.0828134855461677,
+            "pair_en": "Midea Group (000333/00300)"
+          },
+          {
+            "pair": "澜起科技(688008/06809)",
+            "weight": 0.06666666666666667,
+            "ah_premium": 0.1068266271083346,
+            "pair_en": "Montage Technology (688008/06809)"
+          },
+          {
+            "pair": "立讯精密(002475/02475)",
+            "weight": 0.06666666666666667,
+            "ah_premium": 0.1286676559651745,
+            "pair_en": "立讯精密(002475/02475)"
           },
           {
             "pair": "紫金矿业(601899/02899)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.1176314722713558,
+            "ah_premium": 0.1347952205061409,
             "pair_en": "紫金矿业(601899/02899)"
+          },
+          {
+            "pair": "迈威生物-U(688062/02493)",
+            "weight": 0.06666666666666667,
+            "ah_premium": 0.1907470860623552,
+            "pair_en": "迈威生物-U(688062/02493)"
           },
           {
             "pair": "交通银行(601328/03328)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.1486302180048586,
+            "ah_premium": 0.1970596412320142,
             "pair_en": "Bank of Communications (601328/03328)"
-          },
-          {
-            "pair": "恒瑞医药(600276/01276)",
-            "weight": 0.06666666666666667,
-            "ah_premium": 0.158119034774234,
-            "pair_en": "Hengrui Medicine (600276/01276)"
-          },
-          {
-            "pair": "邮储银行(601658/01658)",
-            "weight": 0.06666666666666667,
-            "ah_premium": 0.1934036938638581,
-            "pair_en": "PSBC (601658/01658)"
           },
           {
             "pair": "中远海控(601919/01919)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.1945528755216456,
+            "ah_premium": 0.1986960486979485,
             "pair_en": "中远海控(601919/01919)"
           },
           {
             "pair": "海尔智家(600690/06690)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.2122891295507265,
+            "ah_premium": 0.2173377593223706,
             "pair_en": "Haier Smart Home (600690/06690)"
           }
         ],
@@ -1059,27 +1059,39 @@
           {
             "pair": "东山精密(002384/02384)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.0964534190416959,
+            "ah_premium": 0.0672600784459802,
             "pair_en": "东山精密(002384/02384)"
+          },
+          {
+            "pair": "迈威生物-U(688062/02493)",
+            "weight": 0.06666666666666667,
+            "ah_premium": 0.1907470860623552,
+            "pair_en": "迈威生物-U(688062/02493)"
           },
           {
             "pair": "海尔智家(600690/06690)",
             "weight": 0.06666666666666667,
-            "ah_premium": 0.2122891295507265,
+            "ah_premium": 0.2173377593223706,
             "pair_en": "Haier Smart Home (600690/06690)"
           }
         ],
         "exits": [
           {
-            "pair": "立讯精密(002475/02475)",
-            "weight": 0.07512866569768106,
-            "ah_premium": 0.23527137111443408,
-            "pair_en": "立讯精密(002475/02475)"
+            "pair": "邮储银行(601658/01658)",
+            "weight": 0.07229870489666307,
+            "ah_premium": 0.26325416943149005,
+            "pair_en": "PSBC (601658/01658)"
+          },
+          {
+            "pair": "恒瑞医药(600276/01276)",
+            "weight": 0.06903319820515866,
+            "ah_premium": 0.2756578508233969,
+            "pair_en": "Hengrui Medicine (600276/01276)"
           },
           {
             "pair": "三环集团(300408/06951)",
-            "weight": 0.05964664568525792,
-            "ah_premium": 0.22225305260909356,
+            "weight": 0.06075455747000972,
+            "ah_premium": 0.3117690105988009,
             "pair_en": "三环集团(300408/06951)"
           }
         ],
@@ -1087,30 +1099,30 @@
         "month": "2026-11"
       },
       "metrics": {
-        "cagr": 0.17001000237044162,
-        "sharpe": 0.9217197887776355,
-        "max_drawdown": -0.2352080221253654,
-        "final_equity": 5.51024278757327,
-        "turnover_per_year": 3.915532590770908,
-        "average_names": 14.77815699658703
+        "cagr": 0.1693455828532755,
+        "sharpe": 0.9179849838954596,
+        "max_drawdown": -0.2352080221253655,
+        "final_equity": 5.490418445198737,
+        "turnover_per_year": 3.909623839376385,
+        "average_names": 14.778492995077622
       },
       "benchmark_metrics": {
-        "cagr": 0.03028843717435903,
-        "sharpe": 0.1598285436555137,
-        "max_drawdown": -0.42157023010313777
+        "cagr": 0.029796214865593917,
+        "sharpe": 0.15732391596413922,
+        "max_drawdown": -0.42157023010313666
       },
       "nav_start": "2016-01-04",
       "cost_bps": 30.0,
       "universe_pairs": 211,
       "nav_src": "nav/ah.json",
-      "nav_points": 2637
+      "nav_points": 2641
     },
     "dividend": {
       "id": "dividend",
       "featured_variant": "12M momentum",
       "execution_note": "月末信号，次月首个交易日调仓；仅当持仓变化时交易；成本30bps",
       "latest_rebalance": "2026-11-02",
-      "holdings_as_of": "2026-11-20",
+      "holdings_as_of": "2026-11-27",
       "holdings": [
         {
           "symbol": "510880",
@@ -1120,7 +1132,7 @@
         }
       ],
       "projected_month_end": {
-        "signal_date": "2026-11-20",
+        "signal_date": "2026-11-27",
         "month": "2026-11",
         "holdings": [
           {
@@ -1135,22 +1147,22 @@
         "unchanged": true
       },
       "metrics": {
-        "cagr": 0.18554946194414512,
-        "sharpe": 0.7387272394909532,
+        "cagr": 0.18347683100726475,
+        "sharpe": 0.731225569107101,
         "max_drawdown": -0.29889681608653906,
-        "final_nav": 3.608755061512952,
-        "turnover_per_year": 1.591503267973856
+        "final_nav": 3.5729727132798117,
+        "turnover_per_year": 1.5874683085838464
       },
       "benchmark_metrics": {
-        "cagr": 0.008118580263959174,
-        "sharpe": 0.04360663810134355,
+        "cagr": 0.011714015226854224,
+        "sharpe": 0.0627548439670505,
         "max_drawdown": -0.4560262048486472,
-        "final_nav": 1.0628641348420085
+        "final_nav": 1.0920252930898113
       },
       "nav_start": "2019-05-06",
       "cost_bps": 30.0,
       "backtest_start": "2019-05-06",
-      "backtest_end": "2026-11-20",
+      "backtest_end": "2026-11-27",
       "universe": {
         "510880": "红利ETF",
         "159915": "创业板ETF"
@@ -1170,90 +1182,90 @@
         }
       ],
       "nav_src": "nav/dividend.json",
-      "nav_points": 1833
+      "nav_points": 1838
     },
     "equity": {
       "id": "equity",
       "featured_variant": "daily_7x14_ma200_swap_esop_filter",
       "execution_note": "Daily event-driven entries at 7% per slot; displayed weights drift with prices since entry (no intra-hold rebalance).",
-      "latest_rebalance": "2026-11-19",
-      "holdings_as_of": "2026-11-19",
+      "latest_rebalance": "2026-11-26",
+      "holdings_as_of": "2026-11-26",
       "holdings": [
         {
           "symbol": "603129",
           "name": "春风动力",
           "name_en": "春风动力",
-          "weight": 0.08522615854435102,
+          "weight": 0.08854627618787055,
           "entry_weight": 0.07
         },
         {
           "symbol": "300124",
           "name": "汇川技术",
           "name_en": "Inovance Technology",
-          "weight": 0.08387704751622664,
+          "weight": 0.08433512773100789,
           "entry_weight": 0.07
         },
         {
           "symbol": "000739",
           "name": "普洛药业",
           "name_en": "普洛药业",
-          "weight": 0.08373475325245522,
+          "weight": 0.08243261940485787,
           "entry_weight": 0.07
         },
         {
           "symbol": "688002",
           "name": "睿创微纳",
           "name_en": "睿创微纳",
-          "weight": 0.07800788844315515,
-          "entry_weight": 0.07
-        },
-        {
-          "symbol": "603259",
-          "name": "药明康德",
-          "name_en": "药明康德",
-          "weight": 0.07700364898815323,
+          "weight": 0.08073520112544971,
           "entry_weight": 0.07
         },
         {
           "symbol": "000100",
           "name": "TCL 科技",
           "name_en": "TCL 科技",
-          "weight": 0.07661937491178797,
+          "weight": 0.07841809531301146,
           "entry_weight": 0.07
         },
         {
-          "symbol": "002648",
-          "name": "卫星石化",
-          "name_en": "卫星石化",
-          "weight": 0.06627063712734653,
+          "symbol": "603259",
+          "name": "药明康德",
+          "name_en": "药明康德",
+          "weight": 0.07744678129642898,
           "entry_weight": 0.07
         },
         {
           "symbol": "300454",
           "name": "深信服",
           "name_en": "深信服",
-          "weight": 0.06505060221640332,
+          "weight": 0.06507301718464698,
+          "entry_weight": 0.07
+        },
+        {
+          "symbol": "002648",
+          "name": "卫星石化",
+          "name_en": "卫星石化",
+          "weight": 0.06493536567959268,
           "entry_weight": 0.07
         },
         {
           "symbol": "002371",
           "name": "北方华创",
           "name_en": "NAURA Technology",
-          "weight": 0.06012324939967175,
+          "weight": 0.05745727864143193,
           "entry_weight": 0.07
         },
         {
           "symbol": "002436",
           "name": "兴森科技",
           "name_en": "兴森科技",
-          "weight": 0.05069022000945534,
+          "weight": 0.04726566495444036,
           "entry_weight": 0.07
         },
         {
           "symbol": "300408",
           "name": "三环集团",
           "name_en": "三环集团",
-          "weight": 0.04339641959099417,
+          "weight": 0.04335457248126182,
           "entry_weight": 0.07
         }
       ],
@@ -1261,12 +1273,12 @@
         "positions": 11,
         "max_slots": 14,
         "slot_weight": 0.07,
-        "gross_weight": 0.7700000000000002,
+        "gross_weight": 0.7700000000000004,
         "book_gross_weight": 0.7700000000000002,
         "hold_months": 9,
         "replacement": "ma200_swap",
         "universe": "hs300_csi500",
-        "avg_positions": 9.94549583648751
+        "avg_positions": 9.947487721949377
       },
       "rules_zh": [
         "事件：股权激励 strict core；员工持股仅限「X年/第N期员工持股计划（草案）」。",
@@ -1384,15 +1396,15 @@
       ],
       "watchlist_month": "2026-10-31",
       "projected_month_end": {
-        "signal_date": "2026-11-19",
+        "signal_date": "2026-11-26",
         "month": "2026-11",
-        "as_of": "2026-11-19",
+        "as_of": "2026-11-26",
         "holdings": [
           {
             "symbol": "000100",
             "name": "TCL 科技",
             "name_en": "TCL 科技",
-            "weight": 0.07661937491178797,
+            "weight": 0.07841809531301146,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1401,7 +1413,7 @@
             "symbol": "000739",
             "name": "普洛药业",
             "name_en": "普洛药业",
-            "weight": 0.08373475325245522,
+            "weight": 0.08243261940485787,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1410,7 +1422,7 @@
             "symbol": "002371",
             "name": "北方华创",
             "name_en": "NAURA Technology",
-            "weight": 0.06012324939967175,
+            "weight": 0.05745727864143193,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1419,7 +1431,7 @@
             "symbol": "002436",
             "name": "兴森科技",
             "name_en": "兴森科技",
-            "weight": 0.05069022000945534,
+            "weight": 0.04726566495444036,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1428,7 +1440,7 @@
             "symbol": "002648",
             "name": "卫星石化",
             "name_en": "卫星石化",
-            "weight": 0.06627063712734653,
+            "weight": 0.06493536567959268,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1437,7 +1449,7 @@
             "symbol": "300124",
             "name": "汇川技术",
             "name_en": "Inovance Technology",
-            "weight": 0.08387704751622664,
+            "weight": 0.08433512773100789,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1446,7 +1458,7 @@
             "symbol": "300408",
             "name": "三环集团",
             "name_en": "三环集团",
-            "weight": 0.04339641959099417,
+            "weight": 0.04335457248126182,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1455,7 +1467,7 @@
             "symbol": "300454",
             "name": "深信服",
             "name_en": "深信服",
-            "weight": 0.06505060221640332,
+            "weight": 0.06507301718464698,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1464,7 +1476,7 @@
             "symbol": "603129",
             "name": "春风动力",
             "name_en": "春风动力",
-            "weight": 0.08522615854435102,
+            "weight": 0.08854627618787055,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1473,7 +1485,7 @@
             "symbol": "603259",
             "name": "药明康德",
             "name_en": "药明康德",
-            "weight": 0.07700364898815323,
+            "weight": 0.07744678129642898,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1482,7 +1494,7 @@
             "symbol": "688002",
             "name": "睿创微纳",
             "name_en": "睿创微纳",
-            "weight": 0.07800788844315515,
+            "weight": 0.08073520112544971,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1493,15 +1505,15 @@
         "unchanged": true
       },
       "metrics": {
-        "cagr": 0.1594922388574651,
-        "sharpe": 0.759061529835137,
-        "max_drawdown": -0.26787984564092804,
-        "final_nav": 3.910813729163125,
-        "turnover_per_year": 2.465345543806647,
-        "excess_cagr": 0.1551977265197706
+        "cagr": 0.1586224848089537,
+        "sharpe": 0.7551984365424317,
+        "max_drawdown": -0.2708791030290921,
+        "final_nav": 3.8948368352180958,
+        "turnover_per_year": 2.461008419200805,
+        "excess_cagr": 0.15672364760211988
       },
       "benchmark_metrics": {
-        "cagr": 0.004294512337694512,
+        "cagr": 0.0018988372068338144,
         "sharpe": null,
         "max_drawdown": null,
         "final_nav": null
@@ -1594,10 +1606,10 @@
       "core_symbols": 1191,
       "nav_start": "2017-09-01",
       "backtest_start": "2017-09-01",
-      "backtest_end": "2026-11-19",
+      "backtest_end": "2026-11-26",
       "cost_bps": 20.0,
       "nav_src": "nav/equity.json",
-      "nav_points": 2235
+      "nav_points": 2240
     }
   }
 }
