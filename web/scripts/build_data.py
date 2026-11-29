@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).resolve().parents[1] / "data" / "strategies.json"
 NAV_DIR = Path(__file__).resolve().parents[1] / "data" / "nav"
-DATA_VERSION = 32
+DATA_VERSION = 34
 SRC = ROOT / "src"
 WEB_DIR = Path(__file__).resolve().parents[1]
 INDEX_HTML = WEB_DIR / "index.html"
@@ -153,7 +153,9 @@ ETF_STRATEGY = "6M skip 1M"
 ETF_NAV_START = "2017-09-01"
 AH_TOP_PCT = 0.10
 DIVIDEND_CHINEXT_DIR = RESULTS / "dividend_chinext_momentum"
-DIVIDEND_CHINEXT_STRATEGY = "12M+Abs+6M fastExit + hysteresis 3% (DivLowVol/ChiNext)"
+DIVIDEND_CHINEXT_STRATEGY = (
+    "12M+Abs+6M fastExit + hysteresis 3% + Margin/M2 P80 veto (DivLowVol/ChiNext)"
+)
 PAIR_NAMES = {"512890": "红利低波ETF", "159915": "创业板ETF", "510880": "红利ETF"}
 SLOT_STRATEGY = "daily_7x14_hold12_inc_ma60"
 DAILY_EQUITY_FILE = RESULTS / "equity_incentive_daily_canonical_equity.csv"
@@ -607,7 +609,9 @@ def compute_dividend_chinext_state() -> dict:
         PAIR_NAMES as STRATEGY_PAIR_NAMES,
         PAIR_NAMES_EN as STRATEGY_PAIR_NAMES_EN,
         STRATEGY_NAME,
+        expanding_ratio_pctl_threshold,
         export_canonical_outputs,
+        load_margin_m2_ratio,
         load_pair_prices,
         run_featured_strategy,
         select_at_date,
@@ -650,7 +654,17 @@ def compute_dividend_chinext_state() -> dict:
     elif not holdings.empty:
         last_row = holdings.sort_values("date").iloc[-1]
         prev_symbol = str(last_row["symbol"])
-    projected_symbols, _ = select_at_date(prices, latest_date, prev=prev_symbol)
+    ratio_raw = load_margin_m2_ratio()
+    ratio_pct = ratio_raw.reindex(prices.index).ffill()
+    ratio_thr = expanding_ratio_pctl_threshold(ratio_pct)
+    projected_symbols, _ = select_at_date(
+        prices,
+        latest_date,
+        prev=prev_symbol,
+        ratio_pct=ratio_pct,
+        ratio_thr=ratio_thr,
+        apply_ratio_veto=True,
+    )
     projected_holdings = [
         {
             "symbol": symbol,
@@ -703,6 +717,8 @@ def compute_dividend_chinext_state() -> dict:
     _attach_symbol_names(comparison["entries"], names, names_en)
     _attach_symbol_names(comparison["exits"], names, names_en)
 
+    margin_m2 = _build_margin_m2_public_state(ratio_raw)
+
     return {
         "id": "dividend",
         "featured_variant": STRATEGY_NAME,
@@ -746,6 +762,50 @@ def compute_dividend_chinext_state() -> dict:
             }
             for row in holding_stats
         ],
+        "margin_m2": margin_m2,
+    }
+
+
+def _build_margin_m2_public_state(ratio_pct) -> dict:
+    """Publish current A-share Margin/M2 level and 2015+ historical percentiles."""
+    import pandas as pd
+
+    from qtlight.dividend_chinext_strategy import RATIO_HISTORY_START, ratio_p80_threshold
+
+    series = ratio_pct.dropna().sort_index()
+    if series.empty:
+        return {}
+    hist = series.loc[series.index >= pd.Timestamp(RATIO_HISTORY_START)]
+    if hist.empty:
+        hist = series
+    latest_date = hist.index.max()
+    latest = float(hist.loc[latest_date])
+    if isinstance(hist.loc[latest_date], pd.Series):
+        latest = float(hist.loc[latest_date].iloc[-1])
+    percentiles = {
+        "p10": float(hist.quantile(0.10)),
+        "p20": float(hist.quantile(0.20)),
+        "p50": float(hist.quantile(0.50)),
+        "p80": float(ratio_p80_threshold(series)),
+        "p90": float(hist.quantile(0.90)),
+    }
+    rank = float((hist <= latest).mean())
+    monthly = hist.resample("ME").last().dropna()
+    history = [
+        {"date": dt.date().isoformat(), "ratio_pct": float(val)}
+        for dt, val in monthly.items()
+    ]
+    return {
+        "as_of": latest_date.date().isoformat(),
+        "ratio_pct": latest,
+        "percentile_rank": rank,
+        "percentiles": percentiles,
+        "p80_threshold": percentiles["p80"],
+        "veto_active": latest >= percentiles["p80"],
+        "sample_start": hist.index.min().date().isoformat(),
+        "history": history,
+        "note_zh": "A股两融余额/M2（%）；分位基于2015年以来样本；≥P80时策略禁止持有创业板。",
+        "note_en": "A-share Margin/M2 (%); percentiles use the 2015+ sample; >=P80 forbids ChiNext in the rotation.",
     }
 
 

@@ -61,15 +61,25 @@ const I18N = {
     "ah.guide2.desc": "在次月首个交易日执行，等权买入/卖出；若 A 股跌停则当日无法卖出，留现金等待。",
     "ah.guide3.title": "何时可能换仓",
     "ah.guide3.desc": "每月排名变化时替换：新进入前 10% 的 A 股买入，跌出前 10% 的卖出。关注 premium 变化——折价收窄或转溢价时可能被换出。",
-    "dividend.actionTitle": "持有一只：红利低波 ETF 或 创业板 ETF（12M+绝对过滤+6M快退+换仓滞后3%）",
-    "dividend.actionDesc": "在 512890 红利低波 ETF 与 159915 创业板 ETF 之间，月末按 12 个月动量选更强者（须 12M>0）；新标的需领先现持仓至少 3% 才换仓；若持有创业板但其 6M 已转负，则不受 3% 限制、切回红利低波（或空仓）。次月首个交易日执行。",
+    "dividend.actionTitle": "持有一只：红利低波 ETF 或 创业板 ETF（12M+绝对过滤+6M快退+滞后3%+两融/M2 P80否决）",
+    "dividend.actionDesc": "在 512890 红利低波 ETF 与 159915 创业板 ETF 之间，月末按 12 个月动量选更强者（须 12M>0）；新标的需领先现持仓至少 3% 才换仓；若持有创业板但其 6M 已转负，则切回红利低波（或空仓）；若选中创业板但 A 股两融/M2 ≥2015年以来 P80，则禁止创业板、改持红利低波。次月首个交易日执行。",
     "dividend.guide1.title": "每月末计算信号",
-    "dividend.guide1.desc": "比较两只 ETF 的 12 个月动量；换仓需领先 ≥3%。若创业板 6M 转负，立即切回红利低波（其 12M>0）或空仓。",
+    "dividend.guide1.desc": "比较两只 ETF 的 12 个月动量；换仓需领先 ≥3%。创业板 6M 转负或两融/M2≥2015年以来P80 时，切回红利低波。",
     "dividend.guide2.title": "次交易日执行",
     "dividend.guide2.desc": "若月末信号与当前持仓不同，次月首个交易日全仓切换；相同则继续持有，权重随价格漂移。",
     "dividend.guide3.title": "何时可能换仓",
-    "dividend.guide3.desc": "12M 领先超过 3% 时换仓，或创业板触发 6M 快退；净值曲线自 2019 年起展示。",
+    "dividend.guide3.desc": "12M 领先超过 3%、创业板 6M 快退，或两融/M2 拥挤否决时换仓；净值曲线自 2019 年起展示。",
     "dividend.holdingStats": "历史持仓占比",
+    "dividend.marginTitle": "两融 / M2",
+    "dividend.marginLevel": "当前水平",
+    "dividend.marginPercentile": "历史分位",
+    "dividend.marginP80": "P80 阈值",
+    "dividend.marginVeto": "创业板否决",
+    "dividend.marginVetoOn": "生效中",
+    "dividend.marginVetoOff": "未触发",
+    "dividend.marginChart": "两融/M2 历史（月末）",
+    "dividend.marginAsOf": "截至",
+    "dividend.marginSample": "分位样本",
     "equity.actionTitle": "日频槽位：14×7%，持有 12 个月；ESOP>MA200，激励>MA60，满员 MA200 下方换仓",
     "equity.actionDesc": "HS300+CSI500 可交易回测（2017-09 起展示）：日频 7%×14；CAGR ~19.6%，Sharpe ~0.90，最大回撤 ~-29%。",
     "equity.guide1.title": "Tushare 逐股扫描公告",
@@ -190,15 +200,25 @@ const I18N = {
     "ah.guide2.desc": "Execute on first trading day of next month at equal weight. If A-share limit-down, hold cash until sellable.",
     "ah.guide3.title": "When holdings may change",
     "ah.guide3.desc": "Monthly rerank replaces names entering or leaving the lowest 10%. A narrowing discount or a flip to premium can trigger an exit.",
-    "dividend.actionTitle": "Hold one name: CSI Div LowVol or ChiNext (12M+Abs+6M exit+3% hysteresis)",
-    "dividend.actionDesc": "Between 512890 CSI Div LowVol ETF and 159915 ChiNext ETF, pick the stronger 12M momentum name if 12M>0; a switch needs >=3% 12M lead over the incumbent. If ChiNext is held but its 6M turns negative, exit immediately to Div LowVol (or cash). Execute on next month's first trading day.",
+    "dividend.actionTitle": "Hold one name: CSI Div LowVol or ChiNext (12M+Abs+6M exit+3% hysteresis+Margin/M2 P80 veto)",
+    "dividend.actionDesc": "Between 512890 CSI Div LowVol ETF and 159915 ChiNext ETF, pick the stronger 12M momentum name if 12M>0; a switch needs >=3% 12M lead. If ChiNext's 6M turns negative, exit to Div LowVol (or cash). If ChiNext is selected but A-share Margin/M2 is at/above the fixed 2015+ P80, forbid ChiNext and hold Div LowVol. Execute on next month's first trading day.",
     "dividend.guide1.title": "Signal at month-end",
-    "dividend.guide1.desc": "Compare 12M momentum with a 3% switch gap. If ChiNext's 6M is negative, fall back to Div LowVol when its 12M>0, else cash.",
+    "dividend.guide1.desc": "Compare 12M momentum with a 3% switch gap. ChiNext 6M fast-exit or Margin/M2 >= P80 forces a fall-back to Div LowVol when its 12M>0, else cash.",
     "dividend.guide2.title": "Execute T+1",
     "dividend.guide2.desc": "If the month-end signal differs from current holding, switch 100% on the first trading day of next month; otherwise hold and let weights drift.",
     "dividend.guide3.title": "When holdings may change",
-    "dividend.guide3.desc": "Switch when the challenger leads by >=3% on 12M, or when ChiNext triggers the 6M fast-exit. Public NAV starts in 2019.",
+    "dividend.guide3.desc": "Switch on 12M leadership (>=3%), ChiNext 6M fast-exit, or Margin/M2 crowding veto. Public NAV starts in 2019.",
     "dividend.holdingStats": "Historical holding mix",
+    "dividend.marginTitle": "Margin / M2",
+    "dividend.marginLevel": "Current level",
+    "dividend.marginPercentile": "Hist. percentile",
+    "dividend.marginP80": "P80 threshold",
+    "dividend.marginVeto": "ChiNext veto",
+    "dividend.marginVetoOn": "Active",
+    "dividend.marginVetoOff": "Inactive",
+    "dividend.marginChart": "Margin/M2 history (month-end)",
+    "dividend.marginAsOf": "As of",
+    "dividend.marginSample": "Percentile sample",
     "equity.actionTitle": "Daily slots: 14×7%, hold 12M; ESOP>MA200, incentive>MA60, MA200-below swap when full",
     "equity.actionDesc": "Tradable HS300+CSI500 backtest (display from 2017-09): daily 7%×14; ~19.6% CAGR, Sharpe ~0.90, max DD ~-29%.",
     "equity.guide1.title": "Per-stock Tushare scan",
@@ -278,7 +298,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 32;
+const APP_VERSION = 34;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -425,6 +445,7 @@ function initChartFor(key) {
   const strategy = data?.strategies?.[key];
   if (!cfg || !strategy?.nav?.length || chartsReady[key]) return;
   renderChart(cfg.canvasId, strategy.nav, key, cfg.strategyField, cfg.benchField);
+  if (key === "dividend") renderMarginM2Chart(strategy.margin_m2);
   chartsReady[key] = true;
 }
 
@@ -1118,6 +1139,146 @@ function renderAhPanel(s) {
     ${renderProjectionSection("ah", s.projected_month_end)}`;
 }
 
+function fmtRatioPct(v, digits = 3) {
+  if (v == null || Number.isNaN(v)) return "—";
+  return `${Number(v).toFixed(digits)}%`;
+}
+
+function renderMarginM2Section(m) {
+  if (m == null || m.ratio_pct == null) return "";
+  const vetoOn = !!m.veto_active;
+  const note = lang === "zh" ? m.note_zh : m.note_en;
+  const sample = `${fmtDate(m.sample_start)} – ${fmtDate(m.as_of)}`;
+  return `
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <h3 class="card-title">${t("dividend.marginTitle")}</h3>
+        <span class="card-subtitle">${t("dividend.marginAsOf")} ${fmtDate(m.as_of)}</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value">${fmtRatioPct(m.ratio_pct)}</div>
+          <div class="metric-label">${t("dividend.marginLevel")}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">${m.percentile_rank != null ? `P${Math.round(m.percentile_rank * 100)}` : "—"}</div>
+          <div class="metric-label">${t("dividend.marginPercentile")}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">${fmtRatioPct(m.p80_threshold)}</div>
+          <div class="metric-label">${t("dividend.marginP80")}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value ${vetoOn ? "negative" : "positive"}">${vetoOn ? t("dividend.marginVetoOn") : t("dividend.marginVetoOff")}</div>
+          <div class="metric-label">${t("dividend.marginVeto")}</div>
+        </div>
+      </div>
+      <p class="card-subtitle" style="margin-top:12px">${t("dividend.marginSample")}: ${sample}</p>
+      ${note ? `<p class="card-subtitle">${note}</p>` : ""}
+      <div class="card-header" style="margin-top:16px">
+        <h3 class="card-title" style="font-size:15px">${t("dividend.marginChart")}</h3>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-dividend-margin-m2"></canvas></div>
+    </div>`;
+}
+
+function renderMarginM2Chart(m) {
+  const canvasId = "chart-dividend-margin-m2";
+  const ctx = document.getElementById(canvasId);
+  if (!ctx || !m?.history?.length) return;
+  if (charts[canvasId]) charts[canvasId].destroy();
+
+  const mobile = isMobileLayout();
+  const labels = m.history.map((d) => d.date);
+  const values = m.history.map((d) => d.ratio_pct);
+  const p20 = m.percentiles?.p20;
+  const p50 = m.percentiles?.p50;
+  const p80 = m.p80_threshold ?? m.percentiles?.p80;
+  const accent = cssVar("--accent") || "#0071e3";
+  const accentSoft = cssVar("--accent-soft") || "rgba(0, 113, 227, 0.08)";
+  const gridColor = cssVar("--chart-grid") || "rgba(0,0,0,0.05)";
+  const tickColor = cssVar("--text-tertiary") || "#86868b";
+  const tooltipBg = cssVar("--tooltip-bg") || "rgba(255,255,255,0.96)";
+  const tooltipText = cssVar("--tooltip-text") || "#1d1d1f";
+  const tooltipBorder = cssVar("--tooltip-border") || "rgba(0,0,0,0.08)";
+  const band = (val, label, color, dash) =>
+    val == null
+      ? null
+      : {
+          label,
+          data: labels.map(() => val),
+          borderColor: color,
+          borderWidth: 1.25,
+          pointRadius: 0,
+          borderDash: dash,
+          tension: 0,
+        };
+  const datasets = [
+    {
+      label: t("dividend.marginTitle"),
+      data: values,
+      borderColor: accent,
+      backgroundColor: accentSoft,
+      borderWidth: mobile ? 2.5 : 2,
+      pointRadius: 0,
+      pointHitRadius: mobile ? 12 : 8,
+      tension: 0.2,
+      fill: true,
+    },
+    band(p20, "P20", "#aeaeb2", [2, 3]),
+    band(p50, "P50", "#86868b", [4, 4]),
+    band(p80, "P80", "#ff3b30", [6, 3]),
+  ].filter(Boolean);
+
+  charts[canvasId] = new Chart(ctx, {
+    type: "line",
+    data: { labels, datasets },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: {
+          display: true,
+          position: "bottom",
+          labels: { boxWidth: 10, font: { size: mobile ? 10 : 11 }, color: tickColor },
+        },
+        tooltip: {
+          backgroundColor: tooltipBg,
+          titleColor: tooltipText,
+          bodyColor: tooltipText,
+          borderColor: tooltipBorder,
+          borderWidth: 1,
+          callbacks: {
+            label(ctx) {
+              const v = ctx.parsed.y;
+              return `${ctx.dataset.label}: ${v == null ? "—" : fmtRatioPct(v)}`;
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          ticks: {
+            maxTicksLimit: mobile ? 5 : 8,
+            color: tickColor,
+            font: { size: mobile ? 10 : 11 },
+          },
+          grid: { color: gridColor },
+        },
+        y: {
+          ticks: {
+            color: tickColor,
+            font: { size: mobile ? 10 : 11 },
+            callback: (v) => fmtRatioPct(v, 2),
+          },
+          grid: { color: gridColor },
+        },
+      },
+    },
+  });
+}
+
 function renderDividendPanel(s) {
   const stats =
     s.holding_stats
@@ -1149,6 +1310,7 @@ function renderDividendPanel(s) {
       </div>
       <div class="chart-wrap"><canvas id="chart-dividend"></canvas></div>
     </div>
+    ${renderMarginM2Section(s.margin_m2)}
     <div class="card" style="margin-bottom:20px">
       <div class="card-header">
         <h3 class="card-title">${t("common.holdings")}</h3>
