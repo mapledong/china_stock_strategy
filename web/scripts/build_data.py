@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).resolve().parents[1] / "data" / "strategies.json"
 NAV_DIR = Path(__file__).resolve().parents[1] / "data" / "nav"
-DATA_VERSION = 31
+DATA_VERSION = 32
 SRC = ROOT / "src"
 WEB_DIR = Path(__file__).resolve().parents[1]
 INDEX_HTML = WEB_DIR / "index.html"
@@ -153,7 +153,7 @@ ETF_STRATEGY = "6M skip 1M"
 ETF_NAV_START = "2017-09-01"
 AH_TOP_PCT = 0.10
 DIVIDEND_CHINEXT_DIR = RESULTS / "dividend_chinext_momentum"
-DIVIDEND_CHINEXT_STRATEGY = "12M+Abs+6M fastExit (DivLowVol/ChiNext)"
+DIVIDEND_CHINEXT_STRATEGY = "12M+Abs+6M fastExit + hysteresis 3% (DivLowVol/ChiNext)"
 PAIR_NAMES = {"512890": "红利低波ETF", "159915": "创业板ETF", "510880": "红利ETF"}
 SLOT_STRATEGY = "daily_7x14_hold12_inc_ma60"
 DAILY_EQUITY_FILE = RESULTS / "equity_incentive_daily_canonical_equity.csv"
@@ -644,7 +644,13 @@ def compute_dividend_chinext_state() -> dict:
     latest_rebalance = last_exec_date if last_exec_date is not None else last_signal_date
 
     # Provisional month-end ranking from latest available day (not treated as completed).
-    projected_symbols = select_at_date(prices, latest_date)
+    prev_symbol = None
+    if drift_holdings:
+        prev_symbol = str(drift_holdings[0]["symbol"])
+    elif not holdings.empty:
+        last_row = holdings.sort_values("date").iloc[-1]
+        prev_symbol = str(last_row["symbol"])
+    projected_symbols, _ = select_at_date(prices, latest_date, prev=prev_symbol)
     projected_holdings = [
         {
             "symbol": symbol,

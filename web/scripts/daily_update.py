@@ -20,7 +20,7 @@ BUILD = ROOT / "web" / "scripts" / "build_data.py"
 RESEARCH_STEPS: tuple[tuple[str, Path], ...] = (
     ("ETF momentum (Tushare)", SRC / "qtlight" / "etf_momentum_tushare_backtest.py"),
     ("AH discount (Tushare)", SRC / "qtlight" / "ah_tushare_backtest.py"),
-    ("Dividend / ChiNext rotation", SRC / "qtlight" / "dividend_chinext_momentum_research.py"),
+    ("Dividend / ChiNext rotation", SRC / "qtlight" / "dividend_chinext_strategy.py"),
     # cninfo incremental — must run before the daily slot backtest (anns_d unavailable on proxy)
     ("Equity incentive / ESOP announcements", SRC / "qtlight" / "equity_incentive_events_incremental_refresh.py"),
     ("Equity incentive daily slots", SRC / "qtlight" / "equity_incentive_daily_slot_backtest.py"),

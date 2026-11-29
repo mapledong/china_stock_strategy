@@ -1,6 +1,6 @@
 {
-  "data_version": 31,
-  "generated_at": "2026-11-29 12:51",
+  "data_version": 32,
+  "generated_at": "2026-11-29 13:47",
   "strategy_order": [
     "composite",
     "etf",
@@ -741,24 +741,24 @@
         }
       },
       "rules_zh": [
-        "复合策略：AH折价 50%（季频 3/6/9/12 月末 + Top15 持有缓冲，层内权重漂移）+ 红利低波/创业板 30%（12M+绝对过滤+创业板6M快退）+ 股权激励月频增量 2%/笔（公告后首个可交易月纳入，9 个月，15% cap）。",
+        "复合策略：AH折价 50%（季频 3/6/9/12 月末 + Top15 持有缓冲，层内权重漂移）+ 红利低波/创业板 30%（12M+绝对过滤+创业板6M快退+换仓滞后3%）+ 股权激励月频增量 2%/笔（公告后首个可交易月纳入，9 个月，15% cap）。",
         "Top20 为组合穿透权重（AH/行业层内已含价格漂移）；月底分三层展示调入/调出或「无需调整」。"
       ],
       "rules_en": [
-        "Composite: AH 50% (quarterly Mar/Jun/Sep/Dec + hold buffer, intra-sleeve drift) + DivLowVol/ChiNext 30% (12M+Abs+ChiNext 6M fast exit) + monthly incremental incentive 2% (first tradable month, 9M, 15% cap).",
+        "Composite: AH 50% (quarterly Mar/Jun/Sep/Dec + hold buffer, intra-sleeve drift) + DivLowVol/ChiNext 30% (12M+Abs+6M exit+3% hysteresis) + monthly incremental incentive 2% (first tradable month, 9M, 15% cap).",
         "Top 20 = look-through weights (AH/industry sleeves include price drift); month-end panel shows per-sleeve entries/exits or hold-buffer notes."
       ],
       "metrics": {
-        "cagr": 0.10957872192344609,
-        "sharpe": 0.7410250401579908,
-        "max_drawdown": -0.15526729310385,
-        "final_nav": 2.4565152466438205,
+        "cagr": 0.11272482750966839,
+        "sharpe": 0.7617212041461772,
+        "max_drawdown": -0.15526729310385035,
+        "final_nav": 2.5173748434364813,
         "turnover_per_year": 1.9386894986161052
       },
       "benchmark_metrics": {
         "cagr": 0.0021074420202644717,
-        "sharpe": 0.010912190775270152,
-        "max_drawdown": -0.4560262048486471,
+        "sharpe": 0.010912190775270154,
+        "max_drawdown": -0.456026204848647,
         "final_nav": 1.0183628477558406
       },
       "nav_start": "2018-04-02",
@@ -1204,8 +1204,8 @@
     },
     "dividend": {
       "id": "dividend",
-      "featured_variant": "12M+Abs+6M fastExit (DivLowVol/ChiNext)",
-      "execution_note": "月末信号，次月首个交易日调仓；12M动量+绝对过滤；若选中创业板但其6M动量<0则切回红利低波（或空仓）；仅当持仓变化时交易；成本30bps",
+      "featured_variant": "12M+Abs+6M fastExit + hysteresis 3% (DivLowVol/ChiNext)",
+      "execution_note": "月末信号，次月首个交易日调仓；12M动量+绝对过滤；若持有创业板但其6M动量<0则切回红利低波（或空仓）；换仓需新标的12M领先至少3%（创业板6M快退不受此限制）；仅当持仓变化时交易；成本30bps；公网净值自2019-01起",
       "latest_rebalance": "2026-11-02",
       "holdings_as_of": "2026-11-27",
       "holdings": [
@@ -1232,21 +1232,21 @@
         "unchanged": true
       },
       "metrics": {
-        "cagr": 0.15995994911357836,
-        "sharpe": 0.6523435272076549,
-        "max_drawdown": -0.28363290757580306,
-        "final_nav": 2.717736076835266,
+        "cagr": 0.1739645241850576,
+        "sharpe": 0.7073592582535709,
+        "max_drawdown": -0.2836329075758034,
+        "final_nav": 2.946624641114021,
         "turnover_per_year": 2.3746444534741973
       },
       "benchmark_metrics": {
-        "cagr": 0.010436557134745561,
-        "sharpe": 0.05585062276422256,
-        "max_drawdown": -0.4560262048486471,
-        "final_nav": 1.073283929766547
+        "cagr": 0.02679751419512555,
+        "sharpe": 0.1404399084192061,
+        "max_drawdown": -0.4560262048486472,
+        "final_nav": 1.2288213496407425
       },
-      "nav_start": "2020-02-03",
+      "nav_start": "2019-02-01",
       "cost_bps": 30.0,
-      "backtest_start": "2020-02-03",
+      "backtest_start": "2019-02-01",
       "backtest_end": "2026-11-27",
       "universe": {
         "512890": "红利低波ETF",
@@ -1257,17 +1257,17 @@
           "symbol": "512890",
           "name": "红利低波ETF",
           "name_en": "CSI Div LowVol ETF",
-          "pct_months": 52.5
+          "pct_months": 51.24999999999999
         },
         {
           "symbol": "159915",
           "name": "创业板ETF",
           "name_en": "ChiNext ETF",
-          "pct_months": 47.5
+          "pct_months": 48.75
         }
       ],
       "nav_src": "nav/dividend.json",
-      "nav_points": 1657
+      "nav_points": 1895
     },
     "equity": {
       "id": "equity",

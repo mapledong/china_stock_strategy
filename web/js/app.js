@@ -61,14 +61,14 @@ const I18N = {
     "ah.guide2.desc": "在次月首个交易日执行，等权买入/卖出；若 A 股跌停则当日无法卖出，留现金等待。",
     "ah.guide3.title": "何时可能换仓",
     "ah.guide3.desc": "每月排名变化时替换：新进入前 10% 的 A 股买入，跌出前 10% 的卖出。关注 premium 变化——折价收窄或转溢价时可能被换出。",
-    "dividend.actionTitle": "持有一只：红利低波 ETF 或 创业板 ETF（12M+绝对过滤+创业板6M快退）",
-    "dividend.actionDesc": "在 512890 红利低波 ETF 与 159915 创业板 ETF 之间，月末按 12 个月动量选更强者（须 12M>0）；若选中创业板但其 6M 动量已转负，则切回红利低波（或空仓）。仅当标的变化时于次月首个交易日换仓。",
+    "dividend.actionTitle": "持有一只：红利低波 ETF 或 创业板 ETF（12M+绝对过滤+6M快退+换仓滞后3%）",
+    "dividend.actionDesc": "在 512890 红利低波 ETF 与 159915 创业板 ETF 之间，月末按 12 个月动量选更强者（须 12M>0）；新标的需领先现持仓至少 3% 才换仓；若持有创业板但其 6M 已转负，则不受 3% 限制、切回红利低波（或空仓）。次月首个交易日执行。",
     "dividend.guide1.title": "每月末计算信号",
-    "dividend.guide1.desc": "比较两只 ETF 的 12 个月动量；若创业板 12M 领先但 6M 已为负，改选红利低波（其 12M>0）或空仓。",
+    "dividend.guide1.desc": "比较两只 ETF 的 12 个月动量；换仓需领先 ≥3%。若创业板 6M 转负，立即切回红利低波（其 12M>0）或空仓。",
     "dividend.guide2.title": "次交易日执行",
     "dividend.guide2.desc": "若月末信号与当前持仓不同，次月首个交易日全仓切换；相同则继续持有，权重随价格漂移。",
     "dividend.guide3.title": "何时可能换仓",
-    "dividend.guide3.desc": "12M 领先者切换，或创业板触发 6M 快退时换仓；红利低波不对称加速退出。",
+    "dividend.guide3.desc": "12M 领先超过 3% 时换仓，或创业板触发 6M 快退；净值曲线自 2019 年起展示。",
     "dividend.holdingStats": "历史持仓占比",
     "equity.actionTitle": "日频槽位：14×7%，持有 12 个月；ESOP>MA200，激励>MA60，满员 MA200 下方换仓",
     "equity.actionDesc": "HS300+CSI500 可交易回测（2017-09 起展示）：日频 7%×14；CAGR ~19.6%，Sharpe ~0.90，最大回撤 ~-29%。",
@@ -190,14 +190,14 @@ const I18N = {
     "ah.guide2.desc": "Execute on first trading day of next month at equal weight. If A-share limit-down, hold cash until sellable.",
     "ah.guide3.title": "When holdings may change",
     "ah.guide3.desc": "Monthly rerank replaces names entering or leaving the lowest 10%. A narrowing discount or a flip to premium can trigger an exit.",
-    "dividend.actionTitle": "Hold one name: CSI Div LowVol or ChiNext (12M+Abs+ChiNext 6M fast exit)",
-    "dividend.actionDesc": "Between 512890 CSI Div LowVol ETF and 159915 ChiNext ETF, pick the stronger 12M momentum name if 12M>0; if ChiNext leads but its 6M momentum is negative, fall back to Div LowVol (or cash). Switch only when the target changes, on next month's first trading day.",
+    "dividend.actionTitle": "Hold one name: CSI Div LowVol or ChiNext (12M+Abs+6M exit+3% hysteresis)",
+    "dividend.actionDesc": "Between 512890 CSI Div LowVol ETF and 159915 ChiNext ETF, pick the stronger 12M momentum name if 12M>0; a switch needs >=3% 12M lead over the incumbent. If ChiNext is held but its 6M turns negative, exit immediately to Div LowVol (or cash). Execute on next month's first trading day.",
     "dividend.guide1.title": "Signal at month-end",
-    "dividend.guide1.desc": "Compare 12M momentum; if ChiNext leads on 12M but 6M is negative, hold Div LowVol when its 12M>0, else cash.",
+    "dividend.guide1.desc": "Compare 12M momentum with a 3% switch gap. If ChiNext's 6M is negative, fall back to Div LowVol when its 12M>0, else cash.",
     "dividend.guide2.title": "Execute T+1",
     "dividend.guide2.desc": "If the month-end signal differs from current holding, switch 100% on the first trading day of next month; otherwise hold and let weights drift.",
     "dividend.guide3.title": "When holdings may change",
-    "dividend.guide3.desc": "Switch when 12M leadership flips, or when ChiNext triggers the 6M fast-exit overlay. The faster exit applies only to ChiNext.",
+    "dividend.guide3.desc": "Switch when the challenger leads by >=3% on 12M, or when ChiNext triggers the 6M fast-exit. Public NAV starts in 2019.",
     "dividend.holdingStats": "Historical holding mix",
     "equity.actionTitle": "Daily slots: 14×7%, hold 12M; ESOP>MA200, incentive>MA60, MA200-below swap when full",
     "equity.actionDesc": "Tradable HS300+CSI500 backtest (display from 2017-09): daily 7%×14; ~19.6% CAGR, Sharpe ~0.90, max DD ~-29%.",
@@ -278,7 +278,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
