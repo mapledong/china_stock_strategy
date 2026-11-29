@@ -154,7 +154,7 @@ AH_TOP_N = 15
 DIVIDEND_CHINEXT_DIR = RESULTS / "dividend_chinext_momentum"
 DIVIDEND_CHINEXT_STRATEGY = "12M momentum"
 PAIR_NAMES = {"510880": "红利ETF", "159915": "创业板ETF"}
-SLOT_STRATEGY = "daily_7x14_ma200_swap_esop_filter"
+SLOT_STRATEGY = "daily_7x14_hold12_inc_ma60"
 DAILY_EQUITY_FILE = RESULTS / "equity_incentive_daily_canonical_equity.csv"
 DAILY_HOLDINGS_FILE = RESULTS / "equity_incentive_daily_canonical_holdings.csv"
 DAILY_TRADES_FILE = RESULTS / "equity_incentive_daily_canonical_trades.csv"
@@ -1215,7 +1215,7 @@ def build_equity() -> dict:
 
     return {
         "id": "equity",
-        "featured_variant": SLOT_STRATEGY,
+        "featured_variant": rec.get("name", SLOT_STRATEGY),
         "execution_note": "Daily event-driven entries at 7% per slot; displayed weights drift with prices since entry (no intra-hold rebalance).",
         "latest_rebalance": latest_date,
         "holdings_as_of": latest_date,
@@ -1229,14 +1229,16 @@ def build_equity() -> dict:
             "hold_months": int(rec["hold_months"]),
             "replacement": "ma200_swap",
             "universe": rec["universe"],
+            "esop_requires_ma200": bool(rec.get("esop_requires_ma200", True)),
+            "incentive_ma_window": rec.get("incentive_ma_window"),
             "avg_positions": float(rec.get("avg_positions", 0)),
         },
         "rules_zh": recommendation.get("rules_zh", []),
         "rules_en": [
             "Events: equity incentive strict core; ESOP draft titles only.",
             "ESOP entry: first tradable day close after announcement, close > MA200; skip limit-up days.",
-            "Equity incentive entry: first tradable day close after announcement; skip limit-up days.",
-            "Hold 9 months; 7% per slot, max 14; when full, sell MA200-below holdings (worst first) to fund new names.",
+            "Equity incentive entry: first tradable day close after announcement, close > MA60; skip limit-up days.",
+            "Hold 12 months; 7% per slot, max 14; when full, sell MA200-below holdings (worst first) to fund new names; idle cash stays cash.",
             "Costs: 20 bps one-way.",
         ],
         "watchlist": watchlist,

@@ -1,6 +1,6 @@
 {
   "data_version": 28,
-  "generated_at": "2026-11-29 11:38",
+  "generated_at": "2026-11-29 11:42",
   "strategy_order": [
     "composite",
     "etf",
@@ -1187,7 +1187,7 @@
     },
     "equity": {
       "id": "equity",
-      "featured_variant": "daily_7x14_ma200_swap_esop_filter",
+      "featured_variant": "daily_7x14_hold12_inc_ma60",
       "execution_note": "Daily event-driven entries at 7% per slot; displayed weights drift with prices since entry (no intra-hold rebalance).",
       "latest_rebalance": "2026-11-27",
       "holdings_as_of": "2026-11-27",
@@ -1286,6 +1286,8 @@
         "hold_months": 12,
         "replacement": "ma200_swap",
         "universe": "hs300_csi500",
+        "esop_requires_ma200": true,
+        "incentive_ma_window": 60,
         "avg_positions": 9.9297583081571
       },
       "rules_zh": [
@@ -1298,8 +1300,8 @@
       "rules_en": [
         "Events: equity incentive strict core; ESOP draft titles only.",
         "ESOP entry: first tradable day close after announcement, close > MA200; skip limit-up days.",
-        "Equity incentive entry: first tradable day close after announcement; skip limit-up days.",
-        "Hold 9 months; 7% per slot, max 14; when full, sell MA200-below holdings (worst first) to fund new names.",
+        "Equity incentive entry: first tradable day close after announcement, close > MA60; skip limit-up days.",
+        "Hold 12 months; 7% per slot, max 14; when full, sell MA200-below holdings (worst first) to fund new names; idle cash stays cash.",
         "Costs: 20 bps one-way."
       ],
       "watchlist": [
