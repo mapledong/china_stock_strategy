@@ -25,6 +25,7 @@ RESEARCH_STEPS: tuple[tuple[str, Path], ...] = (
     ("Equity incentive / ESOP announcements", SRC / "qtlight" / "equity_incentive_events_incremental_refresh.py"),
     ("Equity incentive daily slots", SRC / "qtlight" / "equity_incentive_daily_slot_backtest.py"),
     ("Low-turnover composite", SRC / "qtlight" / "china_layered_composite_low_turnover.py"),
+    ("Composite V2 (AH40/Div20/CB20/Inc20 semi)", SRC / "qtlight" / "china_layered_composite_v2.py"),
     ("Convertible fund valuation", SRC / "qtlight" / "cb_fund_valuation_research.py"),
 )
 

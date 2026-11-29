@@ -1,6 +1,6 @@
 {
-  "data_version": 31,
-  "generated_at": "2026-11-29 16:49",
+  "data_version": 32,
+  "generated_at": "2026-11-29 17:07",
   "strategy_order": [
     "composite",
     "etf",
@@ -12,7 +12,7 @@
   "strategies": {
     "composite": {
       "id": "composite",
-      "featured_variant": "low_turnover_AH50_DivChi30_Inc2pct",
+      "featured_variant": "AH40_Div20_CB20_Inc20_semi",
       "latest_rebalance": "2026-09-30",
       "holdings_as_of": "2026-11-23",
       "holdings": [
@@ -23,8 +23,20 @@
           "symbol": "512890",
           "name": "红利低波ETF",
           "name_en": "CSI Div LowVol ETF",
-          "weight": 0.3,
+          "weight": 0.2,
           "sleeve_weight": 1.0
+        },
+        {
+          "sleeve": "cb",
+          "sleeve_zh": "可转债双低",
+          "sleeve_en": "CB dual-low",
+          "symbol": "CASH",
+          "name": "现金",
+          "name_en": "Cash",
+          "weight": 0.039999999999999994,
+          "sleeve_weight": 0.19999999999999996,
+          "cb_premium": null,
+          "double_low": null
         },
         {
           "sleeve": "ah",
@@ -33,7 +45,7 @@
           "symbol": "000333",
           "name": "美的集团",
           "name_en": "美的集团",
-          "weight": 0.04369293095123075,
+          "weight": 0.0349543447609846,
           "sleeve_weight": 0.0873858619024615,
           "pair": "美的集团(000333/00300)",
           "pair_en": "Midea Group (000333/00300)",
@@ -46,7 +58,7 @@
           "symbol": "601328",
           "name": "601328",
           "name_en": "601328",
-          "weight": 0.04327216996557475,
+          "weight": 0.034617735972459804,
           "sleeve_weight": 0.0865443399311495,
           "pair": "交通银行(601328/03328)",
           "pair_en": "Bank of Communications (601328/03328)",
@@ -59,7 +71,7 @@
           "symbol": "600660",
           "name": "600660",
           "name_en": "600660",
-          "weight": 0.0419307356878895,
+          "weight": 0.0335445885503116,
           "sleeve_weight": 0.083861471375779,
           "pair": "福耀玻璃(600660/03606)",
           "pair_en": "Fuyao Glass (600660/03606)",
@@ -72,7 +84,7 @@
           "symbol": "601658",
           "name": "601658",
           "name_en": "601658",
-          "weight": 0.04056815433124105,
+          "weight": 0.03245452346499284,
           "sleeve_weight": 0.0811363086624821,
           "pair": "邮储银行(601658/01658)",
           "pair_en": "PSBC (601658/01658)",
@@ -85,7 +97,7 @@
           "symbol": "600036",
           "name": "招商银行",
           "name_en": "招商银行",
-          "weight": 0.03935180479513535,
+          "weight": 0.031481443836108285,
           "sleeve_weight": 0.0787036095902707,
           "pair": "招商银行(600036/03968)",
           "pair_en": "China Merchants Bank (600036/03968)",
@@ -98,7 +110,7 @@
           "symbol": "600276",
           "name": "恒瑞医药",
           "name_en": "恒瑞医药",
-          "weight": 0.03850695664459665,
+          "weight": 0.03080556531567732,
           "sleeve_weight": 0.0770139132891933,
           "pair": "恒瑞医药(600276/01276)",
           "pair_en": "Hengrui Medicine (600276/01276)",
@@ -111,7 +123,7 @@
           "symbol": "002475",
           "name": "立讯精密",
           "name_en": "立讯精密",
-          "weight": 0.0363249826806027,
+          "weight": 0.02905998614448216,
           "sleeve_weight": 0.0726499653612054,
           "pair": "立讯精密(002475/02475)",
           "pair_en": "立讯精密(002475/02475)",
@@ -124,7 +136,7 @@
           "symbol": "603259",
           "name": "药明康德",
           "name_en": "药明康德",
-          "weight": 0.0343234356687367,
+          "weight": 0.02745874853498936,
           "sleeve_weight": 0.0686468713374734,
           "pair": "药明康德(603259/02359)",
           "pair_en": "WuXi AppTec (603259/02359)",
@@ -137,7 +149,7 @@
           "symbol": "601899",
           "name": "紫金矿业",
           "name_en": "紫金矿业",
-          "weight": 0.0313405405637526,
+          "weight": 0.02507243245100208,
           "sleeve_weight": 0.0626810811275052,
           "pair": "紫金矿业(601899/02899)",
           "pair_en": "紫金矿业(601899/02899)",
@@ -150,7 +162,7 @@
           "symbol": "300750",
           "name": "宁德时代",
           "name_en": "CATL",
-          "weight": 0.03008766520388695,
+          "weight": 0.02407013216310956,
           "sleeve_weight": 0.0601753304077739,
           "pair": "宁德时代(300750/03750)",
           "pair_en": "CATL (300750/03750)",
@@ -163,7 +175,7 @@
           "symbol": "000338",
           "name": "潍柴动力",
           "name_en": "潍柴动力",
-          "weight": 0.02919368463379145,
+          "weight": 0.023354947707033162,
           "sleeve_weight": 0.0583873692675829,
           "pair": "潍柴动力(000338/02338)",
           "pair_en": "Weichai Power (000338/02338)",
@@ -176,7 +188,7 @@
           "symbol": "688008",
           "name": "澜起科技",
           "name_en": "澜起科技",
-          "weight": 0.0254893382032211,
+          "weight": 0.020391470562576883,
           "sleeve_weight": 0.0509786764064422,
           "pair": "澜起科技(688008/06809)",
           "pair_en": "Montage Technology (688008/06809)",
@@ -189,11 +201,33 @@
           "symbol": "603986",
           "name": "兆易创新",
           "name_en": "兆易创新",
-          "weight": 0.024350309095223,
+          "weight": 0.019480247276178402,
           "sleeve_weight": 0.048700618190446,
           "pair": "兆易创新(603986/03986)",
           "pair_en": "GigaDevice (603986/03986)",
           "ah_premium": 0.0441824607176732
+        },
+        {
+          "sleeve": "incentive",
+          "sleeve_zh": "股权激励",
+          "sleeve_en": "Equity incentive",
+          "symbol": "600690",
+          "name": "青岛海尔",
+          "name_en": "青岛海尔",
+          "weight": 0.018183713865526682,
+          "sleeve_weight": 0.018183713865526682,
+          "exit_month": "2027-02-28"
+        },
+        {
+          "sleeve": "incentive",
+          "sleeve_zh": "股权激励",
+          "sleeve_en": "Equity incentive",
+          "symbol": "002648",
+          "name": "卫星石化",
+          "name_en": "卫星石化",
+          "weight": 0.018183713865526682,
+          "sleeve_weight": 0.018183713865526682,
+          "exit_month": "2027-02-28"
         },
         {
           "sleeve": "ah",
@@ -202,7 +236,7 @@
           "symbol": "300408",
           "name": "三环集团",
           "name_en": "三环集团",
-          "weight": 0.0213199131184003,
+          "weight": 0.01705593049472024,
           "sleeve_weight": 0.0426398262368006,
           "pair": "三环集团(300408/06951)",
           "pair_en": "三环集团(300408/06951)",
@@ -215,7 +249,7 @@
           "symbol": "300308",
           "name": "中际旭创",
           "name_en": "Zhongji Innolight",
-          "weight": 0.02024737845671695,
+          "weight": 0.01619790276537356,
           "sleeve_weight": 0.0404947569134339,
           "pair": "中际旭创(300308/03308)",
           "pair_en": "中际旭创(300308/03308)",
@@ -225,57 +259,25 @@
           "sleeve": "incentive",
           "sleeve_zh": "股权激励",
           "sleeve_en": "Equity incentive",
-          "symbol": "600690",
-          "name": "青岛海尔",
-          "name_en": "青岛海尔",
-          "weight": 0.016661462366444592,
-          "sleeve_weight": 0.016661462366444592,
-          "exit_month": "2027-02-28"
-        },
-        {
-          "sleeve": "incentive",
-          "sleeve_zh": "股权激励",
-          "sleeve_en": "Equity incentive",
-          "symbol": "002648",
-          "name": "卫星石化",
-          "name_en": "卫星石化",
-          "weight": 0.016661462366444592,
-          "sleeve_weight": 0.016661462366444592,
-          "exit_month": "2027-02-28"
-        },
-        {
-          "sleeve": "incentive",
-          "sleeve_zh": "股权激励",
-          "sleeve_en": "Equity incentive",
           "symbol": "300274",
           "name": "阳光电源",
           "name_en": "Sungrow Power",
-          "weight": 0.012081617400632605,
-          "sleeve_weight": 0.012081617400632605,
-          "exit_month": "2027-01-31"
-        },
-        {
-          "sleeve": "incentive",
-          "sleeve_zh": "股权激励",
-          "sleeve_en": "Equity incentive",
-          "symbol": "300012",
-          "name": "华测检测",
-          "name_en": "华测检测",
-          "weight": 0.012081617400632605,
-          "sleeve_weight": 0.012081617400632605,
+          "weight": 0.01432873142703268,
+          "sleeve_weight": 0.01432873142703268,
           "exit_month": "2027-01-31"
         }
       ],
-      "holdings_all_count": 37,
-      "cash_weight": 0.04999999999999982,
+      "holdings_all_count": 66,
+      "cash_weight": 1.1102230246251565e-15,
       "sleeve_weights": {
-        "ah": 0.5,
-        "industry": 0.3,
-        "incentive_cap": 0.15
+        "ah": 0.4,
+        "industry": 0.2,
+        "cb": 0.2,
+        "incentive_cap": 0.2
       },
       "sleeves": {
         "ah": {
-          "weight": 0.5,
+          "weight": 0.4,
           "holdings": [
             {
               "pair": "美的集团(000333/00300)",
@@ -389,7 +391,7 @@
           "weight_note_en": "Intra-sleeve weights drift with prices (no rebalance intra-quarter)"
         },
         "industry": {
-          "weight": 0.3,
+          "weight": 0.2,
           "holdings": [
             {
               "symbol": "512890",
@@ -400,14 +402,160 @@
           ],
           "latest_rebalance": "2026-11-02"
         },
+        "cb": {
+          "weight": 0.2,
+          "holdings": [
+            {
+              "symbol": "CASH",
+              "name": "现金",
+              "name_en": "Cash",
+              "weight": 0.19999999999999996,
+              "close": null,
+              "premium": null,
+              "double_low": null
+            },
+            {
+              "symbol": "127061.SZ",
+              "name": "美锦转债",
+              "name_en": "美锦转债",
+              "weight": 0.028571428571428574,
+              "close": 88.6,
+              "premium": 0.0638131487889273,
+              "double_low": 94.98131487889272
+            },
+            {
+              "symbol": "123107.SZ",
+              "name": "温氏转债",
+              "name_en": "温氏转债",
+              "weight": 0.028571428571428574,
+              "close": 111.2,
+              "premium": 0.022989136649514075,
+              "double_low": 113.49891366495142
+            },
+            {
+              "symbol": "113042.SH",
+              "name": "上银转债",
+              "name_en": "上银转债",
+              "weight": 0.028571428571428574,
+              "close": 112.535,
+              "premium": 0.028270998864926344,
+              "double_low": 115.36209988649263
+            },
+            {
+              "symbol": "128142.SZ",
+              "name": "新乳转债",
+              "name_en": "新乳转债",
+              "weight": 0.028571428571428574,
+              "close": 110.0,
+              "premium": 0.07722439843312823,
+              "double_low": 117.72243984331283
+            },
+            {
+              "symbol": "127045.SZ",
+              "name": "牧原转债",
+              "name_en": "牧原转债",
+              "weight": 0.028571428571428574,
+              "close": 111.6,
+              "premium": 0.07792909698996664,
+              "double_low": 119.39290969899666
+            },
+            {
+              "symbol": "113056.SH",
+              "name": "重银转债",
+              "name_en": "重银转债",
+              "weight": 0.028571428571428574,
+              "close": 119.311,
+              "premium": 0.0027779580674567317,
+              "double_low": 119.58879580674568
+            },
+            {
+              "symbol": "113052.SH",
+              "name": "兴业转债",
+              "name_en": "兴业转债",
+              "weight": 0.028571428571428574,
+              "close": 111.048,
+              "premium": 0.10118041379310339,
+              "double_low": 121.16604137931034
+            },
+            {
+              "symbol": "118034.SH",
+              "name": "晶能转债",
+              "name_en": "晶能转债",
+              "weight": 0.028571428571428574,
+              "close": 103.884,
+              "premium": 0.17410562499999993,
+              "double_low": 121.2945625
+            },
+            {
+              "symbol": "113631.SH",
+              "name": "皖天转债",
+              "name_en": "皖天转债",
+              "weight": 0.028571428571428574,
+              "close": 119.566,
+              "premium": 0.025758778220451584,
+              "double_low": 122.14187782204516
+            },
+            {
+              "symbol": "127040.SZ",
+              "name": "国泰转债",
+              "name_en": "国泰转债",
+              "weight": 0.028571428571428574,
+              "close": 111.2,
+              "premium": 0.11503410641200551,
+              "double_low": 122.70341064120055
+            },
+            {
+              "symbol": "113062.SH",
+              "name": "常银转债",
+              "name_en": "常银转债",
+              "weight": 0.028571428571428574,
+              "close": 122.184,
+              "premium": 0.023071770334928132,
+              "double_low": 124.49117703349282
+            },
+            {
+              "symbol": "113043.SH",
+              "name": "财通转债",
+              "name_en": "财通转债",
+              "weight": 0.028571428571428574,
+              "close": 105.865,
+              "premium": 0.20858755364806858,
+              "double_low": 126.72375536480685
+            },
+            {
+              "symbol": "113058.SH",
+              "name": "友发转债",
+              "name_en": "友发转债",
+              "weight": 0.028571428571428574,
+              "close": 112.919,
+              "premium": 0.1393628828828828,
+              "double_low": 126.85528828828828
+            },
+            {
+              "symbol": "118027.SH",
+              "name": "宏图转债",
+              "name_en": "宏图转债",
+              "weight": 0.028571428571428574,
+              "close": 80.459,
+              "premium": 0.49546920770877945,
+              "double_low": 130.00592077087794
+            }
+          ],
+          "holdings_as_of": "2026-11-27",
+          "latest_rebalance": "2026-11-20",
+          "position": 0.8,
+          "n_holdings": 29,
+          "weight_note_zh": "双低最低 10% 等权；复合层固定 20%",
+          "weight_note_en": "Equal-weight cheapest 10%; composite sleeve fixed at 20%"
+        },
         "incentive": {
-          "weight_cap": 0.15,
+          "weight_cap": 0.2,
           "slot_weight": 0.02,
           "hold_months": 9,
           "positions": [
             {
               "symbol": "000967",
-              "weight": 0.0022879322090998506,
+              "weight": 0.004421108979534908,
               "entry_month": "2025-10-31",
               "exit_month": "2026-07-31",
               "name": "盈峰环境",
@@ -415,7 +563,7 @@
             },
             {
               "symbol": "002371",
-              "weight": 0.0022879322090998506,
+              "weight": 0.004421108979534908,
               "entry_month": "2025-10-31",
               "exit_month": "2026-07-31",
               "name": "北方华创",
@@ -423,7 +571,7 @@
             },
             {
               "symbol": "000034",
-              "weight": 0.0028374140513131607,
+              "weight": 0.005108638635519351,
               "entry_month": "2025-11-30",
               "exit_month": "2026-08-31",
               "name": "神州数码",
@@ -431,7 +579,7 @@
             },
             {
               "symbol": "002318",
-              "weight": 0.0028374140513131607,
+              "weight": 0.005108638635519351,
               "entry_month": "2025-11-30",
               "exit_month": "2026-08-31",
               "name": "久立特材",
@@ -439,7 +587,7 @@
             },
             {
               "symbol": "002625",
-              "weight": 0.0028374140513131607,
+              "weight": 0.005108638635519351,
               "entry_month": "2025-11-30",
               "exit_month": "2026-08-31",
               "name": "光启技术",
@@ -447,7 +595,7 @@
             },
             {
               "symbol": "600873",
-              "weight": 0.003878158740411278,
+              "weight": 0.006365270366077618,
               "entry_month": "2025-12-31",
               "exit_month": "2026-09-30",
               "name": "梅花生物",
@@ -455,7 +603,7 @@
             },
             {
               "symbol": "300115",
-              "weight": 0.003878158740411278,
+              "weight": 0.006365270366077618,
               "entry_month": "2025-12-31",
               "exit_month": "2026-09-30",
               "name": "长盈精密",
@@ -463,7 +611,7 @@
             },
             {
               "symbol": "002230",
-              "weight": 0.003878158740411278,
+              "weight": 0.006365270366077618,
               "entry_month": "2025-12-31",
               "exit_month": "2026-09-30",
               "name": "科大讯飞",
@@ -471,7 +619,7 @@
             },
             {
               "symbol": "603766",
-              "weight": 0.003878158740411278,
+              "weight": 0.006365270366077618,
               "entry_month": "2025-12-31",
               "exit_month": "2026-09-30",
               "name": "隆鑫通用",
@@ -479,7 +627,7 @@
             },
             {
               "symbol": "002273",
-              "weight": 0.003878158740411278,
+              "weight": 0.006365270366077618,
               "entry_month": "2025-12-31",
               "exit_month": "2026-09-30",
               "name": "水晶光电",
@@ -487,7 +635,7 @@
             },
             {
               "symbol": "002203",
-              "weight": 0.006359644064729723,
+              "weight": 0.009278675695345712,
               "entry_month": "2026-01-31",
               "exit_month": "2026-10-31",
               "name": "海亮股份",
@@ -495,7 +643,7 @@
             },
             {
               "symbol": "002384",
-              "weight": 0.006359644064729723,
+              "weight": 0.009278675695345712,
               "entry_month": "2026-01-31",
               "exit_month": "2026-10-31",
               "name": "东山精密",
@@ -503,7 +651,7 @@
             },
             {
               "symbol": "300750",
-              "weight": 0.00786506205678621,
+              "weight": 0.010680086899566638,
               "entry_month": "2026-02-28",
               "exit_month": "2026-11-30",
               "name": "宁德时代",
@@ -511,7 +659,7 @@
             },
             {
               "symbol": "002558",
-              "weight": 0.00786506205678621,
+              "weight": 0.010680086899566638,
               "entry_month": "2026-02-28",
               "exit_month": "2026-11-30",
               "name": "巨人网络",
@@ -519,7 +667,7 @@
             },
             {
               "symbol": "000739",
-              "weight": 0.0097519552739928,
+              "weight": 0.01236718355100397,
               "entry_month": "2026-03-31",
               "exit_month": "2026-12-31",
               "name": "普洛药业",
@@ -527,7 +675,7 @@
             },
             {
               "symbol": "300458",
-              "weight": 0.0097519552739928,
+              "weight": 0.01236718355100397,
               "entry_month": "2026-03-31",
               "exit_month": "2026-12-31",
               "name": "全志科技",
@@ -535,7 +683,7 @@
             },
             {
               "symbol": "300274",
-              "weight": 0.012081617400632605,
+              "weight": 0.01432873142703268,
               "entry_month": "2026-04-30",
               "exit_month": "2027-01-31",
               "name": "阳光电源",
@@ -543,7 +691,7 @@
             },
             {
               "symbol": "300012",
-              "weight": 0.012081617400632605,
+              "weight": 0.01432873142703268,
               "entry_month": "2026-04-30",
               "exit_month": "2027-01-31",
               "name": "华测检测",
@@ -551,7 +699,7 @@
             },
             {
               "symbol": "002252",
-              "weight": 0.012081617400632605,
+              "weight": 0.01432873142703268,
               "entry_month": "2026-04-30",
               "exit_month": "2027-01-31",
               "name": "上海莱士",
@@ -559,7 +707,7 @@
             },
             {
               "symbol": "600690",
-              "weight": 0.016661462366444592,
+              "weight": 0.018183713865526682,
               "entry_month": "2026-05-31",
               "exit_month": "2027-02-28",
               "name": "青岛海尔",
@@ -567,7 +715,7 @@
             },
             {
               "symbol": "002648",
-              "weight": 0.016661462366444592,
+              "weight": 0.018183713865526682,
               "entry_month": "2026-05-31",
               "exit_month": "2027-02-28",
               "name": "卫星石化",
@@ -575,7 +723,7 @@
             }
           ],
           "position_count": 21,
-          "gross_weight": 0.15
+          "gross_weight": 0.2
         }
       },
       "projected_month_end": {
@@ -712,6 +860,277 @@
           "exits": [],
           "unchanged": true
         },
+        "cb": {
+          "unchanged": true,
+          "signal_date": "2026-11-27",
+          "holdings": [
+            {
+              "symbol": "CASH",
+              "name": "现金",
+              "name_en": "Cash",
+              "weight": 0.19999999999999996,
+              "close": null,
+              "premium": null,
+              "double_low": null
+            },
+            {
+              "symbol": "127061.SZ",
+              "name": "美锦转债",
+              "name_en": "美锦转债",
+              "weight": 0.028571428571428574,
+              "close": 88.6,
+              "premium": 0.0638131487889273,
+              "double_low": 94.98131487889272
+            },
+            {
+              "symbol": "123107.SZ",
+              "name": "温氏转债",
+              "name_en": "温氏转债",
+              "weight": 0.028571428571428574,
+              "close": 111.2,
+              "premium": 0.022989136649514075,
+              "double_low": 113.49891366495142
+            },
+            {
+              "symbol": "113042.SH",
+              "name": "上银转债",
+              "name_en": "上银转债",
+              "weight": 0.028571428571428574,
+              "close": 112.535,
+              "premium": 0.028270998864926344,
+              "double_low": 115.36209988649263
+            },
+            {
+              "symbol": "128142.SZ",
+              "name": "新乳转债",
+              "name_en": "新乳转债",
+              "weight": 0.028571428571428574,
+              "close": 110.0,
+              "premium": 0.07722439843312823,
+              "double_low": 117.72243984331283
+            },
+            {
+              "symbol": "127045.SZ",
+              "name": "牧原转债",
+              "name_en": "牧原转债",
+              "weight": 0.028571428571428574,
+              "close": 111.6,
+              "premium": 0.07792909698996664,
+              "double_low": 119.39290969899666
+            },
+            {
+              "symbol": "113056.SH",
+              "name": "重银转债",
+              "name_en": "重银转债",
+              "weight": 0.028571428571428574,
+              "close": 119.311,
+              "premium": 0.0027779580674567317,
+              "double_low": 119.58879580674568
+            },
+            {
+              "symbol": "113052.SH",
+              "name": "兴业转债",
+              "name_en": "兴业转债",
+              "weight": 0.028571428571428574,
+              "close": 111.048,
+              "premium": 0.10118041379310339,
+              "double_low": 121.16604137931034
+            },
+            {
+              "symbol": "118034.SH",
+              "name": "晶能转债",
+              "name_en": "晶能转债",
+              "weight": 0.028571428571428574,
+              "close": 103.884,
+              "premium": 0.17410562499999993,
+              "double_low": 121.2945625
+            },
+            {
+              "symbol": "113631.SH",
+              "name": "皖天转债",
+              "name_en": "皖天转债",
+              "weight": 0.028571428571428574,
+              "close": 119.566,
+              "premium": 0.025758778220451584,
+              "double_low": 122.14187782204516
+            },
+            {
+              "symbol": "127040.SZ",
+              "name": "国泰转债",
+              "name_en": "国泰转债",
+              "weight": 0.028571428571428574,
+              "close": 111.2,
+              "premium": 0.11503410641200551,
+              "double_low": 122.70341064120055
+            },
+            {
+              "symbol": "113062.SH",
+              "name": "常银转债",
+              "name_en": "常银转债",
+              "weight": 0.028571428571428574,
+              "close": 122.184,
+              "premium": 0.023071770334928132,
+              "double_low": 124.49117703349282
+            },
+            {
+              "symbol": "113043.SH",
+              "name": "财通转债",
+              "name_en": "财通转债",
+              "weight": 0.028571428571428574,
+              "close": 105.865,
+              "premium": 0.20858755364806858,
+              "double_low": 126.72375536480685
+            },
+            {
+              "symbol": "113058.SH",
+              "name": "友发转债",
+              "name_en": "友发转债",
+              "weight": 0.028571428571428574,
+              "close": 112.919,
+              "premium": 0.1393628828828828,
+              "double_low": 126.85528828828828
+            },
+            {
+              "symbol": "118027.SH",
+              "name": "宏图转债",
+              "name_en": "宏图转债",
+              "weight": 0.028571428571428574,
+              "close": 80.459,
+              "premium": 0.49546920770877945,
+              "double_low": 130.00592077087794
+            },
+            {
+              "symbol": "127056.SZ",
+              "name": "中特转债",
+              "name_en": "中特转债",
+              "weight": 0.028571428571428574,
+              "close": 112.299,
+              "premium": 0.17896726226993875,
+              "double_low": 130.19572622699388
+            },
+            {
+              "symbol": "127110.SZ",
+              "name": "广核转债",
+              "name_en": "广核转债",
+              "weight": 0.028571428571428574,
+              "close": 132.259,
+              "premium": -0.013568291666666732,
+              "double_low": 130.90217083333332
+            },
+            {
+              "symbol": "113681.SH",
+              "name": "镇洋转债",
+              "name_en": "镇洋转债",
+              "weight": 0.028571428571428574,
+              "close": 127.601,
+              "premium": 0.03729097995545638,
+              "double_low": 131.33009799554563
+            },
+            {
+              "symbol": "127047.SZ",
+              "name": "帝欧转债",
+              "name_en": "帝欧转债",
+              "weight": 0.028571428571428574,
+              "close": 115.8,
+              "premium": 0.15799999999999992,
+              "double_low": 131.6
+            },
+            {
+              "symbol": "111000.SH",
+              "name": "起帆转债",
+              "name_en": "起帆转债",
+              "weight": 0.028571428571428574,
+              "close": 115.958,
+              "premium": 0.20054719760479034,
+              "double_low": 136.01271976047903
+            },
+            {
+              "symbol": "113054.SH",
+              "name": "绿动转债",
+              "name_en": "绿动转债",
+              "weight": 0.028571428571428574,
+              "close": 114.117,
+              "premium": 0.2199684217016029,
+              "double_low": 136.1138421701603
+            },
+            {
+              "symbol": "113051.SH",
+              "name": "节能转债",
+              "name_en": "节能转债",
+              "weight": 0.028571428571428574,
+              "close": 109.901,
+              "premium": 0.27132864111498245,
+              "double_low": 137.03386411149825
+            },
+            {
+              "symbol": "113691.SH",
+              "name": "和邦转债",
+              "name_en": "和邦转债",
+              "weight": 0.028571428571428574,
+              "close": 114.799,
+              "premium": 0.22779679144385034,
+              "double_low": 137.57867914438503
+            },
+            {
+              "symbol": "123091.SZ",
+              "name": "长海转债",
+              "name_en": "长海转债",
+              "weight": 0.028571428571428574,
+              "close": 110.675,
+              "premium": 0.2698861520558573,
+              "double_low": 137.66361520558573
+            },
+            {
+              "symbol": "127031.SZ",
+              "name": "洋丰转债",
+              "name_en": "洋丰转债",
+              "weight": 0.028571428571428574,
+              "close": 111.764,
+              "premium": 0.27049259309410956,
+              "double_low": 138.81325930941097
+            },
+            {
+              "symbol": "123150.SZ",
+              "name": "九强转债",
+              "name_en": "九强转债",
+              "weight": 0.028571428571428574,
+              "close": 122.491,
+              "premium": 0.1716975355054302,
+              "double_low": 139.660753550543
+            },
+            {
+              "symbol": "127060.SZ",
+              "name": "湘佳转债",
+              "name_en": "湘佳转债",
+              "weight": 0.028571428571428574,
+              "close": 114.999,
+              "premium": 0.25751679873217137,
+              "double_low": 140.75067987321714
+            },
+            {
+              "symbol": "111017.SH",
+              "name": "蓝天转债",
+              "name_en": "蓝天转债",
+              "weight": 0.028571428571428574,
+              "close": 115.845,
+              "premium": 0.2867411570247933,
+              "double_low": 144.51911570247933
+            },
+            {
+              "symbol": "113659.SH",
+              "name": "莱克转债",
+              "name_en": "莱克转债",
+              "weight": 0.028571428571428574,
+              "close": 121.357,
+              "premium": 0.2349836509464227,
+              "double_low": 144.85536509464228
+            }
+          ],
+          "entries": [],
+          "exits": [],
+          "note_zh": "可转债双低：等权持有双低值最低的 10%；每月第三个周五换券。当前估值降仓至 80%。复合层固定 20% 袖套权重（回测主方案为满仓 equal_10）。",
+          "note_en": "CB dual-low: equal-weight cheapest 10%; rebalance on the third Friday each month. Timing overlay position at 80%. Composite sleeve weight fixed at 20% (backtest primary = full equal_10)."
+        },
         "incentive": {
           "unchanged": false,
           "signal_date": "2026-11-23",
@@ -721,7 +1140,7 @@
               "symbol": "300750",
               "name": "宁德时代",
               "name_en": "CATL",
-              "weight": 0.00786506205678621,
+              "weight": 0.010680086899566638,
               "trade_date": "2026-11-30",
               "reason": "expiry",
               "status": "scheduled"
@@ -730,7 +1149,7 @@
               "symbol": "002558",
               "name": "巨人网络",
               "name_en": "Giant Network",
-              "weight": 0.00786506205678621,
+              "weight": 0.010680086899566638,
               "trade_date": "2026-11-30",
               "reason": "expiry",
               "status": "scheduled"
@@ -741,32 +1160,32 @@
         }
       },
       "rules_zh": [
-        "复合策略：AH折价 50%（季频 3/6/9/12 月末 + Top15 持有缓冲，层内权重漂移）+ 红利低波/创业板 30%（12M+绝对过滤+创业板6M快退+换仓滞后3%+两融/M2 P80否决）+ 股权激励月频增量 2%/笔（公告后首个可交易月纳入，9 个月，15% cap）。",
-        "Top20 为组合穿透权重（AH/行业层内已含价格漂移）；月底分三层展示调入/调出或「无需调整」。"
+        "复合 V2：AH折价 40%（季频 3/6/9/12 + Top15 持有缓冲，层内漂移）+ 红利低波/创业板 20%（12M+绝对过滤+创业板6M快退+滞后3%+两融/M2 P80否决）+ 可转债双低 20%（最低10%等权，每月第三个周五）+ 股权激励月频增量 2%/笔（9个月，20% cap）。",
+        "组合层半年重置（6/12 月末）将 AH/Div/CB/现金拉回 40/20/20/20（单边 10bp）；期内权重漂移。Top20 为穿透权重；月底分四层展示调仓指引。"
       ],
       "rules_en": [
-        "Composite: AH 50% (quarterly Mar/Jun/Sep/Dec + hold buffer, intra-sleeve drift) + DivLowVol/ChiNext 30% (12M+Abs+6M exit+3% hysteresis+Margin/M2 P80 veto) + monthly incremental incentive 2% (first tradable month, 9M, 15% cap).",
-        "Top 20 = look-through weights (AH/industry sleeves include price drift); month-end panel shows per-sleeve entries/exits or hold-buffer notes."
+        "Composite V2: AH 40% (quarterly Mar/Jun/Sep/Dec + Top15 buffer, drift) + DivLowVol/ChiNext 20% (12M+Abs+6M exit+3% hysteresis+Margin/M2 P80 veto) + CB dual-low 20% (cheapest 10%, third Friday) + incentive 2%/name (9M, 20% cap).",
+        "Portfolio sleeve weights reset semi-annually (Jun/Dec month-end) to 40/20/20/20 at 10bp one-way; drift intra-period. Top 20 = look-through; month-end panel shows four sleeves."
       ],
       "metrics": {
-        "cagr": 0.11272482750966839,
-        "sharpe": 0.7617212041461772,
-        "max_drawdown": -0.15526729310385035,
-        "final_nav": 2.5173748434364813,
-        "turnover_per_year": 1.9386894986161052
+        "cagr": 0.1989485694833415,
+        "sharpe": 1.422441818166714,
+        "max_drawdown": -0.1324569550660465,
+        "final_nav": 4.123845059957453,
+        "turnover_per_year": null
       },
       "benchmark_metrics": {
-        "cagr": 0.0021074420202644717,
-        "sharpe": 0.010912190775270154,
-        "max_drawdown": -0.456026204848647,
-        "final_nav": 1.0183628477558406
+        "cagr": 0.025676356400883504,
+        "sharpe": 0.13493861855458517,
+        "max_drawdown": -0.4560262048486472,
+        "final_nav": 1.218912771708763
       },
-      "nav_start": "2018-04-02",
-      "backtest_start": "2018-04-02",
+      "nav_start": "2019-02-01",
+      "backtest_start": "2019-02-01",
       "backtest_end": "2026-11-23",
       "cost_bps": 20.0,
       "nav_src": "nav/composite.json",
-      "nav_points": 2094
+      "nav_points": 1888
     },
     "etf": {
       "id": "etf",

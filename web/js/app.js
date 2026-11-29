@@ -130,16 +130,17 @@ const I18N = {
     "equity.reason.equity_incentive": "股权激励",
     "equity.reason.expiry": "到期",
     "equity.reason.ma200_swap": "MA200换仓",
-    "composite.actionTitle": "低换手复合：AH 50% + 红利低波/创业板 30% + 月频增量激励",
-    "composite.actionDesc": "穿透 Top20；AH 季频持有缓冲且层内权重漂移，行业月频二选一，激励公告后首个可交易月纳入（9 个月，15% cap）。",
+    "composite.actionTitle": "复合 V2：AH 40% + 红利/创业板 20% + 双低 20% + 激励 ≤20%",
+    "composite.actionDesc": "穿透 Top20；AH 季频缓冲漂移，行业月频二选一，可转债双低每月第三周五，激励首个可交易月纳入（9 个月，20% cap）；组合层 6/12 月末重置至目标权重。",
     "composite.top20": "组合 Top20 持仓（穿透权重）",
     "composite.sleeve": "层级",
-    "composite.monthEndTitle": "月底调仓指引（分三层）",
-    "composite.monthEndUnchanged": "三层均无强制调仓；重要持仓按规则继续持有。",
-    "composite.monthEndDesc": "截至 {date} 的月末信号模拟；AH 仅 3/6/9/12 月调仓，其余月份持有缓冲。",
-    "composite.sleeve.ah": "AH 折价层（50%）",
-    "composite.sleeve.industry": "红利低波/创业板层（30%）",
-    "composite.sleeve.incentive": "股权激励层（≤15%）",
+    "composite.monthEndTitle": "月底调仓指引（分四层）",
+    "composite.monthEndUnchanged": "四层均无强制调仓；重要持仓按规则继续持有。",
+    "composite.monthEndDesc": "截至 {date} 的月末信号模拟；AH 仅 3/6/9/12 月调仓；组合层仅 6/12 月重置袖套权重。",
+    "composite.sleeve.ah": "AH 折价层（40%）",
+    "composite.sleeve.industry": "红利低波/创业板层（20%）",
+    "composite.sleeve.cb": "可转债双低层（20%）",
+    "composite.sleeve.incentive": "股权激励层（≤20%）",
     "composite.noChange": "本月无需调整",
     "composite.cash": "现金",
   },
@@ -272,16 +273,17 @@ const I18N = {
     "equity.reason.equity_incentive": "Equity incentive",
     "equity.reason.expiry": "Expiry",
     "equity.reason.ma200_swap": "MA200 swap",
-    "composite.actionTitle": "Low-turnover composite: AH 50% + DivLowVol/ChiNext 30% + monthly incremental incentive",
-    "composite.actionDesc": "Top 20 look-through; quarterly AH buffer with intra-sleeve drift, monthly industry rotation, incentive enters first tradable month (9M, 15% cap).",
+    "composite.actionTitle": "Composite V2: AH 40% + Div/ChiNext 20% + CB dual-low 20% + incentive ≤20%",
+    "composite.actionDesc": "Top 20 look-through; quarterly AH buffer, monthly industry rotation, CB dual-low on third Fridays, incentive first tradable month (9M, 20% cap); portfolio sleeve weights reset at Jun/Dec month-end.",
     "composite.top20": "Top 20 holdings (look-through)",
     "composite.sleeve": "Sleeve",
-    "composite.monthEndTitle": "Month-end rebalance guide (by sleeve)",
+    "composite.monthEndTitle": "Month-end rebalance guide (four sleeves)",
     "composite.monthEndUnchanged": "No required trades across sleeves; key holdings stay per rules.",
-    "composite.monthEndDesc": "Month-end simulation as of {date}; AH trades only in Mar/Jun/Sep/Dec — hold buffer otherwise.",
-    "composite.sleeve.ah": "AH discount (50%)",
-    "composite.sleeve.industry": "DivLowVol/ChiNext (30%)",
-    "composite.sleeve.incentive": "Equity incentive (≤15%)",
+    "composite.monthEndDesc": "Month-end simulation as of {date}; AH trades only in Mar/Jun/Sep/Dec; portfolio sleeve reset only in Jun/Dec.",
+    "composite.sleeve.ah": "AH discount (40%)",
+    "composite.sleeve.industry": "DivLowVol/ChiNext (20%)",
+    "composite.sleeve.cb": "CB dual-low (20%)",
+    "composite.sleeve.incentive": "Equity incentive (≤20%)",
     "composite.noChange": "No change this month",
     "composite.cash": "Cash",
   },
@@ -304,7 +306,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -918,7 +920,9 @@ function renderCompositeSleeveRebalance(sleeveKey, projection) {
       const label =
         sleeveKey === "ah"
           ? displayPairLabel(h)
-          : displaySymbolLabel("dividend", h);
+          : sleeveKey === "cb"
+            ? `${h.name || h.symbol}`
+            : displaySymbolLabel("dividend", h);
       return `<span class="change-tag entry">${t("common.newEntry")}: ${label}</span>`;
     })
     .join("");
@@ -927,7 +931,9 @@ function renderCompositeSleeveRebalance(sleeveKey, projection) {
       const label =
         sleeveKey === "ah"
           ? displayPairLabel(h)
-          : displaySymbolLabel("dividend", h);
+          : sleeveKey === "cb"
+            ? `${h.name || h.symbol}`
+            : displaySymbolLabel("dividend", h);
       return `<span class="change-tag exit">${t("common.possibleExit")}: ${label}</span>`;
     })
     .join("");
@@ -956,6 +962,7 @@ function renderCompositeMonthEndSection(projection) {
       <div class="sleeve-rebalance-grid">
         ${renderCompositeSleeveRebalance("ah", projection.ah)}
         ${renderCompositeSleeveRebalance("industry", projection.industry)}
+        ${renderCompositeSleeveRebalance("cb", projection.cb)}
         ${renderCompositeSleeveRebalance("incentive", projection.incentive)}
       </div>
     </div>`;
@@ -966,12 +973,12 @@ function renderCompositePanel(s) {
   const sw = s.sleeve_weights || {};
   const sleeveMeta =
     lang === "zh"
-      ? `AH ${pct(sw.ah || 0.5, 0)} · 行业 ${pct(sw.industry || 0.3, 0)} · 激励 cap ${pct(sw.incentive_cap || 0.15, 0)} · 激励 gross ${pct(s.sleeves?.incentive?.gross_weight || 0, 0)}`
-      : `AH ${pct(sw.ah || 0.5, 0)} · Industry ${pct(sw.industry || 0.3, 0)} · Incentive cap ${pct(sw.incentive_cap || 0.15, 0)} · gross ${pct(s.sleeves?.incentive?.gross_weight || 0, 0)}`;
+      ? `AH ${pct(sw.ah || 0.4, 0)} · 行业 ${pct(sw.industry || 0.2, 0)} · 双低 ${pct(sw.cb || 0.2, 0)} · 激励 cap ${pct(sw.incentive_cap || 0.2, 0)} · 激励 gross ${pct(s.sleeves?.incentive?.gross_weight || 0, 0)}`
+      : `AH ${pct(sw.ah || 0.4, 0)} · Industry ${pct(sw.industry || 0.2, 0)} · CB ${pct(sw.cb || 0.2, 0)} · Incentive cap ${pct(sw.incentive_cap || 0.2, 0)} · gross ${pct(s.sleeves?.incentive?.gross_weight || 0, 0)}`;
   const ahDriftNote =
     lang === "zh"
-      ? s.sleeves?.ah?.weight_note_zh || "AH 层内权重随价格漂移"
-      : s.sleeves?.ah?.weight_note_en || "AH sleeve weights drift with prices";
+      ? `${s.sleeves?.ah?.weight_note_zh || "AH 层内权重随价格漂移"}；组合层 6/12 月末半年重置目标权重。`
+      : `${s.sleeves?.ah?.weight_note_en || "AH sleeve weights drift with prices"}; portfolio sleeve weights reset semi-annually (Jun/Dec).`;
 
   const top20Rows = (s.holdings || [])
     .map((h) => {
@@ -979,13 +986,15 @@ function renderCompositePanel(s) {
       const asset =
         h.sleeve === "ah"
           ? `${displayPairLabel(h)} <span class="symbol-badge">${h.symbol}</span>`
-          : `<span class="symbol-badge">${h.symbol}</span>${lang === "zh" ? h.name : h.name_en || STOCK_NAMES_EN[h.symbol] || h.name}`;
+          : `<span class="symbol-badge">${h.symbol}</span>${lang === "zh" ? h.name || h.symbol : h.name_en || STOCK_NAMES_EN[h.symbol] || h.name || h.symbol}`;
       const premCell =
         h.ah_premium != null
           ? `<span class="premium-tag ${h.ah_premium < 0 ? "discount" : "premium"}">${
               h.ah_premium < 0 ? t("common.discount") : t("common.premiumLabel")
             } ${pct(Math.abs(h.ah_premium), 1)}</span>`
-          : "—";
+          : h.double_low != null
+            ? `<span class="premium-tag">${Number(h.double_low).toFixed(1)}</span>`
+            : "—";
       return `
         <tr>
           <td><span class="sleeve-tag">${sleeve}</span></td>
