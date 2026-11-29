@@ -1,6 +1,6 @@
 {
-  "data_version": 29,
-  "generated_at": "2026-11-29 11:42",
+  "data_version": 31,
+  "generated_at": "2026-11-29 12:45",
   "strategy_order": [
     "composite",
     "etf",
@@ -18,11 +18,11 @@
       "holdings": [
         {
           "sleeve": "industry",
-          "sleeve_zh": "红利/创业板",
-          "sleeve_en": "Div/ChiNext",
-          "symbol": "510880",
-          "name": "红利ETF",
-          "name_en": "Dividend ETF",
+          "sleeve_zh": "红利低波/创业板",
+          "sleeve_en": "DivLowVol/ChiNext",
+          "symbol": "512890",
+          "name": "红利低波ETF",
+          "name_en": "CSI Div LowVol ETF",
           "weight": 0.3,
           "sleeve_weight": 1.0
         },
@@ -392,10 +392,10 @@
           "weight": 0.3,
           "holdings": [
             {
-              "symbol": "510880",
-              "name": "红利ETF",
+              "symbol": "512890",
+              "name": "红利低波ETF",
               "weight": 1.0,
-              "name_en": "Dividend ETF"
+              "name_en": "CSI Div LowVol ETF"
             }
           ],
           "latest_rebalance": "2026-11-02"
@@ -702,10 +702,10 @@
           "month": "2026-11",
           "holdings": [
             {
-              "symbol": "510880",
-              "name": "红利ETF",
+              "symbol": "512890",
+              "name": "红利低波ETF",
               "weight": 1.0,
-              "name_en": "Dividend ETF"
+              "name_en": "CSI Div LowVol ETF"
             }
           ],
           "entries": [],
@@ -741,11 +741,11 @@
         }
       },
       "rules_zh": [
-        "复合策略：AH折价 50%（季频 3/6/9/12 月末 + Top15 持有缓冲，层内权重漂移）+ 红利/创业板 30% + 股权激励月频增量 2%/笔（公告后首个可交易月纳入，9 个月，15% cap）。",
+        "复合策略：AH折价 50%（季频 3/6/9/12 月末 + Top15 持有缓冲，层内权重漂移）+ 红利低波/创业板 30%（12M+绝对过滤+创业板6M快退）+ 股权激励月频增量 2%/笔（公告后首个可交易月纳入，9 个月，15% cap）。",
         "Top20 为组合穿透权重（AH/行业层内已含价格漂移）；月底分三层展示调入/调出或「无需调整」。"
       ],
       "rules_en": [
-        "Composite: AH 50% (quarterly Mar/Jun/Sep/Dec + hold buffer, intra-sleeve drift) + Div/ChiNext 30% + monthly incremental incentive 2% (first tradable month, 9M, 15% cap).",
+        "Composite: AH 50% (quarterly Mar/Jun/Sep/Dec + hold buffer, intra-sleeve drift) + DivLowVol/ChiNext 30% (12M+Abs+ChiNext 6M fast exit) + monthly incremental incentive 2% (first tradable month, 9M, 15% cap).",
         "Top 20 = look-through weights (AH/industry sleeves include price drift); month-end panel shows per-sleeve entries/exits or hold-buffer notes."
       ],
       "metrics": {
@@ -869,229 +869,313 @@
     "ah": {
       "id": "ah",
       "latest_rebalance": "2026-11-02",
-      "holdings_as_of": "2026-11-23",
+      "holdings_as_of": "2026-11-26",
       "holdings": [
         {
+          "pair": "海尔智家(600690/06690)",
+          "weight": 0.05416260717509727,
+          "ah_premium": 0.2173377593223706,
+          "pair_en": "Haier Smart Home (600690/06690)"
+        },
+        {
           "pair": "美的集团(000333/00300)",
-          "weight": 0.07565086565118809,
-          "ah_premium": 0.08281348554616774,
+          "weight": 0.05275411243839655,
+          "ah_premium": 0.0828134855461677,
           "pair_en": "Midea Group (000333/00300)"
         },
         {
-          "pair": "药明康德(603259/02359)",
-          "weight": 0.07446537077888919,
-          "ah_premium": -0.10713564865820624,
-          "pair_en": "WuXi AppTec (603259/02359)"
+          "pair": "福耀玻璃(600660/03606)",
+          "weight": 0.05183704904144984,
+          "ah_premium": 0.2581088110962668,
+          "pair_en": "Fuyao Glass (600660/03606)"
         },
         {
           "pair": "交通银行(601328/03328)",
-          "weight": 0.07341036783793177,
-          "ah_premium": 0.19705964123201425,
+          "weight": 0.05142374194961863,
+          "ah_premium": 0.1970596412320142,
           "pair_en": "Bank of Communications (601328/03328)"
         },
         {
+          "pair": "药明康德(603259/02359)",
+          "weight": 0.05107593917199925,
+          "ah_premium": -0.1071356486582062,
+          "pair_en": "WuXi AppTec (603259/02359)"
+        },
+        {
+          "pair": "中国平安(601318/02318)",
+          "weight": 0.05070187958239991,
+          "ah_premium": 0.2838838803056416,
+          "pair_en": "Ping An Insurance (601318/02318)"
+        },
+        {
           "pair": "邮储银行(601658/01658)",
-          "weight": 0.07229870489666307,
-          "ah_premium": 0.26325416943149005,
+          "weight": 0.05062044823681507,
+          "ah_premium": 0.26325416943149,
           "pair_en": "PSBC (601658/01658)"
         },
         {
           "pair": "立讯精密(002475/02475)",
-          "weight": 0.07199181209946684,
+          "weight": 0.050301027353858406,
           "ah_premium": 0.1286676559651745,
           "pair_en": "立讯精密(002475/02475)"
         },
         {
+          "pair": "渝农商行(601077/03618)",
+          "weight": 0.04983199948309959,
+          "ah_premium": 0.32416588331062,
+          "pair_en": "渝农商行(601077/03618)"
+        },
+        {
           "pair": "招商银行(600036/03968)",
-          "weight": 0.07058150056239854,
-          "ah_premium": -0.04019140392037379,
+          "weight": 0.04946233650137152,
+          "ah_premium": -0.0401914039203737,
           "pair_en": "China Merchants Bank (600036/03968)"
         },
         {
+          "pair": "海螺水泥(600585/00914)",
+          "weight": 0.04891169931230111,
+          "ah_premium": 0.2470125483309271,
+          "pair_en": "Conch Cement (600585/00914)"
+        },
+        {
+          "pair": "皖通高速(600012/00995)",
+          "weight": 0.0486618989871749,
+          "ah_premium": 0.5101852288174937,
+          "pair_en": "皖通高速(600012/00995)"
+        },
+        {
           "pair": "中远海控(601919/01919)",
-          "weight": 0.06915732911665011,
-          "ah_premium": 0.19869604869794855,
+          "weight": 0.04850250353661986,
+          "ah_premium": 0.1986960486979485,
           "pair_en": "中远海控(601919/01919)"
         },
         {
           "pair": "恒瑞医药(600276/01276)",
-          "weight": 0.06903319820515866,
+          "weight": 0.04799760684671908,
           "ah_premium": 0.2756578508233969,
           "pair_en": "Hengrui Medicine (600276/01276)"
         },
         {
           "pair": "宁德时代(300750/03750)",
-          "weight": 0.06669682341993147,
+          "weight": 0.046456701755765044,
           "ah_premium": -0.2071766369104766,
           "pair_en": "CATL (300750/03750)"
         },
         {
           "pair": "潍柴动力(000338/02338)",
-          "weight": 0.06533880871406232,
-          "ah_premium": 0.05965810611248812,
+          "weight": 0.04595383745426198,
+          "ah_premium": 0.0596581061124881,
           "pair_en": "Weichai Power (000338/02338)"
         },
         {
           "pair": "紫金矿业(601899/02899)",
-          "weight": 0.0636789581882089,
+          "weight": 0.04243867257103204,
           "ah_premium": 0.1347952205061409,
           "pair_en": "紫金矿业(601899/02899)"
         },
         {
           "pair": "三环集团(300408/06951)",
-          "weight": 0.06075455747000972,
+          "weight": 0.04155723813765943,
           "ah_premium": 0.3117690105988009,
           "pair_en": "三环集团(300408/06951)"
         },
         {
-          "pair": "兆易创新(603986/03986)",
-          "weight": 0.056910914840070194,
-          "ah_premium": 0.04418246071767329,
-          "pair_en": "GigaDevice (603986/03986)"
-        },
-        {
           "pair": "澜起科技(688008/06809)",
-          "weight": 0.056590314546627,
-          "ah_premium": 0.10682662710833468,
+          "weight": 0.039709858244789606,
+          "ah_premium": 0.1068266271083346,
           "pair_en": "Montage Technology (688008/06809)"
         },
         {
+          "pair": "兆易创新(603986/03986)",
+          "weight": 0.03925417881389552,
+          "ah_premium": 0.0441824607176732,
+          "pair_en": "GigaDevice (603986/03986)"
+        },
+        {
           "pair": "中际旭创(300308/03308)",
-          "weight": 0.05344047367274409,
-          "ah_premium": -0.01615852255075001,
+          "weight": 0.038384663405675354,
+          "ah_premium": -0.01615852255075,
           "pair_en": "中际旭创(300308/03308)"
         }
       ],
       "projected_month_end": {
-        "signal_date": "2026-11-23",
+        "signal_date": "2026-11-26",
         "holdings": [
           {
             "pair": "宁德时代(300750/03750)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": -0.2071766369104766,
             "pair_en": "CATL (300750/03750)"
           },
           {
             "pair": "药明康德(603259/02359)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": -0.1071356486582062,
             "pair_en": "WuXi AppTec (603259/02359)"
           },
           {
             "pair": "招商银行(600036/03968)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": -0.0401914039203737,
             "pair_en": "China Merchants Bank (600036/03968)"
           },
           {
             "pair": "中际旭创(300308/03308)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": -0.01615852255075,
             "pair_en": "中际旭创(300308/03308)"
           },
           {
             "pair": "兆易创新(603986/03986)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.0441824607176732,
             "pair_en": "GigaDevice (603986/03986)"
           },
           {
             "pair": "潍柴动力(000338/02338)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.0596581061124881,
             "pair_en": "Weichai Power (000338/02338)"
           },
           {
             "pair": "东山精密(002384/02384)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.0672600784459802,
             "pair_en": "东山精密(002384/02384)"
           },
           {
             "pair": "美的集团(000333/00300)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.0828134855461677,
             "pair_en": "Midea Group (000333/00300)"
           },
           {
             "pair": "澜起科技(688008/06809)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1068266271083346,
             "pair_en": "Montage Technology (688008/06809)"
           },
           {
             "pair": "立讯精密(002475/02475)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1286676559651745,
             "pair_en": "立讯精密(002475/02475)"
           },
           {
             "pair": "紫金矿业(601899/02899)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1347952205061409,
             "pair_en": "紫金矿业(601899/02899)"
           },
           {
             "pair": "迈威生物-U(688062/02493)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1907470860623552,
             "pair_en": "迈威生物-U(688062/02493)"
           },
           {
             "pair": "交通银行(601328/03328)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1970596412320142,
             "pair_en": "Bank of Communications (601328/03328)"
           },
           {
             "pair": "中远海控(601919/01919)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1986960486979485,
             "pair_en": "中远海控(601919/01919)"
           },
           {
             "pair": "海尔智家(600690/06690)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.2173377593223706,
             "pair_en": "Haier Smart Home (600690/06690)"
+          },
+          {
+            "pair": "海螺水泥(600585/00914)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2470125483309271,
+            "pair_en": "Conch Cement (600585/00914)"
+          },
+          {
+            "pair": "圣邦股份(300661/03661)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2481565884942356,
+            "pair_en": "圣邦股份(300661/03661)"
+          },
+          {
+            "pair": "福耀玻璃(600660/03606)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2581088110962668,
+            "pair_en": "Fuyao Glass (600660/03606)"
+          },
+          {
+            "pair": "邮储银行(601658/01658)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.26325416943149,
+            "pair_en": "PSBC (601658/01658)"
+          },
+          {
+            "pair": "晶合集成(688249/02249)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2644742996110185,
+            "pair_en": "晶合集成(688249/02249)"
+          },
+          {
+            "pair": "恒瑞医药(600276/01276)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2756578508233969,
+            "pair_en": "Hengrui Medicine (600276/01276)"
+          },
+          {
+            "pair": "中国平安(601318/02318)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2838838803056416,
+            "pair_en": "Ping An Insurance (601318/02318)"
           }
         ],
         "entries": [
           {
             "pair": "东山精密(002384/02384)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.0672600784459802,
             "pair_en": "东山精密(002384/02384)"
           },
           {
             "pair": "迈威生物-U(688062/02493)",
-            "weight": 0.06666666666666667,
+            "weight": 0.045454545454545456,
             "ah_premium": 0.1907470860623552,
             "pair_en": "迈威生物-U(688062/02493)"
           },
           {
-            "pair": "海尔智家(600690/06690)",
-            "weight": 0.06666666666666667,
-            "ah_premium": 0.2173377593223706,
-            "pair_en": "Haier Smart Home (600690/06690)"
+            "pair": "圣邦股份(300661/03661)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2481565884942356,
+            "pair_en": "圣邦股份(300661/03661)"
+          },
+          {
+            "pair": "晶合集成(688249/02249)",
+            "weight": 0.045454545454545456,
+            "ah_premium": 0.2644742996110185,
+            "pair_en": "晶合集成(688249/02249)"
           }
         ],
         "exits": [
           {
-            "pair": "邮储银行(601658/01658)",
-            "weight": 0.07229870489666307,
-            "ah_premium": 0.26325416943149005,
-            "pair_en": "PSBC (601658/01658)"
+            "pair": "渝农商行(601077/03618)",
+            "weight": 0.04983199948309959,
+            "ah_premium": 0.32416588331062,
+            "pair_en": "渝农商行(601077/03618)"
           },
           {
-            "pair": "恒瑞医药(600276/01276)",
-            "weight": 0.06903319820515866,
-            "ah_premium": 0.2756578508233969,
-            "pair_en": "Hengrui Medicine (600276/01276)"
+            "pair": "皖通高速(600012/00995)",
+            "weight": 0.0486618989871749,
+            "ah_premium": 0.5101852288174937,
+            "pair_en": "皖通高速(600012/00995)"
           },
           {
             "pair": "三环集团(300408/06951)",
-            "weight": 0.06075455747000972,
+            "weight": 0.04155723813765943,
             "ah_premium": 0.3117690105988009,
             "pair_en": "三环集团(300408/06951)"
           }
@@ -1100,36 +1184,36 @@
         "month": "2026-11"
       },
       "metrics": {
-        "cagr": 0.1693455828532755,
-        "sharpe": 0.9179849838954596,
-        "max_drawdown": -0.2352080221253655,
-        "final_equity": 5.490418445198737,
-        "turnover_per_year": 3.909623839376385,
-        "average_names": 14.778492995077622
+        "cagr": 0.19395986973560198,
+        "sharpe": 1.0347353532412347,
+        "max_drawdown": -0.2339849896078865,
+        "final_equity": 6.897934348071655,
+        "turnover_per_year": 4.480461382338687,
+        "average_names": 12.991688704193427
       },
       "benchmark_metrics": {
-        "cagr": 0.029796214865593917,
-        "sharpe": 0.15732391596413922,
+        "cagr": 0.028258667254814185,
+        "sharpe": 0.14932265365649428,
         "max_drawdown": -0.42157023010313666
       },
       "nav_start": "2016-01-04",
       "cost_bps": 30.0,
       "universe_pairs": 211,
       "nav_src": "nav/ah.json",
-      "nav_points": 2641
+      "nav_points": 2647
     },
     "dividend": {
       "id": "dividend",
-      "featured_variant": "12M momentum",
-      "execution_note": "月末信号，次月首个交易日调仓；仅当持仓变化时交易；成本30bps",
+      "featured_variant": "12M+Abs+6M fastExit (DivLowVol/ChiNext)",
+      "execution_note": "月末信号，次月首个交易日调仓；12M动量+绝对过滤；若选中创业板但其6M动量<0则切回红利低波（或空仓）；仅当持仓变化时交易；成本30bps",
       "latest_rebalance": "2026-11-02",
       "holdings_as_of": "2026-11-27",
       "holdings": [
         {
-          "symbol": "510880",
-          "name": "红利ETF",
+          "symbol": "512890",
+          "name": "红利低波ETF",
           "weight": 1.0,
-          "name_en": "Dividend ETF"
+          "name_en": "CSI Div LowVol ETF"
         }
       ],
       "projected_month_end": {
@@ -1137,10 +1221,10 @@
         "month": "2026-11",
         "holdings": [
           {
-            "symbol": "510880",
-            "name": "红利ETF",
+            "symbol": "512890",
+            "name": "红利低波ETF",
             "weight": 1.0,
-            "name_en": "Dividend ETF"
+            "name_en": "CSI Div LowVol ETF"
           }
         ],
         "entries": [],
@@ -1148,42 +1232,42 @@
         "unchanged": true
       },
       "metrics": {
-        "cagr": 0.18347683100726475,
-        "sharpe": 0.731225569107101,
-        "max_drawdown": -0.29889681608653906,
-        "final_nav": 3.5729727132798117,
-        "turnover_per_year": 1.5874683085838464
+        "cagr": 0.15995994911357836,
+        "sharpe": 0.6523435272076549,
+        "max_drawdown": -0.28363290757580306,
+        "final_nav": 2.717736076835266,
+        "turnover_per_year": 2.3746444534741973
       },
       "benchmark_metrics": {
-        "cagr": 0.011714015226854224,
-        "sharpe": 0.0627548439670505,
-        "max_drawdown": -0.4560262048486472,
-        "final_nav": 1.0920252930898113
+        "cagr": 0.010436557134745561,
+        "sharpe": 0.05585062276422256,
+        "max_drawdown": -0.4560262048486471,
+        "final_nav": 1.073283929766547
       },
-      "nav_start": "2019-05-06",
+      "nav_start": "2020-02-03",
       "cost_bps": 30.0,
-      "backtest_start": "2019-05-06",
+      "backtest_start": "2020-02-03",
       "backtest_end": "2026-11-27",
       "universe": {
-        "510880": "红利ETF",
+        "512890": "红利低波ETF",
         "159915": "创业板ETF"
       },
       "holding_stats": [
         {
-          "symbol": "510880",
-          "name": "红利ETF",
-          "name_en": "Dividend ETF",
-          "pct_months": 45.65217391304348
+          "symbol": "512890",
+          "name": "红利低波ETF",
+          "name_en": "CSI Div LowVol ETF",
+          "pct_months": 52.5
         },
         {
           "symbol": "159915",
           "name": "创业板ETF",
           "name_en": "ChiNext ETF",
-          "pct_months": 54.347826086956516
+          "pct_months": 47.5
         }
       ],
       "nav_src": "nav/dividend.json",
-      "nav_points": 1838
+      "nav_points": 1657
     },
     "equity": {
       "id": "equity",

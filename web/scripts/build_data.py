@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).resolve().parents[1] / "data" / "strategies.json"
 NAV_DIR = Path(__file__).resolve().parents[1] / "data" / "nav"
-DATA_VERSION = 29
+DATA_VERSION = 31
 SRC = ROOT / "src"
 WEB_DIR = Path(__file__).resolve().parents[1]
 INDEX_HTML = WEB_DIR / "index.html"
@@ -144,16 +144,17 @@ AH_PAIR_EN = {
 }
 
 PAIR_NAMES_EN = {
-    "510880": "Dividend ETF",
+    "512890": "CSI Div LowVol ETF",
     "159915": "ChiNext ETF",
+    "510880": "Dividend ETF",
 }
 
 ETF_STRATEGY = "6M skip 1M"
 ETF_NAV_START = "2017-09-01"
-AH_TOP_N = 15
+AH_TOP_PCT = 0.10
 DIVIDEND_CHINEXT_DIR = RESULTS / "dividend_chinext_momentum"
-DIVIDEND_CHINEXT_STRATEGY = "12M momentum"
-PAIR_NAMES = {"510880": "红利ETF", "159915": "创业板ETF"}
+DIVIDEND_CHINEXT_STRATEGY = "12M+Abs+6M fastExit (DivLowVol/ChiNext)"
+PAIR_NAMES = {"512890": "红利低波ETF", "159915": "创业板ETF", "510880": "红利ETF"}
 SLOT_STRATEGY = "daily_7x14_hold12_inc_ma60"
 DAILY_EQUITY_FILE = RESULTS / "equity_incentive_daily_canonical_equity.csv"
 DAILY_HOLDINGS_FILE = RESULTS / "equity_incentive_daily_canonical_holdings.csv"
@@ -470,6 +471,8 @@ def compute_etf_state() -> dict:
 
 
 def compute_ah_projection(current: list[dict], latest_date: str) -> dict:
+    import math
+
     import pandas as pd
 
     premium = pd.read_csv(RESULTS / "ah_tushare_monthly_premium.csv")
@@ -488,7 +491,8 @@ def compute_ah_projection(current: list[dict], latest_date: str) -> dict:
             continue
         pairs.append((col, float(val)))
     pairs.sort(key=lambda x: x[1])
-    top = pairs[:AH_TOP_N]
+    top_n = max(1, math.ceil(len(pairs) * AH_TOP_PCT))
+    top = pairs[:top_n]
     target_weight = 1.0 / len(top) if top else 0.0
     projected = [
         {
@@ -518,7 +522,7 @@ def build_ah() -> dict:
     holdings_rows = read_csv(RESULTS / "ah_tushare_holdings.csv")
     latest_date, holdings = latest_holdings_by_date(holdings_rows, "date", ["pair", "weight", "ah_premium"])
     nav_df = pd.read_csv(RESULTS / "ah_tushare_equity.csv", parse_dates=["date"]).set_index("date")
-    strategy_col = "AH_low_premium_top15_tushare"
+    strategy_col = "AH_low_premium_top10pct_tushare"
     bench_col = "CSI300_ETF_proxy"
     start_dt = nav_df.index[0]
     nav_df = nav_df.assign(
@@ -598,33 +602,26 @@ def build_ah() -> dict:
 
 def compute_dividend_chinext_state() -> dict:
     import pandas as pd
-    from dataclasses import replace
 
+    from qtlight.dividend_chinext_strategy import (
+        PAIR_NAMES as STRATEGY_PAIR_NAMES,
+        PAIR_NAMES_EN as STRATEGY_PAIR_NAMES_EN,
+        STRATEGY_NAME,
+        export_canonical_outputs,
+        load_pair_prices,
+        run_featured_strategy,
+        select_at_date,
+    )
     from qtlight.etf_momentum_rotation import (
-        SPECS,
         _metrics,
-        _month_end_selections,
         _monthly_rebalance_dates,
-        _score,
-        _simulate_drift_with_conditional_rebalance,
-        get_hs300_index,
-        load_prices,
-        run_rotation,
     )
 
-    summary = json.loads((DIVIDEND_CHINEXT_DIR / "research_summary.json").read_text())
-    spec = replace(next(s for s in SPECS if s.name == DIVIDEND_CHINEXT_STRATEGY), top_n=1)
-
-    prices = pd.read_csv(DIVIDEND_CHINEXT_DIR / "pair_close_prices.csv", index_col=0, parse_dates=True)
-    returns = prices.pct_change(fill_method=None)
-    score = _score(prices, returns, spec, volumes=None)
-    rebalance_dates = _monthly_rebalance_dates(prices.index)
-    selections = _month_end_selections(prices, score, spec, rebalance_dates, 1)
-
-    _, _, weight_history, _ = _simulate_drift_with_conditional_rebalance(
-        prices, returns, selections, rebalance_dates, 1, spec
-    )
-    equity, _, diagnostics = run_rotation(prices, spec)
+    # Refresh canonical result files used by the dashboard / composite sleeve.
+    summary = export_canonical_outputs(refresh_prices=False)
+    prices = load_pair_prices(refresh=False)
+    equity, holdings, diagnostics = run_featured_strategy(prices)
+    weight_history = diagnostics.attrs["weight_history"]
 
     latest_date = weight_history.index.max()
     drift_row = weight_history.loc[latest_date]
@@ -635,48 +632,44 @@ def compute_dividend_chinext_state() -> dict:
         drift_holdings.append(
             {
                 "symbol": symbol,
-                "name": PAIR_NAMES.get(symbol, symbol),
+                "name": STRATEGY_PAIR_NAMES.get(symbol, PAIR_NAMES.get(symbol, symbol)),
                 "weight": float(weight),
             }
         )
 
+    rebalance_dates = _monthly_rebalance_dates(prices.index)
     completed_signals = _completed_month_end_signals(rebalance_dates, latest_date)
     last_signal_date = completed_signals.max() if len(completed_signals) else latest_date
     last_exec_date = _last_executed_rebalance_date(prices.index, completed_signals, latest_date)
     latest_rebalance = last_exec_date if last_exec_date is not None else last_signal_date
 
-    month_score = score.loc[latest_date].dropna()
     # Provisional month-end ranking from latest available day (not treated as completed).
-    projected_symbols = list(month_score.sort_values(ascending=False).head(1).index) if not month_score.empty else []
+    projected_symbols = select_at_date(prices, latest_date)
     projected_holdings = [
-        {"symbol": symbol, "name": PAIR_NAMES.get(symbol, symbol), "weight": 1.0}
+        {
+            "symbol": symbol,
+            "name": STRATEGY_PAIR_NAMES.get(symbol, PAIR_NAMES.get(symbol, symbol)),
+            "weight": 1.0,
+        }
         for symbol in projected_symbols
     ]
     comparison = _compare_holdings(drift_holdings, projected_holdings, "symbol")
 
-    # HS300 for metrics/NAV: use saved pair NAV when present so export works offline.
     nav_start = summary["pair_best_metrics"]["start_date"]
     start_dt = _first_on_or_after(equity.index, nav_start)
     window = equity.index >= start_dt
-
     strategy_nav = (equity / equity.loc[start_dt]).loc[window]
-    saved_nav_path = DIVIDEND_CHINEXT_DIR / "pair_best_strategy_daily_nav.csv"
-    if saved_nav_path.exists():
-        saved_nav = pd.read_csv(saved_nav_path, index_col=0, parse_dates=True).sort_index()
-        if "hs300_nav" in saved_nav.columns:
-            hs300_nav = saved_nav["hs300_nav"].reindex(strategy_nav.index).ffill()
-            if hs300_nav.isna().all() or float(hs300_nav.loc[start_dt]) == 0:
-                hs300_nav = strategy_nav * 0 + 1.0
-            else:
-                hs300_nav = hs300_nav / hs300_nav.loc[start_dt]
-        else:
-            load_prices("tushare")
-            hs300_close = get_hs300_index().reindex(equity.index).ffill()
-            hs300_nav = (hs300_close / hs300_close.loc[start_dt]).loc[window]
+
+    saved_nav = pd.read_csv(
+        DIVIDEND_CHINEXT_DIR / "pair_best_strategy_daily_nav.csv",
+        index_col=0,
+        parse_dates=True,
+    ).sort_index()
+    hs300_nav = saved_nav["hs300_nav"].reindex(strategy_nav.index).ffill()
+    if hs300_nav.isna().all() or float(hs300_nav.loc[start_dt]) == 0:
+        hs300_nav = strategy_nav * 0 + 1.0
     else:
-        load_prices("tushare")
-        hs300_close = get_hs300_index().reindex(equity.index).ffill()
-        hs300_nav = (hs300_close / hs300_close.loc[start_dt]).loc[window]
+        hs300_nav = hs300_nav / hs300_nav.loc[start_dt]
     hs300_returns = hs300_nav.pct_change(fill_method=None).fillna(0.0)
 
     daily = pd.DataFrame({"strategy_nav": strategy_nav, "hs300_nav": hs300_nav})
@@ -696,15 +689,17 @@ def compute_dividend_chinext_state() -> dict:
     )
 
     holding_stats = read_csv(DIVIDEND_CHINEXT_DIR / "pair_best_strategy_holding_distribution.csv")
+    names = {**PAIR_NAMES, **STRATEGY_PAIR_NAMES}
+    names_en = {**PAIR_NAMES_EN, **STRATEGY_PAIR_NAMES_EN}
 
-    _attach_symbol_names(drift_holdings, PAIR_NAMES, PAIR_NAMES_EN)
-    _attach_symbol_names(projected_holdings, PAIR_NAMES, PAIR_NAMES_EN)
-    _attach_symbol_names(comparison["entries"], PAIR_NAMES, PAIR_NAMES_EN)
-    _attach_symbol_names(comparison["exits"], PAIR_NAMES, PAIR_NAMES_EN)
+    _attach_symbol_names(drift_holdings, names, names_en)
+    _attach_symbol_names(projected_holdings, names, names_en)
+    _attach_symbol_names(comparison["entries"], names, names_en)
+    _attach_symbol_names(comparison["exits"], names, names_en)
 
     return {
         "id": "dividend",
-        "featured_variant": DIVIDEND_CHINEXT_STRATEGY,
+        "featured_variant": STRATEGY_NAME,
         "execution_note": summary.get("execution", ""),
         "latest_rebalance": latest_rebalance.date().isoformat(),
         "holdings_as_of": latest_date.date().isoformat(),
@@ -735,12 +730,12 @@ def compute_dividend_chinext_state() -> dict:
         "cost_bps": 30.0,
         "backtest_start": nav_start,
         "backtest_end": latest_date.date().isoformat(),
-        "universe": summary["pair_universe"],
+        "universe": summary.get("pair_universe", STRATEGY_PAIR_NAMES),
         "holding_stats": [
             {
                 "symbol": row["symbol"],
                 "name": row["name"],
-                "name_en": PAIR_NAMES_EN.get(row["symbol"], row["name"]),
+                "name_en": names_en.get(row["symbol"], row["name"]),
                 "pct_months": float(row["pct_months"]),
             }
             for row in holding_stats
