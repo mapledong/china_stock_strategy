@@ -300,7 +300,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -1551,47 +1551,26 @@ function renderCbPanel(s) {
     )}
     <div class="card" style="margin-bottom:20px">
       <div class="card-header">
-        <h3 class="card-title">${lang === "zh" ? "当前估值" : "Valuation now"}</h3>
-        <span class="card-subtitle">${fmtDate(snap.date)} · ${lang === "zh" ? "价格样本" : "price names"} ${snap.n_price ?? "—"} · ${lang === "zh" ? "溢价样本" : "premium names"} ${snap.n_premium ?? "—"} · ${lang === "zh" ? "分位截至" : "percentile as of"} ${fmtDate(snap.signal_date)}</span>
+        <h3 class="card-title">${t("common.performance")}</h3>
+        <span class="card-subtitle">${lang === "zh" ? "前 10% 等权，贵时八成仓" : "Cheapest 10%, 80% weight when rich"}</span>
       </div>
-      <div class="metrics-grid">
-        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.index_close, 1)}</div><div class="metric-label">${lang === "zh" ? "中证转债" : "CSI convertible"}</div></div>
-        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.median_price, 1)}</div><div class="metric-label">${lang === "zh" ? "价格中位数" : "Median price"} · ${fmtPctOrDash(snap.price_percentile, 0)}</div></div>
-        <div class="metric"><div class="metric-value">${fmtPctOrDash(snap.median_premium, 1)}</div><div class="metric-label">${lang === "zh" ? "溢价中位数" : "Median premium"} · ${fmtPctOrDash(snap.premium_percentile, 0)}</div></div>
-        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.median_double_low, 1)}</div><div class="metric-label">${lang === "zh" ? "双低中位数" : "Median double-low"} · ${fmtPctOrDash(snap.double_low_percentile, 0)}</div></div>
-      </div>
-      <p class="note-text">${lang === "zh"
-        ? `分位相对过去 36 个月末，越高越贵。当前总仓位 ${fmtPctOrDash(s.position, 0)}。上一笔调仓 ${s.last_trade || "—"}。`
-        : `Percentiles use the prior 36 month-ends; higher means richer. Current gross exposure ${fmtPctOrDash(s.position, 0)}. Last sizing change ${s.last_trade || "—"}.`}</p>
+      ${renderMetrics(s.metrics, s.benchmark_metrics)}
+      <p class="card-subtitle">IR ${fmtNumOrDash(s.metrics?.ir, 2)} · ${lang === "zh" ? "分年超额胜率" : "Positive-excess years"} ${fmtPctOrDash(s.metrics?.year_hit_rate, 0)} · ${t("common.cost")}: ${s.cost_bps} ${t("common.bps")}</p>
+      <p class="note-text">${s.note_zh && lang === "zh" ? s.note_zh : s.note_en || ""}</p>
     </div>
     <div class="card" style="margin-bottom:20px">
-      <div class="card-header"><h3 class="card-title">${lang === "zh" ? "当前持仓" : "Current book"}</h3></div>
-      ${renderCbHoldingsTable(s.holdings || [])}
-    </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">${t("common.performance")}</h3>
-          <span class="card-subtitle">${lang === "zh" ? "前 10% 等权，贵时八成仓" : "Cheapest 10%, 80% weight when rich"}</span>
-        </div>
-        ${renderMetrics(s.metrics, s.benchmark_metrics)}
-        <p class="card-subtitle">IR ${fmtNumOrDash(s.metrics?.ir, 2)} · ${lang === "zh" ? "分年超额胜率" : "Positive-excess years"} ${fmtPctOrDash(s.metrics?.year_hit_rate, 0)} · ${t("common.cost")}: ${s.cost_bps} ${t("common.bps")}</p>
-        <p class="note-text">${s.note_zh && lang === "zh" ? s.note_zh : s.note_en || ""}</p>
-      </div>
-      <div class="card">
-        <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
-        ${renderGuide("cb")}
-      </div>
+      <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
+      ${renderGuide("cb")}
     </div>
     <div class="card" style="margin-bottom:20px">
       <div class="card-header">
-        <h3 class="card-title">${lang === "zh" ? "策略净值 vs 中证转债" : "Strategy NAV vs CSI convertible"}</h3>
+        <h3 class="card-title">${lang === "zh" ? "净值曲线" : "NAV"}</h3>
         <span class="card-subtitle">${navPeriodLabel(s)}</span>
       </div>
       <div class="chart-wrap"><canvas id="chart-cb"></canvas></div>
     </div>
-    <div class="card">
-      <div class="card-header"><h3 class="card-title">${t("cb.yearly")}</h3></div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h3 class="card-title">${lang === "zh" ? "相对收益" : "Relative returns"}</h3></div>
       ${tableWrap(`<table>
         <thead><tr>
           <th>${lang === "zh" ? "年份" : "Year"}</th>
@@ -1608,6 +1587,25 @@ function renderCbPanel(s) {
           </tr>`).join("")}
         </tbody>
       </table>`)}
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <h3 class="card-title">${lang === "zh" ? "当前估值" : "Valuation now"}</h3>
+        <span class="card-subtitle">${fmtDate(snap.date)} · ${lang === "zh" ? "价格样本" : "price names"} ${snap.n_price ?? "—"} · ${lang === "zh" ? "溢价样本" : "premium names"} ${snap.n_premium ?? "—"} · ${lang === "zh" ? "分位截至" : "percentile as of"} ${fmtDate(snap.signal_date)}</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.index_close, 1)}</div><div class="metric-label">${lang === "zh" ? "中证转债" : "CSI convertible"}</div></div>
+        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.median_price, 1)}</div><div class="metric-label">${lang === "zh" ? "价格中位数" : "Median price"} · ${fmtPctOrDash(snap.price_percentile, 0)}</div></div>
+        <div class="metric"><div class="metric-value">${fmtPctOrDash(snap.median_premium, 1)}</div><div class="metric-label">${lang === "zh" ? "溢价中位数" : "Median premium"} · ${fmtPctOrDash(snap.premium_percentile, 0)}</div></div>
+        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.median_double_low, 1)}</div><div class="metric-label">${lang === "zh" ? "双低中位数" : "Median double-low"} · ${fmtPctOrDash(snap.double_low_percentile, 0)}</div></div>
+      </div>
+      <p class="note-text">${lang === "zh"
+        ? `分位相对过去 36 个月末，越高越贵。当前总仓位 ${fmtPctOrDash(s.position, 0)}。上一笔调仓 ${s.last_trade || "—"}。`
+        : `Percentiles use the prior 36 month-ends; higher means richer. Current gross exposure ${fmtPctOrDash(s.position, 0)}. Last sizing change ${s.last_trade || "—"}.`}</p>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h3 class="card-title">${lang === "zh" ? "当前持仓" : "Current book"}</h3></div>
+      ${renderCbHoldingsTable(s.holdings || [])}
     </div>`;
 }
 
