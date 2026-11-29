@@ -82,7 +82,9 @@ const I18N = {
     "dividend.marginSample": "分位样本",
     "equity.actionTitle": "日频槽位：14×7%，持有 12 个月；ESOP>MA200，激励>MA60，满员 MA200 下方换仓",
     "equity.actionDesc": "HS300+CSI500 可交易回测（2017-09 起展示）：日频 7%×14；CAGR ~19.6%，Sharpe ~0.90，最大回撤 ~-29%。",
-    "equity.researchTitle": "研究依据",
+    "equity.researchTitle": "研究依据和结论",
+    "equity.holdingsTitle": "当前持仓",
+    "equity.navTitle": "净值曲线",
     "equity.guide1.title": "事件样本怎么筛",
     "equity.guide1.desc": "Tushare/巨潮扫描公告；股权激励保留草案/预案/首次授予；员工持股仅「YYYY年/第N期员工持股计划（草案）」；剔除过户、持有人会议、法律意见等程序性公告。",
     "equity.guide2.title": "事件研究：持有期偏 9–12 个月",
@@ -222,7 +224,9 @@ const I18N = {
     "dividend.marginSample": "Percentile sample",
     "equity.actionTitle": "Daily slots: 14×7%, hold 12M; ESOP>MA200, incentive>MA60, MA200-below swap when full",
     "equity.actionDesc": "Tradable HS300+CSI500 backtest (display from 2017-09): daily 7%×14; ~19.6% CAGR, Sharpe ~0.90, max DD ~-29%.",
-    "equity.researchTitle": "Research basis",
+    "equity.researchTitle": "Research & conclusions",
+    "equity.holdingsTitle": "Current holdings",
+    "equity.navTitle": "NAV curve",
     "equity.guide1.title": "How events are filtered",
     "equity.guide1.desc": "Scan Tushare/cninfo announcements; keep equity-incentive drafts/plans/first grants; ESOP only 「YYYY/phase N employee stock plan (draft)」; drop procedural filings.",
     "equity.guide2.title": "Event study favors 9–12M holds",
@@ -300,7 +304,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 32;
+const APP_VERSION = 31;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -1371,6 +1375,21 @@ function renderEquityPanel(s) {
           .join("")
       : "";
 
+  const holdingsTable = tableWrap(`<table>
+      <thead><tr><th>${t("common.asset")}</th><th>${t("common.weight")}</th></tr></thead>
+      <tbody>
+        ${s.holdings
+          .map(
+            (h) => `
+          <tr>
+            <td><span class="symbol-badge">${h.symbol}</span>${lang === "zh" ? h.name : h.name_en || STOCK_NAMES_EN[h.symbol] || h.name}</td>
+            <td>${pct(h.weight, 0)}</td>
+          </tr>`
+          )
+          .join("")}
+      </tbody>
+    </table>`);
+
   const el = document.getElementById("panel-equity");
   el.innerHTML = `
     ${renderActionCard(
@@ -1383,50 +1402,48 @@ function renderEquityPanel(s) {
       `<span>${t("common.nextRebalance")}: <strong>${t("equity.nextRebalance")}</strong></span>`
     )}
     ${s.slot_meta ? `<p class="note-text">${slotMetaLabel(s)}</p>` : ""}
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header"><h3 class="card-title">${t("common.performance")}</h3></div>
-        ${renderMetrics(s.metrics, s.benchmark_metrics)}
-        <p class="card-subtitle">${t("equity.coreEvents")}: ${s.core_events} · ${t("equity.symbols")}: ${s.core_symbols}</p>
-      </div>
-      <div class="card">
-        <div class="card-header"><h3 class="card-title">${t("equity.eventStudy")}</h3></div>
-        <p class="card-subtitle">${metaLabel}</p>
-        <div class="horizon-grid">${horizons}</div>
-      </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h3 class="card-title">${t("common.performance")}</h3></div>
+      ${renderMetrics(s.metrics, s.benchmark_metrics)}
+      <p class="card-subtitle">${t("equity.coreEvents")}: ${s.core_events} · ${t("equity.symbols")}: ${s.core_symbols}</p>
     </div>
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
-        ${renderSlotRules(s)}
-      </div>
-      <div class="card">
-        <div class="card-header"><h3 class="card-title">${t("common.holdings")}</h3></div>
-        ${tableWrap(`<table>
-            <thead><tr><th>${t("common.asset")}</th><th>${t("common.weight")}</th></tr></thead>
-            <tbody>
-              ${s.holdings
-                .map(
-                  (h) => `
-                <tr>
-                  <td><span class="symbol-badge">${h.symbol}</span>${lang === "zh" ? h.name : h.name_en || STOCK_NAMES_EN[h.symbol] || h.name}</td>
-                  <td>${pct(h.weight, 0)}</td>
-                </tr>`
-                )
-                .join("")}
-            </tbody>
-          </table>`)}
-      </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
+      ${renderSlotRules(s)}
     </div>
     ${renderEquityMonthEndSection(s.projected_month_end)}
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header">
+        <h3 class="card-title">${t("equity.navTitle")}</h3>
+        <span class="card-subtitle">${navPeriodLabel(s)}</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-equity"></canvas></div>
+    </div>
+
     <div class="card" style="margin-top:16px">
       <div class="card-header"><h3 class="card-title">${t("equity.researchTitle")}</h3></div>
       ${renderGuide("equity")}
+      <div style="margin-top:16px">
+        <p class="card-subtitle">${t("equity.eventStudy")} · ${metaLabel}</p>
+        <div class="horizon-grid">${horizons}</div>
+      </div>
     </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-header">
+        <h3 class="card-title">${t("equity.holdingsTitle")}</h3>
+        <span class="card-subtitle">${t("common.holdingsAsOf")} ${fmtDate(s.holdings_as_of)}</span>
+      </div>
+      ${holdingsTable}
+    </div>
+
     ${
       watchlistRows
         ? `
-    <div class="card" style="margin-top:20px">
+    <div class="card" style="margin-top:16px">
       <div class="card-header">
         <h3 class="card-title">${t("equity.watchlist")}</h3>
         <span class="card-subtitle">${s.watchlist_month}</span>
@@ -1437,14 +1454,7 @@ function renderEquityPanel(s) {
         </table>`)}
     </div>`
         : ""
-    }
-    <div class="card" style="margin-top:20px">
-      <div class="card-header">
-        <h3 class="card-title">NAV</h3>
-        <span class="card-subtitle">${navPeriodLabel(s)}</span>
-      </div>
-      <div class="chart-wrap"><canvas id="chart-equity"></canvas></div>
-    </div>`;
+    }`;
 }
 
 const CB_VARIANT_LABELS = {
