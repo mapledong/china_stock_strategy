@@ -7,6 +7,8 @@
   <key>ProgramArguments</key>
   <array>
     <string>/Users/maple/Projects/quant-traffic-light/web/scripts/daily_update.sh</string>
+    <!-- Publish web/ to origin after refresh so GitHub Pages stays current -->
+    <string>--publish</string>
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/maple/Projects/quant-traffic-light</string>

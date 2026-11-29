@@ -11,9 +11,9 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>China Stock Strategies · 中国股票策略</title>
-  <link rel="stylesheet" href="css/styles.css?v=25">
+  <link rel="stylesheet" href="css/styles.css?v=27">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <script src="js/app.js?v=25" defer></script>
+  <script src="js/app.js?v=27" defer></script>
 </head>
 <body>
   <nav class="nav">
@@ -34,7 +34,7 @@
       <div class="hero-eyebrow" data-i18n="hero.eyebrow">Quantitative Research</div>
       <h1 data-i18n="hero.title">中国股票策略仪表盘</h1>
       <p class="hero-sub" data-i18n="hero.subtitle">
-        复合策略 + 四套单策略：当前 Top20 持仓、月底调仓提示与历史净值。
+        复合策略、可转债与四套股票单策略：当前持仓、调仓提示与历史净值。
       </p>
     </div>
   </header>
@@ -56,6 +56,9 @@
       <button class="segment-btn" data-strategy="equity" role="tab" aria-selected="false">
         <span data-i18n="strategies.equity.short">股权激励</span>
       </button>
+      <button class="segment-btn" data-strategy="cb" role="tab" aria-selected="false">
+        <span data-i18n="strategies.cb.short">可转债</span>
+      </button>
     </div>
   </div>
 
@@ -67,6 +70,7 @@
       <section id="panel-ah" class="strategy-panel" role="tabpanel"></section>
       <section id="panel-dividend" class="strategy-panel" role="tabpanel"></section>
       <section id="panel-equity" class="strategy-panel" role="tabpanel"></section>
+      <section id="panel-cb" class="strategy-panel" role="tabpanel"></section>
     </div>
   </main>
 

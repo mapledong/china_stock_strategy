@@ -5,13 +5,14 @@ const I18N = {
     brand: "中国股票策略",
     "hero.eyebrow": "量化研究",
     "hero.title": "中国股票策略仪表盘",
-    "hero.subtitle": "复合策略 + 四套单策略：当前 Top20 持仓、月底调仓提示与历史净值。",
+    "hero.subtitle": "复合策略、可转债与四套股票单策略：当前持仓、调仓提示与历史净值。",
     loading: "正在加载策略数据…",
     "strategies.composite.short": "复合策略",
     "strategies.etf.short": "ETF 轮动",
     "strategies.ah.short": "AH 折价",
     "strategies.dividend.short": "红利创业板",
     "strategies.equity.short": "股权激励",
+    "strategies.cb.short": "可转债",
     "footer.disclaimer": "仅供研究参考，不构成投资建议。历史回测不代表未来表现。",
     "common.rebalance": "最近调仓",
     "common.nextRebalance": "下次调仓",
@@ -75,6 +76,21 @@ const I18N = {
     "equity.guide1.desc": "anns_d 遍历 5,288 只股票；股权激励保留草案/预案/首次授予；员工持股严格匹配「YYYY年/第N期员工持股计划（草案）」，剔除过户/持有人会议/法律意见等程序性公告。",
     "equity.guide2.title": "最优持有 9–12 个月",
     "equity.guide2.desc": "strict core 约 3,400 事件、770 只有价样本：12M 平均超额 ~+11.9%（t≈8.7）；9M ~+9.7%（t≈8.5）。中位数超额仍为负，需分散持仓。",
+    "cb.actionTitle": "用全市场双低中位数决定是否持有可转债 ETF",
+    "cb.actionDesc": "月末比较转债价格中位数、溢价中位数和双低中位数与过去最多 36 个月。双低便宜程度达到 60% 以上则满仓 511380，否则持有现金。",
+    "cb.guide1.title": "每个交易日汇总全市场",
+    "cb.guide1.desc": "价格中位数用当天有成交的转债。溢价和双低只用已经拿到转股价调整记录的转债，避免用过期的初始转股价把溢价算高。",
+    "cb.guide2.title": "月末才调 ETF 仓位",
+    "cb.guide2.desc": "双低中位数比自己过去最多 36 个月更便宜（便宜程度 ≥ 60%）就在收盘买入 511380，否则换成现金。新仓位从下一交易日开始算收益，换仓成本 5bp。",
+    "cb.guide3.title": "这是基金温度计，不是逐只选债",
+    "cb.guide3.desc": "便宜月份之后一个季度，ETF 平均收益更高。但空仓规则经常错过上涨，超额年化很小，主要差别是回撤更浅。",
+    "cb.benchmark": "可投等权",
+    "cb.etf": "转债ETF",
+    "cb.variants": "同一套规则下的对照组合",
+    "cb.yearly": "择时相对一直持有 511380 的分年收益",
+    "cb.limitTitle": "正股涨停、转债没跟上",
+    "cb.pass": "达到预设门槛",
+    "cb.fail": "未达预设门槛",
     "equity.guide3.title": "日频槽位 vs 事件研究",
     "equity.guide3.desc": "日频 7%×14：公告后首个可交易日收盘买入；ESOP 需 close>MA200；满员时卖出 MA200 下方存量腾位。2017-09 起 CAGR ~20.1%、Sharpe ~0.98。",
     "equity.eventStudy": "全 A 股事件研究（vs 沪深300）",
@@ -118,13 +134,14 @@ const I18N = {
     brand: "China Stock Strategies",
     "hero.eyebrow": "Quantitative Research",
     "hero.title": "China Stock Strategy Dashboard",
-    "hero.subtitle": "Composite plus four sleeves — Top 20 holdings, month-end rebalance notes, and NAV history.",
+    "hero.subtitle": "Composite, convertible bonds, and four equity sleeves — holdings, rebalance notes, and NAV history.",
     loading: "Loading strategy data…",
     "strategies.composite.short": "Composite",
     "strategies.etf.short": "ETF Rotation",
     "strategies.ah.short": "AH Discount",
     "strategies.dividend.short": "Div / ChiNext",
     "strategies.equity.short": "Equity Incentive",
+    "strategies.cb.short": "Convertibles",
     "footer.disclaimer": "For research only. Not investment advice. Past performance does not guarantee future results.",
     "common.rebalance": "Last rebalance",
     "common.nextRebalance": "Next rebalance",
@@ -188,6 +205,21 @@ const I18N = {
     "equity.guide1.desc": "anns_d across 5,288 listings; equity incentive keeps draft/plan/first grant; ESOP requires 「YYYY/phase N employee stock plan (draft)」 only.",
     "equity.guide2.title": "Optimal hold: 9–12 months",
     "equity.guide2.desc": "~3,400 strict-core events, 770 priced symbols: 12M mean excess ~+11.9% (t≈8.7); 9M ~+9.7% (t≈8.5). Median excess stays negative — diversify.",
+    "cb.actionTitle": "Own the convertible ETF when the market double-low median is cheap",
+    "cb.actionDesc": "At month-end, rank median price, premium, and double-low against the prior 36 months. Hold 511380 when double-low cheapness is at least 60%; otherwise hold cash.",
+    "cb.guide1.title": "Summarize the market each session",
+    "cb.guide1.desc": "The price median uses every bond that traded. Premium and double-low use only bonds with a retrieved conversion-price history, so a stale initial price does not inflate the premium.",
+    "cb.guide2.title": "Change the ETF weight at month-end",
+    "cb.guide2.desc": "Buy 511380 at the close when double-low cheapness is at least 60% versus the prior 36 months; otherwise hold cash. The new weight earns the next session. A switch costs 5 bps.",
+    "cb.guide3.title": "A fund thermometer, not a bond-picking book",
+    "cb.guide3.desc": "The following quarter of the ETF is stronger after cheap months. Sitting in cash also misses rallies, so excess CAGR stays small. The visible difference is a shallower drawdown.",
+    "cb.benchmark": "Investable EW",
+    "cb.etf": "CB ETF",
+    "cb.variants": "Pre-specified variants under the same cost model",
+    "cb.yearly": "Timing versus buy-and-hold 511380, by year",
+    "cb.limitTitle": "Stock limit-up, bond did not follow",
+    "cb.pass": "Clears the pre-set bar",
+    "cb.fail": "Misses the pre-set bar",
     "equity.guide3.title": "Daily slots vs event study",
     "equity.guide3.desc": "Daily 7%×14: buy at close on first tradable day after announcement; ESOP requires close>MA200; when full, sell MA200-below holdings. ~20.1% CAGR, Sharpe ~0.98 from 2017-09.",
     "equity.eventStudy": "All-A event study (vs CSI 300)",
@@ -245,7 +277,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 25;
+const APP_VERSION = 27;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -288,6 +320,7 @@ const CHART_CONFIG = {
   ah: { canvasId: "chart-ah", strategyField: "AH_low_premium_top15_tushare", benchField: "CSI300_ETF_proxy" },
   dividend: { canvasId: "chart-dividend", strategyField: "strategy_nav", benchField: "hs300_nav" },
   equity: { canvasId: "chart-equity", strategyField: "strategy_nav", benchField: "hs300_nav" },
+  cb: { canvasId: "chart-cb", strategyField: "strategy_nav", benchField: "benchmark_nav" },
 };
 
 function t(key) {
@@ -689,6 +722,8 @@ function renderChart(canvasId, nav, strategyKey, navField, benchField) {
   const labels = plotNav.map((d) => d.date);
   const stratData = plotNav.map((d) => d[navField]);
   const benchData = plotNav.map((d) => d[benchField]);
+  const hasEtf = plotNav.some((d) => d.etf_nav != null);
+  const etfData = hasEtf ? plotNav.map((d) => (d.etf_nav == null ? null : d.etf_nav)) : null;
 
   const ctx = document.getElementById(canvasId);
   if (!ctx) return;
@@ -708,7 +743,14 @@ function renderChart(canvasId, nav, strategyKey, navField, benchField) {
   const tooltipBorder = cssVar("--tooltip-border") || "rgba(0,0,0,0.08)";
   const tickSize = mobile ? 10 : 11;
   const stratLabel = t("common.strategyNav");
-  const benchLabel = t("common.benchmark");
+  const benchMeta = data?.strategies?.[strategyKey]?.benchmark_metrics;
+  const benchLabel =
+    strategyKey === "cb"
+      ? lang === "zh"
+        ? benchMeta?.name || t("cb.benchmark")
+        : benchMeta?.name_en || t("cb.benchmark")
+      : t("common.benchmark");
+  const etfLabel = t("cb.etf");
 
   charts[canvasId] = new Chart(ctx, {
     type: "line",
@@ -735,7 +777,23 @@ function renderChart(canvasId, nav, strategyKey, navField, benchField) {
           pointHitRadius: mobile ? 12 : 8,
           tension: 0.2,
           borderDash: [4, 4],
+          spanGaps: true,
         },
+        ...(etfData
+          ? [
+              {
+                label: etfLabel,
+                data: etfData,
+                borderColor: "#34c759",
+                borderWidth: mobile ? 2 : 1.5,
+                pointRadius: 0,
+                pointHitRadius: mobile ? 12 : 8,
+                tension: 0.2,
+                borderDash: [2, 3],
+                spanGaps: true,
+              },
+            ]
+          : []),
       ],
     },
     options: {
@@ -789,6 +847,7 @@ function renderChart(canvasId, nav, strategyKey, navField, benchField) {
     `<div class="chart-legend" aria-hidden="true">
       <span class="legend-item"><span class="legend-dot" style="background:${accent}"></span>${stratLabel}</span>
       <span class="legend-item"><span class="legend-dot" style="background:${benchColor}"></span>${benchLabel}</span>
+      ${etfData ? `<span class="legend-item"><span class="legend-dot" style="background:#34c759"></span>${etfLabel}</span>` : ""}
     </div>`
   );
 }
@@ -1220,6 +1279,187 @@ function renderEquityPanel(s) {
     </div>`;
 }
 
+const CB_VARIANT_LABELS = {
+  zh: {
+    investable_ew: "可投等权",
+    double_low: "双低 Top20",
+    double_low_buffer: "双低缓冲",
+    double_low_mom: "双低去弱动量",
+    low_price: "低价",
+    low_premium: "低溢价",
+    amend: "下修博弈",
+    equity_like_mom: "偏股动量",
+    discount: "转股折价",
+    double_low_cost20: "双低 20bp",
+  },
+  en: {
+    investable_ew: "Investable EW",
+    double_low: "Double-low top 20",
+    double_low_buffer: "Double-low buffer",
+    double_low_mom: "Double-low ex weak momentum",
+    low_price: "Low price",
+    low_premium: "Low premium",
+    amend: "Reset-clause",
+    equity_like_mom: "Equity-like momentum",
+    discount: "Conversion discount",
+    double_low_cost20: "Double-low 20 bps",
+  },
+};
+
+function cbVariantName(name) {
+  return (CB_VARIANT_LABELS[lang] || CB_VARIANT_LABELS.zh)[name] || name;
+}
+
+function fmtPctOrDash(value, digits = 1) {
+  return value == null || Number.isNaN(Number(value)) ? "—" : pct(Number(value), digits);
+}
+
+function fmtNumOrDash(value, digits = 2) {
+  return value == null || Number.isNaN(Number(value)) ? "—" : Number(value).toFixed(digits);
+}
+
+function renderCbVerdict(s) {
+  const items = [
+    { label: lang === "zh" ? "双低绝对收益" : "Double-low absolute", ok: s.verdict?.absolute },
+    { label: lang === "zh" ? "双低超额" : "Double-low excess", ok: s.verdict?.excess },
+    { label: lang === "zh" ? "涨停滞后绝对" : "Limit-up absolute", ok: s.limit_up_verdict?.absolute },
+    { label: lang === "zh" ? "涨停滞后超额" : "Limit-up excess", ok: s.limit_up_verdict?.excess },
+  ];
+  return `<div class="projection-changes" style="margin-bottom:16px">
+    ${items
+      .map(
+        (item) =>
+          `<span class="change-tag ${item.ok ? "entry" : "exit"}">${item.label}: ${item.ok ? t("cb.pass") : t("cb.fail")}</span>`
+      )
+      .join("")}
+  </div>
+  <p class="note-text">${s.data_detail || ""}</p>`;
+}
+
+function renderCbHoldingsTable(rows) {
+  if (!rows?.length) return `<p class="note-text">—</p>`;
+  return tableWrap(`<table>
+    <thead><tr>
+      <th>${t("common.asset")}</th>
+      <th>${lang === "zh" ? "正股" : "Stock"}</th>
+      <th>${t("common.weight")}</th>
+      <th>${lang === "zh" ? "价格" : "Price"}</th>
+      <th>${lang === "zh" ? "溢价" : "Premium"}</th>
+      <th>${lang === "zh" ? "双低" : "Double-low"}</th>
+      <th>${lang === "zh" ? "余额(亿)" : "Remain (¥100m)"}</th>
+    </tr></thead>
+    <tbody>
+      ${rows
+        .map(
+          (h) => `<tr>
+            <td><span class="symbol-badge">${h.symbol}</span>${lang === "zh" ? h.name : h.name_en || h.name}</td>
+            <td>${h.stk_name || "—"}</td>
+            <td>${pct(h.weight, 1)}</td>
+            <td>${fmtNumOrDash(h.close, 2)}</td>
+            <td>${fmtPctOrDash(h.premium, 1)}</td>
+            <td>${fmtNumOrDash(h.double_low, 1)}</td>
+            <td>${fmtNumOrDash(h.remain_yi, 2)}</td>
+          </tr>`
+        )
+        .join("")}
+    </tbody>
+  </table>`);
+}
+
+function renderCbPanel(s) {
+  const el = document.getElementById("panel-cb");
+  const snap = s.snapshot || {};
+  const factorName = {
+    median_price: lang === "zh" ? "价格中位数" : "Median price",
+    median_premium: lang === "zh" ? "溢价中位数" : "Median premium",
+    median_double_low: lang === "zh" ? "双低中位数" : "Median double-low",
+  };
+  const quintileRows = (s.quintiles || [])
+    .map(
+      (row) => `<tr>
+        <td>${factorName[row.factor] || row.factor}</td>
+        <td>Q${row.quintile}</td>
+        <td>${row.n}</td>
+        <td>${fmtPctOrDash(row.mean_63d, 2)}</td>
+      </tr>`
+    )
+    .join("");
+  el.innerHTML = `
+    ${renderActionCard("cb", s.holdings || [], s.latest_rebalance, "cb.actionTitle", "cb.actionDesc", s.holdings_as_of)}
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <h3 class="card-title">${lang === "zh" ? "当前估值" : "Valuation now"}</h3>
+        <span class="card-subtitle">${fmtDate(snap.date)} · ${lang === "zh" ? "价格样本" : "price names"} ${snap.n_price ?? "—"} · ${lang === "zh" ? "溢价样本" : "premium names"} ${snap.n_premium ?? "—"}</span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.median_price, 1)}</div><div class="metric-label">${lang === "zh" ? "价格中位数" : "Median price"}</div></div>
+        <div class="metric"><div class="metric-value">${fmtNumOrDash(snap.mean_price, 1)}</div><div class="metric-label">${lang === "zh" ? "价格平均数" : "Mean price"}</div></div>
+        <div class="metric"><div class="metric-value">${fmtPctOrDash(snap.median_premium, 1)}</div><div class="metric-label">${lang === "zh" ? "溢价中位数" : "Median premium"}</div></div>
+        <div class="metric"><div class="metric-value">${fmtPctOrDash(snap.mean_premium, 1)}</div><div class="metric-label">${lang === "zh" ? "溢价平均数" : "Mean premium"}</div></div>
+      </div>
+      <p class="note-text">${lang === "zh"
+        ? `双低中位数 ${fmtNumOrDash(snap.median_double_low, 1)}，处于自身历史的 ${fmtPctOrDash(snap.double_low_percentile, 0)} 分位（越高越贵）。便宜程度 ${fmtPctOrDash(snap.cheapness, 0)}。二元规则仓位 ${fmtPctOrDash(s.position_binary, 0)}，半仓底仓规则 ${fmtPctOrDash(s.position_addon, 0)}。`
+        : `Median double-low ${fmtNumOrDash(snap.median_double_low, 1)} is at the ${fmtPctOrDash(snap.double_low_percentile, 0)} percentile of its own history (higher means richer). Cheapness ${fmtPctOrDash(snap.cheapness, 0)}. Binary weight ${fmtPctOrDash(s.position_binary, 0)}, add-on weight ${fmtPctOrDash(s.position_addon, 0)}.`}</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">${t("common.performance")}</h3>
+          <span class="card-subtitle">${lang === "zh" ? "贵了空仓 / 便宜满仓" : "Cash when rich, ETF when cheap"}</span>
+        </div>
+        ${renderMetrics(s.metrics, s.benchmark_metrics)}
+        <p class="card-subtitle">IR ${fmtNumOrDash(s.metrics?.ir, 2)} · ${lang === "zh" ? "分年超额胜率" : "Positive-excess years"} ${fmtPctOrDash(s.metrics?.year_hit_rate, 0)} · ${t("common.cost")}: ${s.cost_bps} ${t("common.bps")}</p>
+        <p class="note-text">${s.note_zh && lang === "zh" ? s.note_zh : s.note_en || ""}</p>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
+        ${renderGuide("cb")}
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <h3 class="card-title">${lang === "zh" ? "择时净值 vs 一直持有" : "Timing NAV vs buy and hold"}</h3>
+        <span class="card-subtitle">${navPeriodLabel(s)}</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-cb"></canvas></div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header">
+        <h3 class="card-title">${lang === "zh" ? "便宜档之后 63 个交易日的 ETF 收益" : "ETF return over the next 63 sessions"}</h3>
+        <span class="card-subtitle">${lang === "zh" ? "Q1 最便宜，Q5 最贵。分档只用当时已有的历史。" : "Q1 is cheapest, Q5 is richest. Buckets use only history available at the time."}</span>
+      </div>
+      ${tableWrap(`<table>
+        <thead><tr>
+          <th>${lang === "zh" ? "指标" : "Measure"}</th>
+          <th>${lang === "zh" ? "分档" : "Bucket"}</th>
+          <th>N</th>
+          <th>${lang === "zh" ? "平均收益" : "Mean return"}</th>
+        </tr></thead>
+        <tbody>${quintileRows}</tbody>
+      </table>`)}
+    </div>
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">${t("cb.yearly")}</h3></div>
+      ${tableWrap(`<table>
+        <thead><tr>
+          <th>${lang === "zh" ? "年份" : "Year"}</th>
+          <th>${lang === "zh" ? "择时" : "Timing"}</th>
+          <th>${lang === "zh" ? "一直持有" : "Buy and hold"}</th>
+          <th>${lang === "zh" ? "超额" : "Excess"}</th>
+        </tr></thead>
+        <tbody>
+          ${(s.yearly || []).map((row) => `<tr>
+            <td>${row.year}</td>
+            <td>${fmtPctOrDash(row.strategy, 1)}</td>
+            <td>${fmtPctOrDash(row.benchmark, 1)}</td>
+            <td>${fmtPctOrDash(row.excess, 1)}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>`)}
+    </div>`;
+}
+
+
 function renderAll() {
   if (!data) return;
   destroyAllCharts();
@@ -1228,6 +1468,7 @@ function renderAll() {
   renderPanelSafe("ah", renderAhPanel);
   renderPanelSafe("dividend", renderDividendPanel);
   renderPanelSafe("equity", renderEquityPanel);
+  renderPanelSafe("cb", renderCbPanel);
   document.getElementById("data-timestamp").textContent = `${t("common.updated")}: ${data.generated_at}`;
   initChartFor(activeStrategy);
 }

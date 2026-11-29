@@ -21,8 +21,11 @@ RESEARCH_STEPS: tuple[tuple[str, Path], ...] = (
     ("ETF momentum (Tushare)", SRC / "qtlight" / "etf_momentum_tushare_backtest.py"),
     ("AH discount (Tushare)", SRC / "qtlight" / "ah_tushare_backtest.py"),
     ("Dividend / ChiNext rotation", SRC / "qtlight" / "dividend_chinext_momentum_research.py"),
+    # cninfo incremental — must run before the daily slot backtest (anns_d unavailable on proxy)
+    ("Equity incentive / ESOP announcements", SRC / "qtlight" / "equity_incentive_events_incremental_refresh.py"),
     ("Equity incentive daily slots", SRC / "qtlight" / "equity_incentive_daily_slot_backtest.py"),
     ("Low-turnover composite", SRC / "qtlight" / "china_layered_composite_low_turnover.py"),
+    ("Convertible fund valuation", SRC / "qtlight" / "cb_fund_valuation_research.py"),
 )
 
 EVENT_STUDY_STEP = ("Tushare equity incentive event study", SRC / "qtlight" / "equity_incentive_tushare_event_study.py")

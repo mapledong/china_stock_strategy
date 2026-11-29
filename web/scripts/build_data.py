@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).resolve().parents[1] / "data" / "strategies.json"
 NAV_DIR = Path(__file__).resolve().parents[1] / "data" / "nav"
-DATA_VERSION = 25
+DATA_VERSION = 27
 SRC = ROOT / "src"
 WEB_DIR = Path(__file__).resolve().parents[1]
 INDEX_HTML = WEB_DIR / "index.html"
@@ -1282,6 +1282,83 @@ def build_equity() -> dict:
     }
 
 
+def build_cb() -> dict:
+    import pandas as pd
+
+    summary_path = RESULTS / "cb_fund_valuation" / "summary.json"
+    nav_path = RESULTS / "cb_fund_valuation" / "nav.csv"
+    if not summary_path.exists() or not nav_path.exists():
+        raise FileNotFoundError(
+            "Convertible-fund valuation tracker is missing. "
+            "Run src/qtlight/cb_fund_valuation_research.py first."
+        )
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    latest = summary["latest"]
+    binary = summary["binary"]
+    nav = pd.read_csv(nav_path, parse_dates=["date"]).sort_values("date")
+    rows = []
+    for record in nav.itertuples(index=False):
+        rows.append(
+            {
+                "date": record.date.date().isoformat(),
+                "strategy_nav": None if pd.isna(record.binary) else float(record.binary),
+                "benchmark_nav": None if pd.isna(record.buy_hold) else float(record.buy_hold),
+            }
+        )
+    weight = float(summary["position"]["binary"])
+    if weight >= 1:
+        holdings = [{"symbol": "511380", "name": "可转债ETF", "name_en": "CB ETF", "weight": 1.0}]
+    else:
+        holdings = [{"symbol": "CASH", "name": "现金", "name_en": "Cash", "weight": 1.0}]
+    bench = binary.get("benchmark") or {}
+    return {
+        "id": "cb",
+        "featured_variant": "median_double_low_timing",
+        "latest_rebalance": latest["signal_date"],
+        "holdings_as_of": latest["date"],
+        "nav_start": binary.get("start"),
+        "backtest_end": binary.get("end"),
+        "cost_bps": 5,
+        "holdings": holdings,
+        "snapshot": latest,
+        "position_binary": summary["position"]["binary"],
+        "position_addon": summary["position"]["addon"],
+        "quintiles": summary["quintiles"],
+        "spread_63d": summary["spread_63d"],
+        "verdict": summary["verdict"],
+        "yearly": summary["binary_yearly"],
+        "metrics": {
+            "cagr": binary.get("cagr"),
+            "sharpe": binary.get("sharpe"),
+            "max_drawdown": binary.get("max_drawdown"),
+            "final_nav": binary.get("final_nav"),
+            "excess_cagr": binary.get("excess_cagr"),
+            "ir": binary.get("ir"),
+            "year_hit_rate": binary.get("year_hit_rate"),
+        },
+        "benchmark_metrics": {
+            "cagr": bench.get("cagr"),
+            "sharpe": bench.get("sharpe"),
+            "max_drawdown": bench.get("max_drawdown"),
+            "name": "一直持有可转债ETF",
+            "name_en": "Buy and hold CB ETF",
+        },
+        "note_zh": (
+            "便宜月份之后 63 个交易日，ETF 平均收益更高：双低最便宜一档约 +6.1%，最贵一档约 -0.6%。"
+            "把信号做成满仓或空仓之后，2021-10 至 2026-11 年化只比一直持有高约 0.6 个百分点，信息比率接近 0。"
+            "规则多数时间在现金里，回撤从约 -22% 收到约 -6%，但 2025 年的上涨基本错过了。"
+            "今天溢价样本只有几十只已核对转股价的债券，价格中位数（约 300 只）更稳。"
+        ),
+        "note_en": (
+            "The next 63 sessions of the ETF are stronger after cheap months: about +6.1% in the cheapest double-low bucket and about -0.6% in the richest. "
+            "A full-in or cash rule from Oct 2021 to Nov 2026 beats buy-and-hold by only about 0.6 percentage point a year, with an information ratio near zero. "
+            "It is usually in cash, so the drawdown shrinks from about -22% to about -6%, and it misses most of the 2025 rally. "
+            "Today's premium uses only the bonds with a checked conversion price; the price median, from about 300 bonds, is the sturdier reading."
+        ),
+        "nav": rows,
+    }
+
+
 def build_composite() -> dict:
     from qtlight.china_composite_dashboard import compute_composite_state
     from qtlight.china_layered_composite_low_turnover import _load_monthly_premium_cache
@@ -1327,6 +1404,7 @@ def main() -> None:
         "ah": build_ah,
         "dividend": compute_dividend_chinext_state,
         "equity": build_equity,
+        "cb": build_cb,
     }
     strategies = {}
     for key, builder in builders.items():

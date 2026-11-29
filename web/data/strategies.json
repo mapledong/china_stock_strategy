@@ -1,12 +1,13 @@
 {
-  "data_version": 25,
-  "generated_at": "2026-11-27 17:07",
+  "data_version": 27,
+  "generated_at": "2026-11-29 11:22",
   "strategy_order": [
     "composite",
     "etf",
     "ah",
     "dividend",
-    "equity"
+    "equity",
+    "cb"
   ],
   "strategies": {
     "composite": {
@@ -752,7 +753,7 @@
         "sharpe": 0.9547259723743597,
         "max_drawdown": -0.16600289365450394,
         "final_nav": 3.388923903177539,
-        "turnover_per_year": 1.9386894986161056
+        "turnover_per_year": 1.9386894986161052
       },
       "benchmark_metrics": {
         "cagr": 0.0021074420202644717,
@@ -1188,84 +1189,84 @@
       "id": "equity",
       "featured_variant": "daily_7x14_ma200_swap_esop_filter",
       "execution_note": "Daily event-driven entries at 7% per slot; displayed weights drift with prices since entry (no intra-hold rebalance).",
-      "latest_rebalance": "2026-11-26",
-      "holdings_as_of": "2026-11-26",
+      "latest_rebalance": "2026-11-27",
+      "holdings_as_of": "2026-11-27",
       "holdings": [
         {
           "symbol": "603129",
           "name": "春风动力",
           "name_en": "春风动力",
-          "weight": 0.08854627618787055,
+          "weight": 0.08791701726750173,
           "entry_weight": 0.07
         },
         {
           "symbol": "300124",
           "name": "汇川技术",
           "name_en": "Inovance Technology",
-          "weight": 0.08433512773100789,
+          "weight": 0.08373579556584057,
           "entry_weight": 0.07
         },
         {
           "symbol": "000739",
           "name": "普洛药业",
           "name_en": "普洛药业",
-          "weight": 0.08243261940485787,
-          "entry_weight": 0.07
-        },
-        {
-          "symbol": "688002",
-          "name": "睿创微纳",
-          "name_en": "睿创微纳",
-          "weight": 0.08073520112544971,
-          "entry_weight": 0.07
-        },
-        {
-          "symbol": "000100",
-          "name": "TCL 科技",
-          "name_en": "TCL 科技",
-          "weight": 0.07841809531301146,
+          "weight": 0.08184680751842893,
           "entry_weight": 0.07
         },
         {
           "symbol": "603259",
           "name": "药明康德",
           "name_en": "药明康德",
-          "weight": 0.07744678129642898,
+          "weight": 0.08080029657009043,
+          "entry_weight": 0.07
+        },
+        {
+          "symbol": "688002",
+          "name": "睿创微纳",
+          "name_en": "睿创微纳",
+          "weight": 0.08016145203420426,
+          "entry_weight": 0.07
+        },
+        {
+          "symbol": "000100",
+          "name": "TCL 科技",
+          "name_en": "TCL 科技",
+          "weight": 0.07786081286005604,
           "entry_weight": 0.07
         },
         {
           "symbol": "300454",
           "name": "深信服",
           "name_en": "深信服",
-          "weight": 0.06507301718464698,
+          "weight": 0.06617872403934319,
           "entry_weight": 0.07
         },
         {
           "symbol": "002648",
           "name": "卫星石化",
           "name_en": "卫星石化",
-          "weight": 0.06493536567959268,
+          "weight": 0.06447389897697724,
           "entry_weight": 0.07
         },
         {
           "symbol": "002371",
           "name": "北方华创",
           "name_en": "NAURA Technology",
-          "weight": 0.05745727864143193,
+          "weight": 0.05704895537046201,
           "entry_weight": 0.07
         },
         {
           "symbol": "002436",
           "name": "兴森科技",
           "name_en": "兴森科技",
-          "weight": 0.04726566495444036,
+          "weight": 0.046929768939608076,
           "entry_weight": 0.07
         },
         {
           "symbol": "300408",
           "name": "三环集团",
           "name_en": "三环集团",
-          "weight": 0.04335457248126182,
+          "weight": 0.04304647085748798,
           "entry_weight": 0.07
         }
       ],
@@ -1278,7 +1279,7 @@
         "hold_months": 9,
         "replacement": "ma200_swap",
         "universe": "hs300_csi500",
-        "avg_positions": 9.947487721949377
+        "avg_positions": 9.947885196374623
       },
       "rules_zh": [
         "事件：股权激励 strict core；员工持股仅限「X年/第N期员工持股计划（草案）」。",
@@ -1295,6 +1296,34 @@
         "Costs: 20 bps one-way."
       ],
       "watchlist": [
+        {
+          "symbol": "000301",
+          "name": "东方盛虹",
+          "name_en": "东方盛虹",
+          "announcement_time": "2026-11-28",
+          "title": "第四期员工持股计划（草案）（修订稿）"
+        },
+        {
+          "symbol": "600438",
+          "name": "通威股份",
+          "name_en": "Tongwei",
+          "announcement_time": "2026-11-16",
+          "title": "通威股份有限公司2026年员工持股计划（草案）"
+        },
+        {
+          "symbol": "601138",
+          "name": "工业富联",
+          "name_en": "工业富联",
+          "announcement_time": "2026-10-31",
+          "title": "富士康工业互联网股份有限公司2026年员工持股计划（草案）"
+        },
+        {
+          "symbol": "300316",
+          "name": "晶盛机电",
+          "name_en": "晶盛机电",
+          "announcement_time": "2026-10-30",
+          "title": "浙江晶盛机电股份有限公司2026年员工持股计划（草案）"
+        },
         {
           "symbol": "000034",
           "name": "神州数码",
@@ -1350,61 +1379,19 @@
           "name_en": "方大炭素",
           "announcement_time": "2026-09-03",
           "title": "方大炭素2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "002335",
-          "name": "科华数据",
-          "name_en": "科华恒盛",
-          "announcement_time": "2026-08-28",
-          "title": "2026年—2028年长效激励员工持股计划（草案）"
-        },
-        {
-          "symbol": "002602",
-          "name": "世纪华通",
-          "name_en": "世纪华通",
-          "announcement_time": "2026-08-28",
-          "title": "2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "300896",
-          "name": "爱美客",
-          "name_en": "爱美客",
-          "announcement_time": "2026-08-21",
-          "title": "爱美客技术发展股份有限公司2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "600276",
-          "name": "恒瑞医药",
-          "name_en": "恒瑞医药",
-          "announcement_time": "2026-08-20",
-          "title": "恒瑞医药2026年A股员工持股计划（草案）"
-        },
-        {
-          "symbol": "002756",
-          "name": "永兴材料",
-          "name_en": "永兴材料",
-          "announcement_time": "2026-08-08",
-          "title": "2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "600570",
-          "name": "恒生电子",
-          "name_en": "恒生电子",
-          "announcement_time": "2026-08-01",
-          "title": "恒生电子股份有限公司2026年员工持股计划（草案）"
         }
       ],
-      "watchlist_month": "2026-10-31",
+      "watchlist_month": "2026-11-30",
       "projected_month_end": {
-        "signal_date": "2026-11-26",
+        "signal_date": "2026-11-27",
         "month": "2026-11",
-        "as_of": "2026-11-26",
+        "as_of": "2026-11-27",
         "holdings": [
           {
             "symbol": "000100",
             "name": "TCL 科技",
             "name_en": "TCL 科技",
-            "weight": 0.07841809531301146,
+            "weight": 0.07786081286005604,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1413,7 +1400,7 @@
             "symbol": "000739",
             "name": "普洛药业",
             "name_en": "普洛药业",
-            "weight": 0.08243261940485787,
+            "weight": 0.08184680751842893,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1422,7 +1409,7 @@
             "symbol": "002371",
             "name": "北方华创",
             "name_en": "NAURA Technology",
-            "weight": 0.05745727864143193,
+            "weight": 0.05704895537046201,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1431,7 +1418,7 @@
             "symbol": "002436",
             "name": "兴森科技",
             "name_en": "兴森科技",
-            "weight": 0.04726566495444036,
+            "weight": 0.046929768939608076,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1440,7 +1427,7 @@
             "symbol": "002648",
             "name": "卫星石化",
             "name_en": "卫星石化",
-            "weight": 0.06493536567959268,
+            "weight": 0.06447389897697724,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1449,7 +1436,7 @@
             "symbol": "300124",
             "name": "汇川技术",
             "name_en": "Inovance Technology",
-            "weight": 0.08433512773100789,
+            "weight": 0.08373579556584057,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1458,7 +1445,7 @@
             "symbol": "300408",
             "name": "三环集团",
             "name_en": "三环集团",
-            "weight": 0.04335457248126182,
+            "weight": 0.04304647085748798,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1467,7 +1454,7 @@
             "symbol": "300454",
             "name": "深信服",
             "name_en": "深信服",
-            "weight": 0.06507301718464698,
+            "weight": 0.06617872403934319,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1476,7 +1463,7 @@
             "symbol": "603129",
             "name": "春风动力",
             "name_en": "春风动力",
-            "weight": 0.08854627618787055,
+            "weight": 0.08791701726750173,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1485,7 +1472,7 @@
             "symbol": "603259",
             "name": "药明康德",
             "name_en": "药明康德",
-            "weight": 0.07744678129642898,
+            "weight": 0.08080029657009043,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1494,7 +1481,7 @@
             "symbol": "688002",
             "name": "睿创微纳",
             "name_en": "睿创微纳",
-            "weight": 0.08073520112544971,
+            "weight": 0.08016145203420426,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1505,15 +1492,15 @@
         "unchanged": true
       },
       "metrics": {
-        "cagr": 0.1586224848089537,
-        "sharpe": 0.7551984365424317,
+        "cagr": 0.15926806486795453,
+        "sharpe": 0.7582896414962355,
         "max_drawdown": -0.2708791030290921,
-        "final_nav": 3.8948368352180958,
-        "turnover_per_year": 2.461008419200805,
-        "excess_cagr": 0.15672364760211988
+        "final_nav": 3.9165084587937846,
+        "turnover_per_year": 2.4603900753768846,
+        "excess_cagr": 0.15736979098012593
       },
       "benchmark_metrics": {
-        "cagr": 0.0018988372068338144,
+        "cagr": 0.0018982738878285943,
         "sharpe": null,
         "max_drawdown": null,
         "final_nav": null
@@ -1606,10 +1593,212 @@
       "core_symbols": 1191,
       "nav_start": "2017-09-01",
       "backtest_start": "2017-09-01",
-      "backtest_end": "2026-11-26",
+      "backtest_end": "2026-11-27",
       "cost_bps": 20.0,
       "nav_src": "nav/equity.json",
-      "nav_points": 2240
+      "nav_points": 2241
+    },
+    "cb": {
+      "id": "cb",
+      "featured_variant": "median_double_low_timing",
+      "latest_rebalance": "2026-11-27",
+      "holdings_as_of": "2026-11-27",
+      "nav_start": "2021-10-29",
+      "backtest_end": "2026-11-27",
+      "cost_bps": 5,
+      "holdings": [
+        {
+          "symbol": "CASH",
+          "name": "现金",
+          "name_en": "Cash",
+          "weight": 1.0
+        }
+      ],
+      "snapshot": {
+        "date": "2026-11-27",
+        "median_price": 123.449,
+        "mean_price": 131.19754485049836,
+        "median_premium": 0.4552620473605926,
+        "mean_premium": 0.5155591393804477,
+        "median_double_low": 165.6828214498728,
+        "mean_double_low": 169.36188363501446,
+        "n_price": 301,
+        "n_premium": 66,
+        "cheapness": 0.2222222222222222,
+        "double_low_percentile": 0.7777777777777778,
+        "signal_date": "2026-11-27"
+      },
+      "position_binary": 0.0,
+      "position_addon": 0.5,
+      "quintiles": [
+        {
+          "factor": "median_price",
+          "quintile": 1,
+          "n": 7,
+          "mean_63d": 0.041096475728742705,
+          "median_63d": 0.03675655707425207
+        },
+        {
+          "factor": "median_price",
+          "quintile": 2,
+          "n": 6,
+          "mean_63d": 0.017354471561317735,
+          "median_63d": 0.04016241701462686
+        },
+        {
+          "factor": "median_price",
+          "quintile": 3,
+          "n": 9,
+          "mean_63d": 0.015176425268413575,
+          "median_63d": 0.013352323304254954
+        },
+        {
+          "factor": "median_price",
+          "quintile": 4,
+          "n": 15,
+          "mean_63d": 0.009625041295534587,
+          "median_63d": 0.005259404528436429
+        },
+        {
+          "factor": "median_price",
+          "quintile": 5,
+          "n": 21,
+          "mean_63d": -0.004096751198062394,
+          "median_63d": -0.01378571428571429
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 1,
+          "n": 10,
+          "mean_63d": 0.045823112184188594,
+          "median_63d": 0.05115617130439232
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 2,
+          "n": 7,
+          "mean_63d": 0.04214395269476433,
+          "median_63d": 0.037895048479017035
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 3,
+          "n": 5,
+          "mean_63d": -0.013921988086070392,
+          "median_63d": -0.008976002930939586
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 4,
+          "n": 10,
+          "mean_63d": -0.0018917723710526247,
+          "median_63d": 0.0030062062044287075
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 5,
+          "n": 26,
+          "mean_63d": -0.002999126746377769,
+          "median_63d": -0.009770494031649535
+        },
+        {
+          "factor": "median_double_low",
+          "quintile": 1,
+          "n": 7,
+          "mean_63d": 0.06084775195010818,
+          "median_63d": 0.06754086581641805
+        },
+        {
+          "factor": "median_double_low",
+          "quintile": 2,
+          "n": 5,
+          "mean_63d": 0.030425028304914024,
+          "median_63d": 0.01973124681068228
+        },
+        {
+          "factor": "median_double_low",
+          "quintile": 3,
+          "n": 13,
+          "mean_63d": 0.005271861498510478,
+          "median_63d": 0.004828277307096673
+        },
+        {
+          "factor": "median_double_low",
+          "quintile": 4,
+          "n": 10,
+          "mean_63d": 0.007217055912422665,
+          "median_63d": 0.0030062062044287075
+        },
+        {
+          "factor": "median_double_low",
+          "quintile": 5,
+          "n": 23,
+          "mean_63d": -0.005740449244419748,
+          "median_63d": -0.01378571428571429
+        }
+      ],
+      "spread_63d": {
+        "double_low": 0.06658820119452792,
+        "price": 0.0451932269268051,
+        "premium": 0.048822238930566364
+      },
+      "verdict": {
+        "valuation_predicts": 1,
+        "binary_beats_hold": 0,
+        "addon_beats_hold": 0
+      },
+      "yearly": [
+        {
+          "year": 2022,
+          "strategy": 0.0,
+          "benchmark": -0.07304083185391719,
+          "excess": 0.07304083185391719
+        },
+        {
+          "year": 2023,
+          "strategy": 0.0,
+          "benchmark": -0.006451026712703478,
+          "excess": 0.006451026712703478
+        },
+        {
+          "year": 2024,
+          "strategy": 0.09900105872740572,
+          "benchmark": 0.058226691042047696,
+          "excess": 0.040774367685358026
+        },
+        {
+          "year": 2025,
+          "strategy": 0.1043103591656862,
+          "benchmark": 0.1894315312962478,
+          "excess": -0.08512117213056158
+        },
+        {
+          "year": 2026,
+          "strategy": -0.05907937797208174,
+          "benchmark": -0.1215290299314834,
+          "excess": 0.062449651959401664
+        }
+      ],
+      "metrics": {
+        "cagr": 0.02490213351714221,
+        "sharpe": 0.4788937314911197,
+        "max_drawdown": -0.05907937797208174,
+        "final_nav": 1.133059800846146,
+        "excess_cagr": 0.006216746876062107,
+        "ir": 0.02041484559344141,
+        "year_hit_rate": 0.8
+      },
+      "benchmark_metrics": {
+        "cagr": 0.018685386641080104,
+        "sharpe": 0.23009538076142186,
+        "max_drawdown": -0.21991114701130954,
+        "name": "一直持有可转债ETF",
+        "name_en": "Buy and hold CB ETF"
+      },
+      "note_zh": "便宜月份之后 63 个交易日，ETF 平均收益更高：双低最便宜一档约 +6.1%，最贵一档约 -0.6%。把信号做成满仓或空仓之后，2021-10 至 2026-11 年化只比一直持有高约 0.6 个百分点，信息比率接近 0。规则多数时间在现金里，回撤从约 -22% 收到约 -6%，但 2025 年的上涨基本错过了。今天溢价样本只有几十只已核对转股价的债券，价格中位数（约 300 只）更稳。",
+      "note_en": "The next 63 sessions of the ETF are stronger after cheap months: about +6.1% in the cheapest double-low bucket and about -0.6% in the richest. A full-in or cash rule from Oct 2021 to Nov 2026 beats buy-and-hold by only about 0.6 percentage point a year, with an information ratio near zero. It is usually in cash, so the drawdown shrinks from about -22% to about -6%, and it misses most of the 2025 rally. Today's premium uses only the bonds with a checked conversion price; the price median, from about 300 bonds, is the sturdier reading.",
+      "nav_src": "nav/cb.json",
+      "nav_points": 1233
     }
   }
 }
