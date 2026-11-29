@@ -1,6 +1,6 @@
 {
   "data_version": 31,
-  "generated_at": "2026-11-29 12:45",
+  "generated_at": "2026-11-29 12:51",
   "strategy_order": [
     "composite",
     "etf",
@@ -749,10 +749,10 @@
         "Top 20 = look-through weights (AH/industry sleeves include price drift); month-end panel shows per-sleeve entries/exits or hold-buffer notes."
       ],
       "metrics": {
-        "cagr": 0.15166362643672926,
-        "sharpe": 0.9547259723743597,
-        "max_drawdown": -0.16600289365450394,
-        "final_nav": 3.388923903177539,
+        "cagr": 0.10957872192344609,
+        "sharpe": 0.7410250401579908,
+        "max_drawdown": -0.15526729310385,
+        "final_nav": 2.4565152466438205,
         "turnover_per_year": 1.9386894986161052
       },
       "benchmark_metrics": {
