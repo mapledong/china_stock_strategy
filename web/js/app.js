@@ -244,7 +244,7 @@ const I18N = {
     "equity.reason.scheduled": "Due",
     "equity.reason.esop": "ESOP",
     "equity.reason.equity_incentive": "Equity incentive",
-    "equity.reason.expiry": "Expiry"
+    "equity.reason.expiry": "Expiry",
     "equity.reason.ma200_swap": "MA200 swap",
     "composite.actionTitle": "Low-turnover composite: AH 50% + Div/ChiNext 30% + monthly incremental incentive",
     "composite.actionDesc": "Top 20 look-through; quarterly AH buffer with intra-sleeve drift, monthly industry rotation, incentive enters first tradable month (9M, 15% cap).",
@@ -277,7 +277,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 28;
+const APP_VERSION = 29;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
