@@ -1,6 +1,6 @@
 {
   "data_version": 28,
-  "generated_at": "2026-11-29 11:35",
+  "generated_at": "2026-11-29 11:38",
   "strategy_order": [
     "composite",
     "etf",
@@ -1196,96 +1196,103 @@
           "symbol": "603129",
           "name": "春风动力",
           "name_en": "春风动力",
-          "weight": 0.08791701726750173,
-          "entry_weight": 0.07
-        },
-        {
-          "symbol": "300124",
-          "name": "汇川技术",
-          "name_en": "Inovance Technology",
-          "weight": 0.08373579556584057,
+          "weight": 0.09082380010546566,
           "entry_weight": 0.07
         },
         {
           "symbol": "000739",
           "name": "普洛药业",
           "name_en": "普洛药业",
-          "weight": 0.08184680751842893,
+          "weight": 0.08455289222001547,
           "entry_weight": 0.07
         },
         {
           "symbol": "603259",
           "name": "药明康德",
           "name_en": "药明康德",
-          "weight": 0.08080029657009043,
+          "weight": 0.08347178068854848,
           "entry_weight": 0.07
         },
         {
           "symbol": "688002",
           "name": "睿创微纳",
           "name_en": "睿创微纳",
-          "weight": 0.08016145203420426,
+          "weight": 0.08281181416296389,
           "entry_weight": 0.07
         },
         {
           "symbol": "000100",
           "name": "TCL 科技",
           "name_en": "TCL 科技",
-          "weight": 0.07786081286005604,
+          "weight": 0.08043510941384953,
+          "entry_weight": 0.07
+        },
+        {
+          "symbol": "000301",
+          "name": "东方盛虹",
+          "name_en": "东方盛虹",
+          "weight": 0.06997588897232915,
           "entry_weight": 0.07
         },
         {
           "symbol": "300454",
           "name": "深信服",
           "name_en": "深信服",
-          "weight": 0.06617872403934319,
+          "weight": 0.06836677801631792,
+          "entry_weight": 0.07
+        },
+        {
+          "symbol": "688301",
+          "name": "奕瑞科技",
+          "name_en": "奕瑞科技",
+          "weight": 0.06774706187705581,
           "entry_weight": 0.07
         },
         {
           "symbol": "002648",
           "name": "卫星石化",
           "name_en": "卫星石化",
-          "weight": 0.06447389897697724,
+          "weight": 0.06660558666233929,
           "entry_weight": 0.07
         },
         {
-          "symbol": "002371",
-          "name": "北方华创",
-          "name_en": "NAURA Technology",
-          "weight": 0.05704895537046201,
+          "symbol": "600141",
+          "name": "兴发集团",
+          "name_en": "兴发集团",
+          "weight": 0.052258181581542745,
           "entry_weight": 0.07
         },
         {
           "symbol": "002436",
           "name": "兴森科技",
           "name_en": "兴森科技",
-          "weight": 0.046929768939608076,
+          "weight": 0.0484813985465157,
           "entry_weight": 0.07
         },
         {
           "symbol": "300408",
           "name": "三环集团",
           "name_en": "三环集团",
-          "weight": 0.04304647085748798,
+          "weight": 0.04446970775305669,
           "entry_weight": 0.07
         }
       ],
       "slot_meta": {
-        "positions": 11,
+        "positions": 12,
         "max_slots": 14,
         "slot_weight": 0.07,
-        "gross_weight": 0.7700000000000004,
-        "book_gross_weight": 0.7700000000000002,
-        "hold_months": 9,
+        "gross_weight": 0.8400000000000003,
+        "book_gross_weight": 0.8400000000000003,
+        "hold_months": 12,
         "replacement": "ma200_swap",
         "universe": "hs300_csi500",
-        "avg_positions": 9.947885196374623
+        "avg_positions": 9.9297583081571
       },
       "rules_zh": [
         "事件：股权激励 strict core；员工持股仅限「X年/第N期员工持股计划（草案）」。",
         "ESOP 入场：公告后首个可交易日收盘价买入，且 close > MA200（涨停日顺延）。",
-        "股权激励：公告后首个可交易日收盘价买入（涨停日顺延）。",
-        "持有 9 个月；单票 7%，最多 14 槽；满员时卖出 MA200 下方存量（优先表现最差）腾位。",
+        "股权激励：公告后首个可交易日收盘价买入，且 close > MA60（涨停日顺延）。",
+        "持有 12 个月；单票 7%，最多 14 槽；满员时卖出 MA200 下方存量（优先表现最差）腾位；闲置仓不配指数。",
         "交易成本：单边 20 bps。"
       ],
       "rules_en": [
@@ -1296,13 +1303,6 @@
         "Costs: 20 bps one-way."
       ],
       "watchlist": [
-        {
-          "symbol": "000301",
-          "name": "东方盛虹",
-          "name_en": "东方盛虹",
-          "announcement_time": "2026-11-28",
-          "title": "第四期员工持股计划（草案）（修订稿）"
-        },
         {
           "symbol": "600438",
           "name": "通威股份",
@@ -1330,6 +1330,13 @@
           "name_en": "神州数码",
           "announcement_time": "2026-10-17",
           "title": "2026年员工持股计划（草案）"
+        },
+        {
+          "symbol": "300124",
+          "name": "汇川技术",
+          "name_en": "Inovance Technology",
+          "announcement_time": "2026-10-14",
+          "title": "关于调整第八期股权激励计划相关事项并向激励对象首次授予第二类限制性股票与股票期权的公告"
         },
         {
           "symbol": "603806",
@@ -1379,6 +1386,13 @@
           "name_en": "方大炭素",
           "announcement_time": "2026-09-03",
           "title": "方大炭素2026年员工持股计划（草案）"
+        },
+        {
+          "symbol": "300124",
+          "name": "汇川技术",
+          "name_en": "Inovance Technology",
+          "announcement_time": "2026-09-02",
+          "title": "关于第六期股权激励计划首次授予部分股票期权注销完成的公告"
         }
       ],
       "watchlist_month": "2026-11-30",
@@ -1391,7 +1405,16 @@
             "symbol": "000100",
             "name": "TCL 科技",
             "name_en": "TCL 科技",
-            "weight": 0.07786081286005604,
+            "weight": 0.08043510941384953,
+            "reason": "",
+            "trade_date": "",
+            "status": "held"
+          },
+          {
+            "symbol": "000301",
+            "name": "东方盛虹",
+            "name_en": "东方盛虹",
+            "weight": 0.06997588897232915,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1400,16 +1423,7 @@
             "symbol": "000739",
             "name": "普洛药业",
             "name_en": "普洛药业",
-            "weight": 0.08184680751842893,
-            "reason": "",
-            "trade_date": "",
-            "status": "held"
-          },
-          {
-            "symbol": "002371",
-            "name": "北方华创",
-            "name_en": "NAURA Technology",
-            "weight": 0.05704895537046201,
+            "weight": 0.08455289222001547,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1418,7 +1432,7 @@
             "symbol": "002436",
             "name": "兴森科技",
             "name_en": "兴森科技",
-            "weight": 0.046929768939608076,
+            "weight": 0.0484813985465157,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1427,16 +1441,7 @@
             "symbol": "002648",
             "name": "卫星石化",
             "name_en": "卫星石化",
-            "weight": 0.06447389897697724,
-            "reason": "",
-            "trade_date": "",
-            "status": "held"
-          },
-          {
-            "symbol": "300124",
-            "name": "汇川技术",
-            "name_en": "Inovance Technology",
-            "weight": 0.08373579556584057,
+            "weight": 0.06660558666233929,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1445,7 +1450,7 @@
             "symbol": "300408",
             "name": "三环集团",
             "name_en": "三环集团",
-            "weight": 0.04304647085748798,
+            "weight": 0.04446970775305669,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1454,7 +1459,16 @@
             "symbol": "300454",
             "name": "深信服",
             "name_en": "深信服",
-            "weight": 0.06617872403934319,
+            "weight": 0.06836677801631792,
+            "reason": "",
+            "trade_date": "",
+            "status": "held"
+          },
+          {
+            "symbol": "600141",
+            "name": "兴发集团",
+            "name_en": "兴发集团",
+            "weight": 0.052258181581542745,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1463,7 +1477,7 @@
             "symbol": "603129",
             "name": "春风动力",
             "name_en": "春风动力",
-            "weight": 0.08791701726750173,
+            "weight": 0.09082380010546566,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1472,7 +1486,7 @@
             "symbol": "603259",
             "name": "药明康德",
             "name_en": "药明康德",
-            "weight": 0.08080029657009043,
+            "weight": 0.08347178068854848,
             "reason": "",
             "trade_date": "",
             "status": "held"
@@ -1481,23 +1495,51 @@
             "symbol": "688002",
             "name": "睿创微纳",
             "name_en": "睿创微纳",
-            "weight": 0.08016145203420426,
+            "weight": 0.08281181416296389,
+            "reason": "",
+            "trade_date": "",
+            "status": "held"
+          },
+          {
+            "symbol": "688301",
+            "name": "奕瑞科技",
+            "name_en": "奕瑞科技",
+            "weight": 0.06774706187705581,
             "reason": "",
             "trade_date": "",
             "status": "held"
           }
         ],
         "entries": [],
-        "exits": [],
-        "unchanged": true
+        "exits": [
+          {
+            "symbol": "002371",
+            "name": "北方华创",
+            "name_en": "NAURA Technology",
+            "weight": 0.07,
+            "reason": "exit",
+            "trade_date": "2026-11-03",
+            "status": "executed"
+          },
+          {
+            "symbol": "300012",
+            "name": "华测检测",
+            "name_en": "华测检测",
+            "weight": 0.07,
+            "reason": "exit",
+            "trade_date": "2026-11-05",
+            "status": "executed"
+          }
+        ],
+        "unchanged": false
       },
       "metrics": {
-        "cagr": 0.15926806486795453,
-        "sharpe": 0.7582896414962355,
-        "max_drawdown": -0.2708791030290921,
-        "final_nav": 3.9165084587937846,
-        "turnover_per_year": 2.4603900753768846,
-        "excess_cagr": 0.15736979098012593
+        "cagr": 0.19523732970793573,
+        "sharpe": 0.8984744047798657,
+        "max_drawdown": -0.28823841794347094,
+        "final_nav": 5.193777734790304,
+        "turnover_per_year": 2.055678391959799,
+        "excess_cagr": 0.19333905582010713
       },
       "benchmark_metrics": {
         "cagr": 0.0018982738878285943,
