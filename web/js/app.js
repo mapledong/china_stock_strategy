@@ -82,10 +82,11 @@ const I18N = {
     "dividend.marginSample": "分位样本",
     "equity.actionTitle": "日频槽位：14×7%，持有 12 个月；ESOP>MA200，激励>MA60，满员 MA200 下方换仓",
     "equity.actionDesc": "HS300+CSI500 可交易回测（2017-09 起展示）：日频 7%×14；CAGR ~19.6%，Sharpe ~0.90，最大回撤 ~-29%。",
-    "equity.guide1.title": "Tushare 逐股扫描公告",
-    "equity.guide1.desc": "anns_d 遍历 5,288 只股票；股权激励保留草案/预案/首次授予；员工持股严格匹配「YYYY年/第N期员工持股计划（草案）」，剔除过户/持有人会议/法律意见等程序性公告。",
-    "equity.guide2.title": "最优持有 9–12 个月",
-    "equity.guide2.desc": "strict core 约 3,400 事件、770 只有价样本：12M 平均超额 ~+11.9%（t≈8.7）；9M ~+9.7%（t≈8.5）。中位数超额仍为负，需分散持仓。",
+    "equity.researchTitle": "研究依据",
+    "equity.guide1.title": "事件样本怎么筛",
+    "equity.guide1.desc": "Tushare/巨潮扫描公告；股权激励保留草案/预案/首次授予；员工持股仅「YYYY年/第N期员工持股计划（草案）」；剔除过户、持有人会议、法律意见等程序性公告。",
+    "equity.guide2.title": "事件研究：持有期偏 9–12 个月",
+    "equity.guide2.desc": "strict core 约 3,400 事件：12M 平均超额 ~+11.9%（t≈8.7），9M ~+9.7%（t≈8.5）。中位数超额仍为负，故用多槽分散而非单票重仓。",
     "cb.actionTitle": "双低中位数落到 20% 分位才买可转债 ETF",
     "cb.actionDesc": "每月末用过去 36 个月重算分位。连续两个月 ≤20% 分位，收盘买入 511380；连续两个月 ≥80% 分位，收盘卖出。中间仓位不动。",
     "cb.guide1.title": "每个交易日汇总全市场",
@@ -101,8 +102,8 @@ const I18N = {
     "cb.limitTitle": "正股涨停、转债没跟上",
     "cb.pass": "达到预设门槛",
     "cb.fail": "未达预设门槛",
-    "equity.guide3.title": "日频槽位 vs 事件研究",
-    "equity.guide3.desc": "日频 7%×14：公告后首个可交易日收盘买入；ESOP 需 close>MA200，股权激励需 close>MA60；持有 12 个月；满员时卖出 MA200 下方存量腾位。2017-09 起 CAGR ~19.6%、Sharpe ~0.90。",
+    "equity.guide3.title": "日频回测结论（已上线规则）",
+    "equity.guide3.desc": "在事件研究基础上，可交易回测选定：12 个月持有、ESOP>MA200、激励>MA60、满员才卖 MA200 下方腾位。2017-09 起约 CAGR 19.6%、Sharpe 0.90。具体调仓步骤见上方「如何调仓」。",
     "equity.eventStudy": "全 A 股事件研究（vs 沪深300）",
     "equity.eventStudyMeta": "Strict core · 同股同月首次 · {symbols} 只股票 · {events} 条事件",
     "equity.recommendedHold": "推荐",
@@ -221,10 +222,11 @@ const I18N = {
     "dividend.marginSample": "Percentile sample",
     "equity.actionTitle": "Daily slots: 14×7%, hold 12M; ESOP>MA200, incentive>MA60, MA200-below swap when full",
     "equity.actionDesc": "Tradable HS300+CSI500 backtest (display from 2017-09): daily 7%×14; ~19.6% CAGR, Sharpe ~0.90, max DD ~-29%.",
-    "equity.guide1.title": "Per-stock Tushare scan",
-    "equity.guide1.desc": "anns_d across 5,288 listings; equity incentive keeps draft/plan/first grant; ESOP requires 「YYYY/phase N employee stock plan (draft)」 only.",
-    "equity.guide2.title": "Optimal hold: 9–12 months",
-    "equity.guide2.desc": "~3,400 strict-core events, 770 priced symbols: 12M mean excess ~+11.9% (t≈8.7); 9M ~+9.7% (t≈8.5). Median excess stays negative — diversify.",
+    "equity.researchTitle": "Research basis",
+    "equity.guide1.title": "How events are filtered",
+    "equity.guide1.desc": "Scan Tushare/cninfo announcements; keep equity-incentive drafts/plans/first grants; ESOP only 「YYYY/phase N employee stock plan (draft)」; drop procedural filings.",
+    "equity.guide2.title": "Event study favors 9–12M holds",
+    "equity.guide2.desc": "~3,400 strict-core events: 12M mean excess ~+11.9% (t≈8.7), 9M ~+9.7% (t≈8.5). Median excess stays negative — diversify across slots.",
     "cb.actionTitle": "Buy the convertible ETF only at the 20th percentile",
     "cb.actionDesc": "Each month-end, rank the double-low median on the prior 36 months. Buy 511380 after two straight months at or below the 20th percentile. Sell after two straight months at or above the 80th. Otherwise keep the position.",
     "cb.guide1.title": "Summarize the market each session",
@@ -240,8 +242,8 @@ const I18N = {
     "cb.limitTitle": "Stock limit-up, bond did not follow",
     "cb.pass": "Clears the pre-set bar",
     "cb.fail": "Misses the pre-set bar",
-    "equity.guide3.title": "Daily slots vs event study",
-    "equity.guide3.desc": "Daily 7%×14: buy at close on first tradable day; ESOP needs close>MA200, equity incentive needs close>MA60; hold 12 months; when full, sell MA200-below holdings. ~19.6% CAGR, Sharpe ~0.90 from 2017-09.",
+    "equity.guide3.title": "Daily backtest (live rules)",
+    "equity.guide3.desc": "Tradable backtest settled on 12M hold, ESOP>MA200, incentive>MA60, sell MA200-below only when full. ~19.6% CAGR, Sharpe ~0.90 from 2017-09. See Rebalance guide above for the exact steps.",
     "equity.eventStudy": "All-A event study (vs CSI 300)",
     "equity.eventStudyMeta": "Strict core · first event per symbol-month · {symbols} stocks · {events} events",
     "equity.recommendedHold": "Best",
@@ -298,7 +300,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 34;
+const APP_VERSION = 30;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -1397,7 +1399,6 @@ function renderEquityPanel(s) {
       <div class="card">
         <div class="card-header"><h3 class="card-title">${t("common.rebalanceGuide")}</h3></div>
         ${renderSlotRules(s)}
-        <div style="margin-top:16px">${renderGuide("equity")}</div>
       </div>
       <div class="card">
         <div class="card-header"><h3 class="card-title">${t("common.holdings")}</h3></div>
@@ -1418,6 +1419,10 @@ function renderEquityPanel(s) {
       </div>
     </div>
     ${renderEquityMonthEndSection(s.projected_month_end)}
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h3 class="card-title">${t("equity.researchTitle")}</h3></div>
+      ${renderGuide("equity")}
+    </div>
     ${
       watchlistRows
         ? `
