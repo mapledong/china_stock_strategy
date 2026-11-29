@@ -1,6 +1,6 @@
 {
-  "data_version": 30,
-  "generated_at": "2026-11-29 16:29",
+  "data_version": 31,
+  "generated_at": "2026-11-29 16:31",
   "strategy_order": [
     "composite",
     "etf",
@@ -2319,219 +2319,456 @@
     },
     "cb": {
       "id": "cb",
-      "featured_variant": "double_low_p20_p80_36m",
-      "latest_rebalance": "2025-10-31",
-      "holdings_as_of": "2026-11-27",
-      "nav_start": "2020-04-07",
+      "featured_variant": "double_low_top10_cut80",
+      "latest_rebalance": "2026-11-20",
+      "next_rebalance": "2026-12-18",
+      "holdings_as_of": "2026-11-20",
+      "nav_start": "2019-07-31",
       "backtest_end": "2026-11-27",
-      "cost_bps": 5,
+      "cost_bps": 10,
       "holdings": [
+        {
+          "symbol": "127061.SZ",
+          "name": "美锦转债",
+          "name_en": "美锦转债",
+          "stk_name": "美锦能源",
+          "weight": 0.028571428571428574,
+          "close": 88.6,
+          "premium": 0.0638131487889273,
+          "double_low": 94.98131487889272,
+          "remain_yi": 27.740365
+        },
+        {
+          "symbol": "123107.SZ",
+          "name": "温氏转债",
+          "name_en": "温氏转债",
+          "stk_name": "温氏股份",
+          "weight": 0.028571428571428574,
+          "close": 111.2,
+          "premium": 0.022989136649514075,
+          "double_low": 113.49891366495142,
+          "remain_yi": 77.06343
+        },
+        {
+          "symbol": "113042.SH",
+          "name": "上银转债",
+          "name_en": "上银转债",
+          "stk_name": "上海银行",
+          "weight": 0.028571428571428574,
+          "close": 112.535,
+          "premium": 0.028270998864926344,
+          "double_low": 115.36209988649263,
+          "remain_yi": 177.06076071650003
+        },
+        {
+          "symbol": "128142.SZ",
+          "name": "新乳转债",
+          "name_en": "新乳转债",
+          "stk_name": "新乳业",
+          "weight": 0.028571428571428574,
+          "close": 110.0,
+          "premium": 0.07722439843312823,
+          "double_low": 117.72243984331283,
+          "remain_yi": 7.17573
+        },
+        {
+          "symbol": "127045.SZ",
+          "name": "牧原转债",
+          "name_en": "牧原转债",
+          "stk_name": "牧原股份",
+          "weight": 0.028571428571428574,
+          "close": 111.6,
+          "premium": 0.07792909698996664,
+          "double_low": 119.39290969899666,
+          "remain_yi": 95.429472
+        },
+        {
+          "symbol": "113056.SH",
+          "name": "重银转债",
+          "name_en": "重银转债",
+          "stk_name": "重庆银行",
+          "weight": 0.028571428571428574,
+          "close": 119.311,
+          "premium": 0.0027779580674567317,
+          "double_low": 119.58879580674568,
+          "remain_yi": 113.5252555192
+        },
+        {
+          "symbol": "113052.SH",
+          "name": "兴业转债",
+          "name_en": "兴业转债",
+          "stk_name": "兴业银行",
+          "weight": 0.028571428571428574,
+          "close": 111.048,
+          "premium": 0.10118041379310339,
+          "double_low": 121.16604137931034,
+          "remain_yi": 413.51779079690004
+        },
+        {
+          "symbol": "118034.SH",
+          "name": "晶能转债",
+          "name_en": "晶能转债",
+          "stk_name": "晶科能源",
+          "weight": 0.028571428571428574,
+          "close": 103.884,
+          "premium": 0.17410562499999993,
+          "double_low": 121.2945625,
+          "remain_yi": 83.2164700596
+        },
+        {
+          "symbol": "113631.SH",
+          "name": "皖天转债",
+          "name_en": "皖天转债",
+          "stk_name": "皖天然气",
+          "weight": 0.028571428571428574,
+          "close": 119.566,
+          "premium": 0.025758778220451584,
+          "double_low": 122.14187782204516,
+          "remain_yi": 5.95764
+        },
+        {
+          "symbol": "127040.SZ",
+          "name": "国泰转债",
+          "name_en": "国泰转债",
+          "stk_name": "江苏国泰",
+          "weight": 0.028571428571428574,
+          "close": 111.2,
+          "premium": 0.11503410641200551,
+          "double_low": 122.70341064120055,
+          "remain_yi": 39.862269
+        },
+        {
+          "symbol": "113062.SH",
+          "name": "常银转债",
+          "name_en": "常银转债",
+          "stk_name": "常熟银行",
+          "weight": 0.028571428571428574,
+          "close": 122.184,
+          "premium": 0.023071770334928132,
+          "double_low": 124.49117703349282,
+          "remain_yi": 58.6172184718
+        },
+        {
+          "symbol": "113043.SH",
+          "name": "财通转债",
+          "name_en": "财通转债",
+          "stk_name": "财通证券",
+          "weight": 0.028571428571428574,
+          "close": 105.865,
+          "premium": 0.20858755364806858,
+          "double_low": 126.72375536480685,
+          "remain_yi": 37.986371292
+        },
+        {
+          "symbol": "113058.SH",
+          "name": "友发转债",
+          "name_en": "友发转债",
+          "stk_name": "友发集团",
+          "weight": 0.028571428571428574,
+          "close": 112.919,
+          "premium": 0.1393628828828828,
+          "double_low": 126.85528828828828,
+          "remain_yi": 18.6383500096
+        },
+        {
+          "symbol": "118027.SH",
+          "name": "宏图转债",
+          "name_en": "宏图转债",
+          "stk_name": "*ST航图",
+          "weight": 0.028571428571428574,
+          "close": 80.459,
+          "premium": 0.49546920770877945,
+          "double_low": 130.00592077087794,
+          "remain_yi": 5.5199814524
+        },
+        {
+          "symbol": "127056.SZ",
+          "name": "中特转债",
+          "name_en": "中特转债",
+          "stk_name": "中信特钢",
+          "weight": 0.028571428571428574,
+          "close": 112.299,
+          "premium": 0.17896726226993875,
+          "double_low": 130.19572622699388,
+          "remain_yi": 49.996097
+        },
+        {
+          "symbol": "127110.SZ",
+          "name": "广核转债",
+          "name_en": "广核转债",
+          "stk_name": "中国广核",
+          "weight": 0.028571428571428574,
+          "close": 132.259,
+          "premium": -0.013568291666666732,
+          "double_low": 130.90217083333332,
+          "remain_yi": 35.928324
+        },
+        {
+          "symbol": "113681.SH",
+          "name": "镇洋转债",
+          "name_en": "镇洋转债",
+          "stk_name": "镇洋发展",
+          "weight": 0.028571428571428574,
+          "close": 127.601,
+          "premium": 0.03729097995545638,
+          "double_low": 131.33009799554563,
+          "remain_yi": 5.47585
+        },
+        {
+          "symbol": "127047.SZ",
+          "name": "帝欧转债",
+          "name_en": "帝欧转债",
+          "stk_name": "帝欧水华",
+          "weight": 0.028571428571428574,
+          "close": 115.8,
+          "premium": 0.15799999999999992,
+          "double_low": 131.6,
+          "remain_yi": 4.643299
+        },
+        {
+          "symbol": "111000.SH",
+          "name": "起帆转债",
+          "name_en": "起帆转债",
+          "stk_name": "起帆电缆",
+          "weight": 0.028571428571428574,
+          "close": 115.958,
+          "premium": 0.20054719760479034,
+          "double_low": 136.01271976047903,
+          "remain_yi": 9.990920232999999
+        },
+        {
+          "symbol": "113054.SH",
+          "name": "绿动转债",
+          "name_en": "绿动转债",
+          "stk_name": "绿色动力",
+          "weight": 0.028571428571428574,
+          "close": 114.117,
+          "premium": 0.2199684217016029,
+          "double_low": 136.1138421701603,
+          "remain_yi": 23.59854
+        },
+        {
+          "symbol": "113051.SH",
+          "name": "节能转债",
+          "name_en": "节能转债",
+          "stk_name": "节能风电",
+          "weight": 0.028571428571428574,
+          "close": 109.901,
+          "premium": 0.27132864111498245,
+          "double_low": 137.03386411149825,
+          "remain_yi": 26.5191600068
+        },
+        {
+          "symbol": "113691.SH",
+          "name": "和邦转债",
+          "name_en": "和邦转债",
+          "stk_name": "和邦生物",
+          "weight": 0.028571428571428574,
+          "close": 114.799,
+          "premium": 0.22779679144385034,
+          "double_low": 137.57867914438503,
+          "remain_yi": 45.98973
+        },
+        {
+          "symbol": "123091.SZ",
+          "name": "长海转债",
+          "name_en": "长海转债",
+          "stk_name": "长海股份",
+          "weight": 0.028571428571428574,
+          "close": 110.675,
+          "premium": 0.2698861520558573,
+          "double_low": 137.66361520558573,
+          "remain_yi": 5.454369
+        },
+        {
+          "symbol": "127031.SZ",
+          "name": "洋丰转债",
+          "name_en": "洋丰转债",
+          "stk_name": "新洋丰",
+          "weight": 0.028571428571428574,
+          "close": 111.764,
+          "premium": 0.27049259309410956,
+          "double_low": 138.81325930941097,
+          "remain_yi": 9.999034
+        },
+        {
+          "symbol": "123150.SZ",
+          "name": "九强转债",
+          "name_en": "九强转债",
+          "stk_name": "九强生物",
+          "weight": 0.028571428571428574,
+          "close": 122.491,
+          "premium": 0.1716975355054302,
+          "double_low": 139.660753550543,
+          "remain_yi": 11.210201
+        },
+        {
+          "symbol": "127060.SZ",
+          "name": "湘佳转债",
+          "name_en": "湘佳转债",
+          "stk_name": "湘佳股份",
+          "weight": 0.028571428571428574,
+          "close": 114.999,
+          "premium": 0.25751679873217137,
+          "double_low": 140.75067987321714,
+          "remain_yi": 6.398885
+        },
+        {
+          "symbol": "111017.SH",
+          "name": "蓝天转债",
+          "name_en": "蓝天转债",
+          "stk_name": "蓝天燃气",
+          "weight": 0.028571428571428574,
+          "close": 115.845,
+          "premium": 0.2867411570247933,
+          "double_low": 144.51911570247933,
+          "remain_yi": 6.71464
+        },
+        {
+          "symbol": "113659.SH",
+          "name": "莱克转债",
+          "name_en": "莱克转债",
+          "stk_name": "莱克电气",
+          "weight": 0.028571428571428574,
+          "close": 121.357,
+          "premium": 0.2349836509464227,
+          "double_low": 144.85536509464228,
+          "remain_yi": 11.9981
+        },
         {
           "symbol": "CASH",
           "name": "现金",
           "name_en": "Cash",
-          "weight": 1.0
+          "stk_name": "",
+          "weight": 0.19999999999999996,
+          "close": null,
+          "premium": null,
+          "double_low": null,
+          "remain_yi": null
         }
       ],
       "snapshot": {
         "date": "2026-11-27",
+        "signal_date": "2026-10-30",
+        "index_close": 433.45,
         "median_price": 123.449,
-        "mean_price": 131.19754485049836,
-        "median_premium": 0.4552620473605926,
-        "mean_premium": 0.5155591393804477,
-        "median_double_low": 165.6828214498728,
-        "mean_double_low": 169.36188363501446,
+        "median_premium": 0.6183389006072876,
+        "median_double_low": 193.475630848224,
         "n_price": 301,
-        "n_premium": 66,
-        "cheapness": 0.2222222222222222,
-        "double_low_percentile": 0.7777777777777778,
-        "signal_date": "2026-11-27"
+        "n_premium": 268,
+        "price_percentile": 0.5833333333333334,
+        "premium_percentile": 0.9722222222222222,
+        "double_low_percentile": 0.9444444444444444
       },
-      "position": 0.0,
-      "last_trade": "2025-10-31 卖出",
+      "position": 0.8,
+      "last_trade": "2025-10-31 降至八成",
       "trades": [
         {
-          "date": "2024-09-30",
-          "side": "buy",
-          "percentile": 0.0
+          "date": "2019-08-30",
+          "side": "cut",
+          "position": 0.8
+        },
+        {
+          "date": "2021-01-29",
+          "side": "restore",
+          "position": 1.0
+        },
+        {
+          "date": "2021-08-31",
+          "side": "cut",
+          "position": 0.8
+        },
+        {
+          "date": "2022-12-30",
+          "side": "restore",
+          "position": 1.0
+        },
+        {
+          "date": "2023-08-31",
+          "side": "cut",
+          "position": 0.8
+        },
+        {
+          "date": "2023-10-31",
+          "side": "restore",
+          "position": 1.0
         },
         {
           "date": "2025-10-31",
-          "side": "sell",
-          "percentile": 0.8333333333333334
-        }
-      ],
-      "quintiles": [
-        {
-          "factor": "median_price",
-          "quintile": 1,
-          "n": 7,
-          "mean_63d": 0.0437110300227734,
-          "median_63d": 0.04427527560658917
-        },
-        {
-          "factor": "median_price",
-          "quintile": 2,
-          "n": 8,
-          "mean_63d": 0.018399793643152,
-          "median_63d": 0.037540057467538634
-        },
-        {
-          "factor": "median_price",
-          "quintile": 3,
-          "n": 10,
-          "mean_63d": 0.022940997637364246,
-          "median_63d": 0.014786406531058893
-        },
-        {
-          "factor": "median_price",
-          "quintile": 4,
-          "n": 20,
-          "mean_63d": 0.026152607000767304,
-          "median_63d": 0.035032775325780086
-        },
-        {
-          "factor": "median_price",
-          "quintile": 5,
-          "n": 40,
-          "mean_63d": 0.007828258633778585,
-          "median_63d": 0.0038378354791730462
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 1,
-          "n": 12,
-          "mean_63d": 0.0404966082590728,
-          "median_63d": 0.04500159298169715
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 2,
-          "n": 9,
-          "mean_63d": 0.04364733601690977,
-          "median_63d": 0.04242411779221866
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 3,
-          "n": 15,
-          "mean_63d": 0.020003224339415905,
-          "median_63d": 0.008447006449403549
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 4,
-          "n": 16,
-          "mean_63d": 0.014240449774820897,
-          "median_63d": 0.0049575077339225615
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 5,
-          "n": 33,
-          "mean_63d": 0.003396579887737191,
-          "median_63d": 0.003091840015830183
-        },
-        {
-          "factor": "median_double_low",
-          "quintile": 1,
-          "n": 7,
-          "mean_63d": 0.06498425743661225,
-          "median_63d": 0.06500313479623832
-        },
-        {
-          "factor": "median_double_low",
-          "quintile": 2,
-          "n": 5,
-          "mean_63d": 0.03345246258479597,
-          "median_63d": 0.018638419423946617
-        },
-        {
-          "factor": "median_double_low",
-          "quintile": 3,
-          "n": 16,
-          "mean_63d": 0.013598043666361873,
-          "median_63d": 0.0181043668447477
-        },
-        {
-          "factor": "median_double_low",
-          "quintile": 4,
-          "n": 14,
-          "mean_63d": 0.012136006425382888,
-          "median_63d": 0.0041253389598564505
-        },
-        {
-          "factor": "median_double_low",
-          "quintile": 5,
-          "n": 43,
-          "mean_63d": 0.011840537615054552,
-          "median_63d": 0.008447006449403549
+          "side": "cut",
+          "position": 0.8
         }
       ],
       "yearly": [
         {
+          "year": 2019,
+          "strategy": 0.10968611150585628,
+          "benchmark": 0.0777404749437891,
+          "excess": 0.03194563656206717
+        },
+        {
           "year": 2020,
-          "strategy": 0.0,
-          "benchmark": 0.02994791666666563,
-          "excess": -0.02994791666666563
+          "strategy": 0.22178365062347183,
+          "benchmark": 0.05255637163842142,
+          "excess": 0.1692272789850504
         },
         {
           "year": 2021,
-          "strategy": 0.0,
-          "benchmark": 0.14684430613634292,
-          "excess": -0.14684430613634292
+          "strategy": 0.34594812991892465,
+          "benchmark": 0.1848221558512082,
+          "excess": 0.16112597406771645
         },
         {
           "year": 2022,
-          "strategy": 0.0,
-          "benchmark": -0.07021114220300173,
-          "excess": 0.07021114220300173
+          "strategy": -0.026257624710810723,
+          "benchmark": -0.10016728922703211,
+          "excess": 0.07390966451622138
         },
         {
           "year": 2023,
-          "strategy": 0.0,
-          "benchmark": -0.002735978112176518,
-          "excess": 0.002735978112176518
+          "strategy": 0.025307893962156713,
+          "benchmark": -0.004762389853817495,
+          "excess": 0.030070283815974208
         },
         {
           "year": 2024,
-          "strategy": 0.031026597166532444,
-          "benchmark": 0.05871056241426609,
-          "excess": -0.027683965247733644
+          "strategy": 0.19023003816073114,
+          "benchmark": 0.06082550730571401,
+          "excess": 0.12940453085501713
         },
         {
           "year": 2025,
-          "strategy": 0.16396812645763026,
-          "benchmark": 0.18018484927010614,
-          "excess": -0.01621672281247588
+          "strategy": 0.1873458166266524,
+          "benchmark": 0.1865592435353145,
+          "excess": 0.0007865730913378943
         },
         {
           "year": 2026,
-          "strategy": 0.0,
-          "benchmark": -0.10854131596281968,
-          "excess": 0.10854131596281968
+          "strategy": -0.05919799575473195,
+          "benchmark": -0.1188249644236633,
+          "excess": 0.05962696866893136
         }
       ],
       "metrics": {
-        "cagr": 0.027852129496306777,
-        "sharpe": 0.657229697205642,
-        "max_drawdown": -0.06445822454308126,
-        "final_nav": 1.2000820966319146,
-        "excess_cagr": -0.002545415460424749,
-        "ir": -0.07449321532446879,
-        "year_hit_rate": 0.42857142857142855
+        "cagr": 0.12834942170677355,
+        "sharpe": 1.1450113808825562,
+        "max_drawdown": -0.16979576861972767,
+        "final_nav": 2.4222977245169877,
+        "excess_cagr": 0.08811985426037938,
+        "ir": 1.1604335904639858,
+        "year_hit_rate": 1.0
       },
       "benchmark_metrics": {
-        "cagr": 0.030397544956731526,
-        "sharpe": 0.3476540084869434,
-        "max_drawdown": -0.21991114701130865,
-        "name": "一直持有可转债ETF",
-        "name_en": "Buy and hold CB ETF"
+        "cagr": 0.040229567446394165,
+        "sharpe": 0.4475218139040022,
+        "max_drawdown": -0.21849274060769353,
+        "name": "中证转债",
+        "name_en": "CSI convertible bond"
       },
-      "note_zh": "规则：双低中位数相对过去 36 个月末，连续两个月 ≤20% 分位买入 511380，连续两个月 ≥80% 分位卖出，中间不动。2019-07 以来只有一笔，2024-09-30 买、2025-10-31 卖。这笔持有可转债 ETF 约 +20%、最大回撤约 -6%；同期沪深300 ETF 约 +15%、最大回撤约 -16%。相对一直持有可转债 ETF，整段收益没有更高，主要是回撤更浅。当前为空仓。",
-      "note_en": "Rule: versus the prior 36 month-ends of the double-low median, buy 511380 after two straight months at or below the 20th percentile, and sell after two straight months at or above the 80th. Otherwise keep the position. Since Jul 2019 there is one round trip, bought 2024-09-30 and sold 2025-10-31. That hold made about +20% in the convertible ETF with a drawdown near -6%, versus about +15% and -16% for the CSI 300 ETF. Versus always holding the convertible ETF, the rule does not add return; it mainly shortens the drawdown. The book is in cash.",
+      "note_zh": "规则已锁定：等权持有双低值最低的 10%，每月第三个周五换券。双低中位数连续两个月站上过去 36 个月的 80% 分位，仓位降到 80%；连续两个月回到 80% 分位以下，恢复满仓。单边成本 10bp。自 2019-07-31 起年化 12.8%，夏普 1.15，最大回撤 -17.0%。当前总仓位 80%。估值日 2026-11-27，信号月 2026-10-30。",
+      "note_en": "Locked rule: equal-weight the cheapest 10% by double-low, refreshed on the third Friday. After two straight month-ends with the double-low median at or above the 80th percentile of the prior 36 months, cut the book to 80%. After two straight month-ends back below the 80th, restore full weight. One-way cost is 10 bps. Since 2019-07-31: CAGR 12.8%, Sharpe 1.15, max drawdown -17.0%. Current gross exposure 80%. Levels as of 2026-11-27, signal month 2026-10-30.",
       "nav_src": "nav/cb.json",
-      "nav_points": 1612
+      "nav_points": 1777
     }
   }
 }
