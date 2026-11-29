@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).resolve().parents[1] / "data" / "strategies.json"
 NAV_DIR = Path(__file__).resolve().parents[1] / "data" / "nav"
-DATA_VERSION = 27
+DATA_VERSION = 28
 SRC = ROOT / "src"
 WEB_DIR = Path(__file__).resolve().parents[1]
 INDEX_HTML = WEB_DIR / "index.html"
@@ -1282,78 +1282,172 @@ def build_equity() -> dict:
     }
 
 
+def _cb_band_position(signals):
+    """20th-percentile buy / 80th-percentile sell, two month-ends in a row."""
+    position = 0
+    cheap_streak = 0
+    rich_streak = 0
+    weights = {}
+    trades = []
+    for date, row in signals.dropna(subset=["median_double_low_pct"]).sort_index().iterrows():
+        percentile = float(row["median_double_low_pct"])
+        cheap_streak = cheap_streak + 1 if percentile <= 0.20 else 0
+        rich_streak = rich_streak + 1 if percentile >= 0.80 else 0
+        previous = position
+        if cheap_streak >= 2:
+            position = 1
+        if rich_streak >= 2:
+            position = 0
+        weights[date] = position
+        if position != previous:
+            trades.append(
+                {
+                    "date": date.date().isoformat(),
+                    "side": "buy" if position == 1 else "sell",
+                    "percentile": percentile,
+                }
+            )
+    return weights, trades
+
+
 def build_cb() -> dict:
+    import math
+
     import pandas as pd
 
     summary_path = RESULTS / "cb_fund_valuation" / "summary.json"
-    nav_path = RESULTS / "cb_fund_valuation" / "nav.csv"
-    if not summary_path.exists() or not nav_path.exists():
+    signal_path = RESULTS / "cb_fund_valuation" / "month_end_signals.csv"
+    etf_path = ROOT / "data" / "raw" / "cb" / "etf_511380_ak.csv"
+    if not summary_path.exists() or not signal_path.exists() or not etf_path.exists():
         raise FileNotFoundError(
             "Convertible-fund valuation tracker is missing. "
             "Run src/qtlight/cb_fund_valuation_research.py first."
         )
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     latest = summary["latest"]
-    binary = summary["binary"]
-    nav = pd.read_csv(nav_path, parse_dates=["date"]).sort_values("date")
+    signals = pd.read_csv(signal_path, parse_dates=["date"]).set_index("date").sort_index()
+    etf_frame = pd.read_csv(etf_path)
+    etf = pd.Series(
+        pd.to_numeric(etf_frame["收盘"], errors="coerce").to_numpy(),
+        index=pd.to_datetime(etf_frame["日期"]),
+    ).dropna().sort_index()
+    etf = etf[~etf.index.duplicated(keep="last")]
+    weights, trades = _cb_band_position(signals)
+    weight_on = pd.Series(weights).sort_index()
+    dates = etf.index[etf.index >= etf.index[0]]
+    returns = etf.pct_change()
+    weight = 0.0
+    nav = 1.0
+    hold = 1.0
     rows = []
-    for record in nav.itertuples(index=False):
+    for day in dates:
+        day_return = float(returns.loc[day]) if day in returns.index and pd.notna(returns.loc[day]) else 0.0
+        nav *= 1 + weight * day_return
+        hold *= 1 + day_return
+        if day in weight_on.index:
+            new_weight = float(weight_on.loc[day])
+            nav *= 1 - abs(new_weight - weight) * 0.0005
+            weight = new_weight
         rows.append(
             {
-                "date": record.date.date().isoformat(),
-                "strategy_nav": None if pd.isna(record.binary) else float(record.binary),
-                "benchmark_nav": None if pd.isna(record.buy_hold) else float(record.buy_hold),
+                "date": day.date().isoformat(),
+                "strategy_nav": nav,
+                "benchmark_nav": hold,
             }
         )
-    weight = float(summary["position"]["binary"])
-    if weight >= 1:
+
+    def _cagr(series_end: float, years: float) -> float:
+        return series_end ** (1 / years) - 1 if years > 0 else float("nan")
+
+    years = (dates[-1] - dates[0]).days / 365.25
+    strategy_nav = pd.Series([row["strategy_nav"] for row in rows], index=dates)
+    bench_nav = pd.Series([row["benchmark_nav"] for row in rows], index=dates)
+    strategy_ret = strategy_nav.pct_change().dropna()
+    bench_ret = bench_nav.pct_change().dropna()
+    excess = strategy_ret - bench_ret.reindex(strategy_ret.index).fillna(0.0)
+
+    def _sharpe(ret: pd.Series) -> float:
+        if ret.std() == 0 or len(ret) < 2:
+            return float("nan")
+        return float(ret.mean() / ret.std() * math.sqrt(252))
+
+    def _mdd(series: pd.Series) -> float:
+        return float((series / series.cummax() - 1).min())
+
+    def _year_return(series: pd.Series, year: int) -> float | None:
+        chunk = series[series.index.year == year]
+        if len(chunk) < 40:
+            return None
+        prior = series[series.index < chunk.index[0]]
+        base = float(prior.iloc[-1]) if len(prior) else float(chunk.iloc[0])
+        return float(chunk.iloc[-1] / base - 1)
+
+    yearly = []
+    for year in sorted(set(dates.year)):
+        strategy_year = _year_return(strategy_nav, year)
+        bench_year = _year_return(bench_nav, year)
+        if strategy_year is None or bench_year is None:
+            continue
+        yearly.append(
+            {
+                "year": int(year),
+                "strategy": strategy_year,
+                "benchmark": bench_year,
+                "excess": strategy_year - bench_year,
+            }
+        )
+    current_weight = float(weight_on.iloc[-1]) if len(weight_on) else 0.0
+    if current_weight >= 1:
         holdings = [{"symbol": "511380", "name": "可转债ETF", "name_en": "CB ETF", "weight": 1.0}]
     else:
         holdings = [{"symbol": "CASH", "name": "现金", "name_en": "Cash", "weight": 1.0}]
-    bench = binary.get("benchmark") or {}
+    last_trade = trades[-1]["date"] + (" 买入" if trades[-1]["side"] == "buy" else " 卖出") if trades else ""
     return {
         "id": "cb",
-        "featured_variant": "median_double_low_timing",
-        "latest_rebalance": latest["signal_date"],
+        "featured_variant": "double_low_p20_p80_36m",
+        "latest_rebalance": trades[-1]["date"] if trades else latest["signal_date"],
         "holdings_as_of": latest["date"],
-        "nav_start": binary.get("start"),
-        "backtest_end": binary.get("end"),
+        "nav_start": dates[0].date().isoformat(),
+        "backtest_end": dates[-1].date().isoformat(),
         "cost_bps": 5,
         "holdings": holdings,
         "snapshot": latest,
-        "position_binary": summary["position"]["binary"],
-        "position_addon": summary["position"]["addon"],
+        "position": current_weight,
+        "last_trade": last_trade,
+        "trades": trades,
         "quintiles": summary["quintiles"],
-        "spread_63d": summary["spread_63d"],
-        "verdict": summary["verdict"],
-        "yearly": summary["binary_yearly"],
+        "yearly": yearly,
         "metrics": {
-            "cagr": binary.get("cagr"),
-            "sharpe": binary.get("sharpe"),
-            "max_drawdown": binary.get("max_drawdown"),
-            "final_nav": binary.get("final_nav"),
-            "excess_cagr": binary.get("excess_cagr"),
-            "ir": binary.get("ir"),
-            "year_hit_rate": binary.get("year_hit_rate"),
+            "cagr": _cagr(float(strategy_nav.iloc[-1]), years),
+            "sharpe": _sharpe(strategy_ret),
+            "max_drawdown": _mdd(strategy_nav),
+            "final_nav": float(strategy_nav.iloc[-1]),
+            "excess_cagr": _cagr(float(strategy_nav.iloc[-1]), years) - _cagr(float(bench_nav.iloc[-1]), years),
+            "ir": float(excess.mean() / excess.std() * math.sqrt(252)) if excess.std() else None,
+            "year_hit_rate": (
+                sum(1 for row in yearly if row["excess"] > 0) / len(yearly) if yearly else None
+            ),
         },
         "benchmark_metrics": {
-            "cagr": bench.get("cagr"),
-            "sharpe": bench.get("sharpe"),
-            "max_drawdown": bench.get("max_drawdown"),
+            "cagr": _cagr(float(bench_nav.iloc[-1]), years),
+            "sharpe": _sharpe(bench_ret),
+            "max_drawdown": _mdd(bench_nav),
             "name": "一直持有可转债ETF",
             "name_en": "Buy and hold CB ETF",
         },
         "note_zh": (
-            "便宜月份之后 63 个交易日，ETF 平均收益更高：双低最便宜一档约 +6.1%，最贵一档约 -0.6%。"
-            "把信号做成满仓或空仓之后，2021-10 至 2026-11 年化只比一直持有高约 0.6 个百分点，信息比率接近 0。"
-            "规则多数时间在现金里，回撤从约 -22% 收到约 -6%，但 2025 年的上涨基本错过了。"
-            "今天溢价样本只有几十只已核对转股价的债券，价格中位数（约 300 只）更稳。"
+            "规则：双低中位数相对过去 36 个月末，连续两个月 ≤20% 分位买入 511380，"
+            "连续两个月 ≥80% 分位卖出，中间不动。"
+            "2019-07 以来只有一笔，2024-09-30 买、2025-10-31 卖。"
+            "这笔持有可转债 ETF 约 +20%、最大回撤约 -6%；同期沪深300 ETF 约 +15%、最大回撤约 -16%。"
+            "相对一直持有可转债 ETF，整段收益没有更高，主要是回撤更浅。当前为空仓。"
         ),
         "note_en": (
-            "The next 63 sessions of the ETF are stronger after cheap months: about +6.1% in the cheapest double-low bucket and about -0.6% in the richest. "
-            "A full-in or cash rule from Oct 2021 to Nov 2026 beats buy-and-hold by only about 0.6 percentage point a year, with an information ratio near zero. "
-            "It is usually in cash, so the drawdown shrinks from about -22% to about -6%, and it misses most of the 2025 rally. "
-            "Today's premium uses only the bonds with a checked conversion price; the price median, from about 300 bonds, is the sturdier reading."
+            "Rule: versus the prior 36 month-ends of the double-low median, buy 511380 after two straight months at or below the 20th percentile, "
+            "and sell after two straight months at or above the 80th. Otherwise keep the position. "
+            "Since Jul 2019 there is one round trip, bought 2024-09-30 and sold 2025-10-31. "
+            "That hold made about +20% in the convertible ETF with a drawdown near -6%, versus about +15% and -16% for the CSI 300 ETF. "
+            "Versus always holding the convertible ETF, the rule does not add return; it mainly shortens the drawdown. The book is in cash."
         ),
         "nav": rows,
     }

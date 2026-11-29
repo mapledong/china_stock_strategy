@@ -1,6 +1,6 @@
 {
-  "data_version": 27,
-  "generated_at": "2026-11-29 11:22",
+  "data_version": 28,
+  "generated_at": "2026-11-29 11:35",
   "strategy_order": [
     "composite",
     "etf",
@@ -1600,10 +1600,10 @@
     },
     "cb": {
       "id": "cb",
-      "featured_variant": "median_double_low_timing",
-      "latest_rebalance": "2026-11-27",
+      "featured_variant": "double_low_p20_p80_36m",
+      "latest_rebalance": "2025-10-31",
       "holdings_as_of": "2026-11-27",
-      "nav_start": "2021-10-29",
+      "nav_start": "2020-04-07",
       "backtest_end": "2026-11-27",
       "cost_bps": 5,
       "holdings": [
@@ -1628,177 +1628,191 @@
         "double_low_percentile": 0.7777777777777778,
         "signal_date": "2026-11-27"
       },
-      "position_binary": 0.0,
-      "position_addon": 0.5,
+      "position": 0.0,
+      "last_trade": "2025-10-31 卖出",
+      "trades": [
+        {
+          "date": "2024-09-30",
+          "side": "buy",
+          "percentile": 0.0
+        },
+        {
+          "date": "2025-10-31",
+          "side": "sell",
+          "percentile": 0.8333333333333334
+        }
+      ],
       "quintiles": [
         {
           "factor": "median_price",
           "quintile": 1,
           "n": 7,
-          "mean_63d": 0.041096475728742705,
-          "median_63d": 0.03675655707425207
+          "mean_63d": 0.0437110300227734,
+          "median_63d": 0.04427527560658917
         },
         {
           "factor": "median_price",
           "quintile": 2,
-          "n": 6,
-          "mean_63d": 0.017354471561317735,
-          "median_63d": 0.04016241701462686
+          "n": 8,
+          "mean_63d": 0.018399793643152,
+          "median_63d": 0.037540057467538634
         },
         {
           "factor": "median_price",
           "quintile": 3,
+          "n": 10,
+          "mean_63d": 0.022940997637364246,
+          "median_63d": 0.014786406531058893
+        },
+        {
+          "factor": "median_price",
+          "quintile": 4,
+          "n": 20,
+          "mean_63d": 0.026152607000767304,
+          "median_63d": 0.035032775325780086
+        },
+        {
+          "factor": "median_price",
+          "quintile": 5,
+          "n": 40,
+          "mean_63d": 0.007828258633778585,
+          "median_63d": 0.0038378354791730462
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 1,
+          "n": 12,
+          "mean_63d": 0.0404966082590728,
+          "median_63d": 0.04500159298169715
+        },
+        {
+          "factor": "median_premium",
+          "quintile": 2,
           "n": 9,
-          "mean_63d": 0.015176425268413575,
-          "median_63d": 0.013352323304254954
+          "mean_63d": 0.04364733601690977,
+          "median_63d": 0.04242411779221866
         },
         {
-          "factor": "median_price",
-          "quintile": 4,
+          "factor": "median_premium",
+          "quintile": 3,
           "n": 15,
-          "mean_63d": 0.009625041295534587,
-          "median_63d": 0.005259404528436429
-        },
-        {
-          "factor": "median_price",
-          "quintile": 5,
-          "n": 21,
-          "mean_63d": -0.004096751198062394,
-          "median_63d": -0.01378571428571429
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 1,
-          "n": 10,
-          "mean_63d": 0.045823112184188594,
-          "median_63d": 0.05115617130439232
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 2,
-          "n": 7,
-          "mean_63d": 0.04214395269476433,
-          "median_63d": 0.037895048479017035
-        },
-        {
-          "factor": "median_premium",
-          "quintile": 3,
-          "n": 5,
-          "mean_63d": -0.013921988086070392,
-          "median_63d": -0.008976002930939586
+          "mean_63d": 0.020003224339415905,
+          "median_63d": 0.008447006449403549
         },
         {
           "factor": "median_premium",
           "quintile": 4,
-          "n": 10,
-          "mean_63d": -0.0018917723710526247,
-          "median_63d": 0.0030062062044287075
+          "n": 16,
+          "mean_63d": 0.014240449774820897,
+          "median_63d": 0.0049575077339225615
         },
         {
           "factor": "median_premium",
           "quintile": 5,
-          "n": 26,
-          "mean_63d": -0.002999126746377769,
-          "median_63d": -0.009770494031649535
+          "n": 33,
+          "mean_63d": 0.003396579887737191,
+          "median_63d": 0.003091840015830183
         },
         {
           "factor": "median_double_low",
           "quintile": 1,
           "n": 7,
-          "mean_63d": 0.06084775195010818,
-          "median_63d": 0.06754086581641805
+          "mean_63d": 0.06498425743661225,
+          "median_63d": 0.06500313479623832
         },
         {
           "factor": "median_double_low",
           "quintile": 2,
           "n": 5,
-          "mean_63d": 0.030425028304914024,
-          "median_63d": 0.01973124681068228
+          "mean_63d": 0.03345246258479597,
+          "median_63d": 0.018638419423946617
         },
         {
           "factor": "median_double_low",
           "quintile": 3,
-          "n": 13,
-          "mean_63d": 0.005271861498510478,
-          "median_63d": 0.004828277307096673
+          "n": 16,
+          "mean_63d": 0.013598043666361873,
+          "median_63d": 0.0181043668447477
         },
         {
           "factor": "median_double_low",
           "quintile": 4,
-          "n": 10,
-          "mean_63d": 0.007217055912422665,
-          "median_63d": 0.0030062062044287075
+          "n": 14,
+          "mean_63d": 0.012136006425382888,
+          "median_63d": 0.0041253389598564505
         },
         {
           "factor": "median_double_low",
           "quintile": 5,
-          "n": 23,
-          "mean_63d": -0.005740449244419748,
-          "median_63d": -0.01378571428571429
+          "n": 43,
+          "mean_63d": 0.011840537615054552,
+          "median_63d": 0.008447006449403549
         }
       ],
-      "spread_63d": {
-        "double_low": 0.06658820119452792,
-        "price": 0.0451932269268051,
-        "premium": 0.048822238930566364
-      },
-      "verdict": {
-        "valuation_predicts": 1,
-        "binary_beats_hold": 0,
-        "addon_beats_hold": 0
-      },
       "yearly": [
+        {
+          "year": 2020,
+          "strategy": 0.0,
+          "benchmark": 0.02994791666666563,
+          "excess": -0.02994791666666563
+        },
+        {
+          "year": 2021,
+          "strategy": 0.0,
+          "benchmark": 0.14684430613634292,
+          "excess": -0.14684430613634292
+        },
         {
           "year": 2022,
           "strategy": 0.0,
-          "benchmark": -0.07304083185391719,
-          "excess": 0.07304083185391719
+          "benchmark": -0.07021114220300173,
+          "excess": 0.07021114220300173
         },
         {
           "year": 2023,
           "strategy": 0.0,
-          "benchmark": -0.006451026712703478,
-          "excess": 0.006451026712703478
+          "benchmark": -0.002735978112176518,
+          "excess": 0.002735978112176518
         },
         {
           "year": 2024,
-          "strategy": 0.09900105872740572,
-          "benchmark": 0.058226691042047696,
-          "excess": 0.040774367685358026
+          "strategy": 0.031026597166532444,
+          "benchmark": 0.05871056241426609,
+          "excess": -0.027683965247733644
         },
         {
           "year": 2025,
-          "strategy": 0.1043103591656862,
-          "benchmark": 0.1894315312962478,
-          "excess": -0.08512117213056158
+          "strategy": 0.16396812645763026,
+          "benchmark": 0.18018484927010614,
+          "excess": -0.01621672281247588
         },
         {
           "year": 2026,
-          "strategy": -0.05907937797208174,
-          "benchmark": -0.1215290299314834,
-          "excess": 0.062449651959401664
+          "strategy": 0.0,
+          "benchmark": -0.10854131596281968,
+          "excess": 0.10854131596281968
         }
       ],
       "metrics": {
-        "cagr": 0.02490213351714221,
-        "sharpe": 0.4788937314911197,
-        "max_drawdown": -0.05907937797208174,
-        "final_nav": 1.133059800846146,
-        "excess_cagr": 0.006216746876062107,
-        "ir": 0.02041484559344141,
-        "year_hit_rate": 0.8
+        "cagr": 0.027852129496306777,
+        "sharpe": 0.657229697205642,
+        "max_drawdown": -0.06445822454308126,
+        "final_nav": 1.2000820966319146,
+        "excess_cagr": -0.002545415460424749,
+        "ir": -0.07449321532446879,
+        "year_hit_rate": 0.42857142857142855
       },
       "benchmark_metrics": {
-        "cagr": 0.018685386641080104,
-        "sharpe": 0.23009538076142186,
-        "max_drawdown": -0.21991114701130954,
+        "cagr": 0.030397544956731526,
+        "sharpe": 0.3476540084869434,
+        "max_drawdown": -0.21991114701130865,
         "name": "一直持有可转债ETF",
         "name_en": "Buy and hold CB ETF"
       },
-      "note_zh": "便宜月份之后 63 个交易日，ETF 平均收益更高：双低最便宜一档约 +6.1%，最贵一档约 -0.6%。把信号做成满仓或空仓之后，2021-10 至 2026-11 年化只比一直持有高约 0.6 个百分点，信息比率接近 0。规则多数时间在现金里，回撤从约 -22% 收到约 -6%，但 2025 年的上涨基本错过了。今天溢价样本只有几十只已核对转股价的债券，价格中位数（约 300 只）更稳。",
-      "note_en": "The next 63 sessions of the ETF are stronger after cheap months: about +6.1% in the cheapest double-low bucket and about -0.6% in the richest. A full-in or cash rule from Oct 2021 to Nov 2026 beats buy-and-hold by only about 0.6 percentage point a year, with an information ratio near zero. It is usually in cash, so the drawdown shrinks from about -22% to about -6%, and it misses most of the 2025 rally. Today's premium uses only the bonds with a checked conversion price; the price median, from about 300 bonds, is the sturdier reading.",
+      "note_zh": "规则：双低中位数相对过去 36 个月末，连续两个月 ≤20% 分位买入 511380，连续两个月 ≥80% 分位卖出，中间不动。2019-07 以来只有一笔，2024-09-30 买、2025-10-31 卖。这笔持有可转债 ETF 约 +20%、最大回撤约 -6%；同期沪深300 ETF 约 +15%、最大回撤约 -16%。相对一直持有可转债 ETF，整段收益没有更高，主要是回撤更浅。当前为空仓。",
+      "note_en": "Rule: versus the prior 36 month-ends of the double-low median, buy 511380 after two straight months at or below the 20th percentile, and sell after two straight months at or above the 80th. Otherwise keep the position. Since Jul 2019 there is one round trip, bought 2024-09-30 and sold 2025-10-31. That hold made about +20% in the convertible ETF with a drawdown near -6%, versus about +15% and -16% for the CSI 300 ETF. Versus always holding the convertible ETF, the rule does not add return; it mainly shortens the drawdown. The book is in cash.",
       "nav_src": "nav/cb.json",
-      "nav_points": 1233
+      "nav_points": 1612
     }
   }
 }

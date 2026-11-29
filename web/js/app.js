@@ -76,14 +76,14 @@ const I18N = {
     "equity.guide1.desc": "anns_d 遍历 5,288 只股票；股权激励保留草案/预案/首次授予；员工持股严格匹配「YYYY年/第N期员工持股计划（草案）」，剔除过户/持有人会议/法律意见等程序性公告。",
     "equity.guide2.title": "最优持有 9–12 个月",
     "equity.guide2.desc": "strict core 约 3,400 事件、770 只有价样本：12M 平均超额 ~+11.9%（t≈8.7）；9M ~+9.7%（t≈8.5）。中位数超额仍为负，需分散持仓。",
-    "cb.actionTitle": "用全市场双低中位数决定是否持有可转债 ETF",
-    "cb.actionDesc": "月末比较转债价格中位数、溢价中位数和双低中位数与过去最多 36 个月。双低便宜程度达到 60% 以上则满仓 511380，否则持有现金。",
+    "cb.actionTitle": "双低中位数落到 20% 分位才买可转债 ETF",
+    "cb.actionDesc": "每月末用过去 36 个月重算分位。连续两个月 ≤20% 分位，收盘买入 511380；连续两个月 ≥80% 分位，收盘卖出。中间仓位不动。",
     "cb.guide1.title": "每个交易日汇总全市场",
     "cb.guide1.desc": "价格中位数用当天有成交的转债。溢价和双低只用已经拿到转股价调整记录的转债，避免用过期的初始转股价把溢价算高。",
-    "cb.guide2.title": "月末才调 ETF 仓位",
-    "cb.guide2.desc": "双低中位数比自己过去最多 36 个月更便宜（便宜程度 ≥ 60%）就在收盘买入 511380，否则换成现金。新仓位从下一交易日开始算收益，换仓成本 5bp。",
-    "cb.guide3.title": "这是基金温度计，不是逐只选债",
-    "cb.guide3.desc": "便宜月份之后一个季度，ETF 平均收益更高。但空仓规则经常错过上涨，超额年化很小，主要差别是回撤更浅。",
+    "cb.guide2.title": "20% 买，80% 卖，连续两个月",
+    "cb.guide2.desc": "分位数相对过去 36 个月末。连续两个月落在 20% 分位或更低才买入 511380，连续两个月达到 80% 分位或更高才卖出。中间不因为单月穿越而换仓，换仓成本 5bp。",
+    "cb.guide3.title": "这一版是大择时",
+    "cb.guide3.desc": "2019-07 至 2026-11 只有一笔：2024-09-30 买入，2025-10-31 卖出。这段可转债 ETF 涨了约 20%，回撤约 -6%，同期沪深300 ETF 涨了约 15%、回撤约 -16%。整段相对一直持有可转债 ETF，收益没有更高，差别主要是回撤更浅。",
     "cb.benchmark": "可投等权",
     "cb.etf": "转债ETF",
     "cb.variants": "同一套规则下的对照组合",
@@ -205,14 +205,14 @@ const I18N = {
     "equity.guide1.desc": "anns_d across 5,288 listings; equity incentive keeps draft/plan/first grant; ESOP requires 「YYYY/phase N employee stock plan (draft)」 only.",
     "equity.guide2.title": "Optimal hold: 9–12 months",
     "equity.guide2.desc": "~3,400 strict-core events, 770 priced symbols: 12M mean excess ~+11.9% (t≈8.7); 9M ~+9.7% (t≈8.5). Median excess stays negative — diversify.",
-    "cb.actionTitle": "Own the convertible ETF when the market double-low median is cheap",
-    "cb.actionDesc": "At month-end, rank median price, premium, and double-low against the prior 36 months. Hold 511380 when double-low cheapness is at least 60%; otherwise hold cash.",
+    "cb.actionTitle": "Buy the convertible ETF only at the 20th percentile",
+    "cb.actionDesc": "Each month-end, rank the double-low median on the prior 36 months. Buy 511380 after two straight months at or below the 20th percentile. Sell after two straight months at or above the 80th. Otherwise keep the position.",
     "cb.guide1.title": "Summarize the market each session",
     "cb.guide1.desc": "The price median uses every bond that traded. Premium and double-low use only bonds with a retrieved conversion-price history, so a stale initial price does not inflate the premium.",
-    "cb.guide2.title": "Change the ETF weight at month-end",
-    "cb.guide2.desc": "Buy 511380 at the close when double-low cheapness is at least 60% versus the prior 36 months; otherwise hold cash. The new weight earns the next session. A switch costs 5 bps.",
-    "cb.guide3.title": "A fund thermometer, not a bond-picking book",
-    "cb.guide3.desc": "The following quarter of the ETF is stronger after cheap months. Sitting in cash also misses rallies, so excess CAGR stays small. The visible difference is a shallower drawdown.",
+    "cb.guide2.title": "20th to buy, 80th to sell, two months running",
+    "cb.guide2.desc": "The percentile uses the prior 36 month-ends. Buy 511380 after two straight months at or below the 20th percentile, and sell after two straight months at or above the 80th. A one-month cross does not trade. A switch costs 5 bps.",
+    "cb.guide3.title": "This version is a slow timing rule",
+    "cb.guide3.desc": "From Jul 2019 to Nov 2026 there is one round trip: buy on 2024-09-30, sell on 2025-10-31. The convertible ETF rose about 20% with a drawdown near -6%. The CSI 300 ETF rose about 15% with a drawdown near -16% over that same hold. Versus always holding the convertible ETF, the rule does not add return; it mainly shortens the drawdown.",
     "cb.benchmark": "Investable EW",
     "cb.etf": "CB ETF",
     "cb.variants": "Pre-specified variants under the same cost model",
@@ -277,7 +277,7 @@ const ETF_NAMES_EN = {
   "HYDRO_EQ": "Hydro Equal-Weight",
 };
 
-const APP_VERSION = 27;
+const APP_VERSION = 28;
 
 const STOCK_NAMES_EN = {
   "300124": "Inovance Technology",
@@ -1398,14 +1398,14 @@ function renderCbPanel(s) {
         <div class="metric"><div class="metric-value">${fmtPctOrDash(snap.mean_premium, 1)}</div><div class="metric-label">${lang === "zh" ? "溢价平均数" : "Mean premium"}</div></div>
       </div>
       <p class="note-text">${lang === "zh"
-        ? `双低中位数 ${fmtNumOrDash(snap.median_double_low, 1)}，处于自身历史的 ${fmtPctOrDash(snap.double_low_percentile, 0)} 分位（越高越贵）。便宜程度 ${fmtPctOrDash(snap.cheapness, 0)}。二元规则仓位 ${fmtPctOrDash(s.position_binary, 0)}，半仓底仓规则 ${fmtPctOrDash(s.position_addon, 0)}。`
-        : `Median double-low ${fmtNumOrDash(snap.median_double_low, 1)} is at the ${fmtPctOrDash(snap.double_low_percentile, 0)} percentile of its own history (higher means richer). Cheapness ${fmtPctOrDash(snap.cheapness, 0)}. Binary weight ${fmtPctOrDash(s.position_binary, 0)}, add-on weight ${fmtPctOrDash(s.position_addon, 0)}.`}</p>
+        ? `双低中位数 ${fmtNumOrDash(snap.median_double_low, 1)}，过去 36 个月的 ${fmtPctOrDash(snap.double_low_percentile, 0)} 分位（越高越贵）。当前仓位 ${fmtPctOrDash(s.position, 0)}。上一笔 ${s.last_trade || "—"}。`
+        : `Median double-low ${fmtNumOrDash(snap.median_double_low, 1)} is at the ${fmtPctOrDash(snap.double_low_percentile, 0)} percentile of the prior 36 months (higher means richer). Current weight ${fmtPctOrDash(s.position, 0)}. Last trade ${s.last_trade || "—"}.`}</p>
     </div>
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">${t("common.performance")}</h3>
-          <span class="card-subtitle">${lang === "zh" ? "贵了空仓 / 便宜满仓" : "Cash when rich, ETF when cheap"}</span>
+          <span class="card-subtitle">${lang === "zh" ? "20% 分位买入 / 80% 分位卖出" : "Buy at the 20th, sell at the 80th"}</span>
         </div>
         ${renderMetrics(s.metrics, s.benchmark_metrics)}
         <p class="card-subtitle">IR ${fmtNumOrDash(s.metrics?.ir, 2)} · ${lang === "zh" ? "分年超额胜率" : "Positive-excess years"} ${fmtPctOrDash(s.metrics?.year_hit_rate, 0)} · ${t("common.cost")}: ${s.cost_bps} ${t("common.bps")}</p>
