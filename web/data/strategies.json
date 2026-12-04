@@ -1,6 +1,6 @@
 {
   "data_version": 32,
-  "generated_at": "2026-12-03 19:25",
+  "generated_at": "2026-12-04 17:05",
   "strategy_order": [
     "composite",
     "etf",
@@ -1192,24 +1192,24 @@
       "featured_variant": "6M skip 1M",
       "execution_note": "Month-end momentum ranking; trades execute on the next month's first trading day at 50/50 when the selected ETF set changes; weights drift naturally otherwise with no monthly rebalance.",
       "latest_rebalance": "2026-12-01",
-      "holdings_as_of": "2026-12-03",
+      "holdings_as_of": "2026-12-04",
       "holdings": [
         {
           "symbol": "HYDRO_EQ",
           "name": "水电等权",
-          "weight": 0.5009917935458622,
+          "weight": 0.5018503642955602,
           "name_en": "Hydro Equal-Weight"
         },
         {
           "symbol": "510880",
           "name": "红利",
-          "weight": 0.4990082064541377,
+          "weight": 0.4981496357044397,
           "name_en": "Dividend ETF"
         }
       ],
       "cash_weight": 1.1102230246251565e-16,
       "projected_month_end": {
-        "signal_date": "2026-12-03",
+        "signal_date": "2026-12-04",
         "month": "2026-12",
         "holdings": [
           {
@@ -1237,29 +1237,29 @@
           {
             "symbol": "510880",
             "name": "红利",
-            "weight": 0.4990082064541377,
+            "weight": 0.4981496357044397,
             "name_en": "Dividend ETF"
           }
         ],
         "unchanged": false
       },
       "metrics": {
-        "cagr": 0.09027013037996579,
-        "sharpe": 0.3990010716230524,
+        "cagr": 0.09023572740443919,
+        "sharpe": 0.3989377933362366,
         "max_drawdown": -0.34607965367102356,
-        "final_nav": 2.223463417463845,
-        "turnover_per_year": 6.1663109035154795
+        "final_nav": 2.2233406513641385,
+        "turnover_per_year": 6.164485471039601
       },
       "benchmark_metrics": {
-        "cagr": 0.0058829140820237935,
-        "sharpe": 0.03080112597626911,
+        "cagr": 0.004422076547228704,
+        "sharpe": 0.02315136114449126,
         "max_drawdown": -0.456026204848647,
-        "final_nav": 1.0557299489291223
+        "final_nav": 1.0416512952683292
       },
       "nav_start": "2017-09-01",
       "cost_bps": 30.0,
       "backtest_start": "2017-09-01",
-      "backtest_end": "2026-12-03",
+      "backtest_end": "2026-12-04",
       "universe": {
         "513050": "中概互联",
         "159928": "消费",
@@ -1271,7 +1271,7 @@
         "HYDRO_EQ": "水电等权"
       },
       "nav_src": "nav/etf.json",
-      "nav_points": 2245
+      "nav_points": 2246
     },
     "ah": {
       "id": "ah",
@@ -2376,6 +2376,13 @@
       ],
       "watchlist": [
         {
+          "symbol": "300124",
+          "name": "汇川技术",
+          "name_en": "Inovance Technology",
+          "announcement_time": "2026-12-04",
+          "title": "关于第八期股权激励计划所涉首次授予股票期权登记完成的公告"
+        },
+        {
           "symbol": "600438",
           "name": "通威股份",
           "name_en": "Tongwei",
@@ -2416,58 +2423,9 @@
           "name_en": "福斯特",
           "announcement_time": "2026-10-10",
           "title": "福斯特第五期员工持股计划（草案）"
-        },
-        {
-          "symbol": "300750",
-          "name": "宁德时代",
-          "name_en": "CATL",
-          "announcement_time": "2026-09-30",
-          "title": "《2026年A股第二期员工持股计划（草案）》"
-        },
-        {
-          "symbol": "601021",
-          "name": "春秋航空",
-          "name_en": "春秋航空",
-          "announcement_time": "2026-09-30",
-          "title": "春秋航空2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "300474",
-          "name": "景嘉微",
-          "name_en": "景嘉微",
-          "announcement_time": "2026-09-24",
-          "title": "2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "002120",
-          "name": "韵达股份",
-          "name_en": "韵达股份",
-          "announcement_time": "2026-09-15",
-          "title": "2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "002601",
-          "name": "龙佰集团",
-          "name_en": "龙蟒佰利",
-          "announcement_time": "2026-09-15",
-          "title": "第三期员工持股计划（草案）"
-        },
-        {
-          "symbol": "600516",
-          "name": "方大炭素",
-          "name_en": "方大炭素",
-          "announcement_time": "2026-09-03",
-          "title": "方大炭素2026年员工持股计划（草案）"
-        },
-        {
-          "symbol": "300124",
-          "name": "汇川技术",
-          "name_en": "Inovance Technology",
-          "announcement_time": "2026-09-02",
-          "title": "关于第六期股权激励计划首次授予部分股票期权注销完成的公告"
         }
       ],
-      "watchlist_month": "2026-11-30",
+      "watchlist_month": "2026-12-31",
       "projected_month_end": {
         "signal_date": "2026-12-03",
         "month": "2026-12",
