@@ -1,6 +1,6 @@
 {
   "data_version": 32,
-  "generated_at": "2026-12-10 18:49",
+  "generated_at": "2026-12-11 17:02",
   "strategy_order": [
     "composite",
     "etf",
@@ -1192,24 +1192,24 @@
       "featured_variant": "6M skip 1M",
       "execution_note": "Month-end momentum ranking; trades execute on the next month's first trading day at 50/50 when the selected ETF set changes; weights drift naturally otherwise with no monthly rebalance.",
       "latest_rebalance": "2026-12-01",
-      "holdings_as_of": "2026-12-10",
+      "holdings_as_of": "2026-12-11",
       "holdings": [
         {
           "symbol": "510880",
           "name": "红利",
-          "weight": 0.5050273223285391,
+          "weight": 0.503603600764859,
           "name_en": "Dividend ETF"
         },
         {
           "symbol": "HYDRO_EQ",
           "name": "水电等权",
-          "weight": 0.49497267767146086,
+          "weight": 0.49639639923514106,
           "name_en": "Hydro Equal-Weight"
         }
       ],
       "cash_weight": 0.0,
       "projected_month_end": {
-        "signal_date": "2026-12-10",
+        "signal_date": "2026-12-11",
         "month": "2026-12",
         "holdings": [
           {
@@ -1237,29 +1237,29 @@
           {
             "symbol": "510880",
             "name": "红利",
-            "weight": 0.5050273223285391,
+            "weight": 0.503603600764859,
             "name_en": "Dividend ETF"
           }
         ],
         "unchanged": false
       },
       "metrics": {
-        "cagr": 0.09015234577226305,
-        "sharpe": 0.39886234584628083,
+        "cagr": 0.09011237684068196,
+        "sharpe": 0.39877404005624273,
         "max_drawdown": -0.34607965367102356,
-        "final_nav": 2.224921103467136,
-        "turnover_per_year": 6.153555532261162
+        "final_nav": 2.224690910349962,
+        "turnover_per_year": 6.151737642886787
       },
       "benchmark_metrics": {
-        "cagr": 0.004715783940224538,
-        "sharpe": 0.024707975548765044,
+        "cagr": 0.003978164530327399,
+        "sharpe": 0.02084640219295846,
         "max_drawdown": -0.456026204848647,
-        "final_nav": 1.044552442738502
+        "final_nav": 1.0374803123234109
       },
       "nav_start": "2017-09-01",
       "cost_bps": 30.0,
       "backtest_start": "2017-09-01",
-      "backtest_end": "2026-12-10",
+      "backtest_end": "2026-12-11",
       "universe": {
         "513050": "中概互联",
         "159928": "消费",
@@ -1271,7 +1271,7 @@
         "HYDRO_EQ": "水电等权"
       },
       "nav_src": "nav/etf.json",
-      "nav_points": 2250
+      "nav_points": 2251
     },
     "ah": {
       "id": "ah",
@@ -2572,7 +2572,7 @@
       },
       "metrics": {
         "cagr": 0.2006210252468228,
-        "sharpe": 0.918506581731281,
+        "sharpe": 0.9185065817312809,
         "max_drawdown": -0.28823841794347094,
         "final_nav": 5.449282365308862,
         "turnover_per_year": 2.055388805409467,
